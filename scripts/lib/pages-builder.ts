@@ -2191,7 +2191,7 @@ export function buildTrustAndUtilityPages() {
     title: string;
     desc: string;
     h1: string;
-    sections: Array<{ heading: string; body: string[] }>;
+    sections: Array<{ heading: string; body: string[]; rawHtml?: string }>;
   }> = [
     {
       slug: "about",
@@ -2251,22 +2251,55 @@ export function buildTrustAndUtilityPages() {
     },
     {
       slug: "contact",
-      title: "联络我们：官方 Gmail 与 Telegram 合作/勘误通道 - Fastizi.blog",
-      desc: "Fastizi.blog 官方联络中心：提供 Gmail（xintangtang888@gmail.com）与 Telegram（@xintangtang）商务合作、品牌收录与内容勘误渠道。",
-      h1: "联络我们：商务合作、机场收录与内容勘误",
+      title: "联系我们 · Gmail与Telegram商务合作与勘误通道 - Fastizi.blog",
+      desc: "Fastizi.blog 官方联系页面：通过 Gmail (xintangtang888@gmail.com) 或 Telegram (@xintangtang) 联系我们提交机场收录、价格更新与站点反馈。",
+      h1: "联系我们（商务合作与内容勘误）",
       sections: [
         {
-          heading: "1. 商务合作与机场收录咨询",
-          body: [
-            "欢迎机场服务商、工具开发者及技术社区作者与 Fastizi.blog 建立合作。如希望申请收录进入机场资料库、提交最新套餐变动、优惠码核对或页面勘误，请直接通过下方官方 Gmail 或 Telegram 渠道联系运营编辑团队。",
-            "为维护评测中立性与排名透明准则，本站所有收录品牌均须提供可核验的公开套餐、倍率与并发限制参数；不接受付费修改客观局限标注或虚构测速数值。"
-          ]
+          heading: "官方直达联络通道",
+          rawHtml: `
+            <p>无论是机场品牌方申请收录核验、老品牌提交最新价格/节点变动凭证，还是读者反馈教程错误或死链，均可直接通过以下官方渠道联系编辑团队：</p>
+            <div class="contact-page-grid">
+              <div class="contact-channel-card">
+                <div class="contact-channel-info">
+                  <span class="contact-channel-icon contact-icon-gmail" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                  </span>
+                  <div>
+                    <div class="contact-channel-title">Gmail 官方商务与勘误邮箱</div>
+                    <div class="contact-channel-val">xintangtang888@gmail.com</div>
+                  </div>
+                </div>
+                <p style="font-size:0.84rem;color:var(--text-secondary);margin:0;">适合正式商务对接、品牌白皮书投递、套餐勘误及版权沟通，通常 24 小时内回复。</p>
+                <div class="contact-channel-btns">
+                  <a class="btn-ch btn-ch-gmail" href="mailto:xintangtang888@gmail.com?subject=Fastizi.blog%20%E5%95%86%E5%8A%A1%E5%90%88%E4%BD%9C%E4%B8%8E%E8%B5%84%E6%96%99%E6%A0%B8%E9%AA%8C">立即发送 Gmail</a>
+                  <button class="btn-ch-copy" type="button" data-copy="xintangtang888@gmail.com">复制邮箱</button>
+                </div>
+              </div>
+              <div class="contact-channel-card">
+                <div class="contact-channel-info">
+                  <span class="contact-channel-icon contact-icon-tg" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                  </span>
+                  <div>
+                    <div class="contact-channel-title">Telegram 即时联络账号</div>
+                    <div class="contact-channel-val">@xintangtang</div>
+                  </div>
+                </div>
+                <p style="font-size:0.84rem;color:var(--text-secondary);margin:0;">适合快速沟通合作细节、紧急节点变动通知或选型使用问题实时交流。</p>
+                <div class="contact-channel-btns">
+                  <a class="btn-ch btn-ch-tg" href="https://t.me/xintangtang" target="_blank" rel="noopener noreferrer">打开 Telegram</a>
+                  <button class="btn-ch-copy" type="button" data-copy="@xintangtang">复制账号</button>
+                </div>
+              </div>
+            </div>`,
+          body: []
         },
         {
-          heading: "2. 资料纠错与链接反馈",
+          heading: "机场收录申请与资料更新说明",
           body: [
-            "若发现文章中的节点价格、套餐流量倍率、教程客户端版本或外部链接失效，请通过 Telegram 或电子邮件附上目标页面 URL 与截图说明，我们在核对后会第一时间更新文档并刷新最后核验日期。",
-            "项目公开代码与 Issue 反馈仓库：https://github.com/tangtang856/fastizi.blog"
+            "为保证数据库客观中立，来信申请品牌建档或修改定价参数时，请随附官网链接、完整周期定价表、支持协议清单、并发设备上限及公开节点列表。",
+            "GitHub 项目开源仓库：https://github.com/tangtang856/fastizi.blog"
           ]
         }
       ]
@@ -2318,57 +2351,15 @@ export function buildTrustAndUtilityPages() {
 
   for (const item of trustDefs) {
     const relPath = `${item.slug}/index.html`;
-    const contactExtraHtml =
-      item.slug === "contact"
-        ? `
-          <div class="callout" style="margin:1rem 0 1.35rem;">
-            <strong>官方即时联络渠道：</strong>点击下方专属按钮可直接发送 Gmail 邮件或发起 Telegram 私信对话（工作日 24 小时内响应处理）。
-          </div>
-          <div class="grid grid-2" style="margin-bottom:1.5rem;">
-            <div class="card">
-              <div class="contact-channel-info">
-                <span class="contact-icon contact-icon-gmail" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                </span>
-                <div>
-                  <div class="contact-channel-label">Gmail 官方电子邮箱</div>
-                  <div class="contact-channel-val" style="font-size:1rem;">xintangtang888@gmail.com</div>
-                </div>
-              </div>
-              <p style="font-size:0.88rem;color:var(--text-secondary);">适用于品牌商务洽谈、完整资料打包投递、内容版权或长文参数纠错。</p>
-              <div class="contact-channel-actions">
-                <a class="btn-channel btn-gmail" href="mailto:xintangtang888@gmail.com">发送 Gmail 邮件</a>
-                <button class="btn-copy" type="button" data-copy-text="xintangtang888@gmail.com">复制邮箱</button>
-              </div>
-            </div>
-            <div class="card">
-              <div class="contact-channel-info">
-                <span class="contact-icon contact-icon-tg" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-                </span>
-                <div>
-                  <div class="contact-channel-label">Telegram 官方即时联络</div>
-                  <div class="contact-channel-val" style="font-size:1rem;">@xintangtang</div>
-                </div>
-              </div>
-              <p style="font-size:0.88rem;color:var(--text-secondary);">适用于快速沟通推广合作、节点与优惠码临时变更通知及紧急纠错反馈。</p>
-              <div class="contact-channel-actions">
-                <a class="btn-channel btn-tg" href="https://t.me/xintangtang" target="_blank" rel="noopener noreferrer">打开 Telegram (@xintangtang)</a>
-                <button class="btn-copy" type="button" data-copy-text="@xintangtang">复制账号</button>
-              </div>
-            </div>
-          </div>`
-        : "";
     const bodyHtml = `
     <div class="container">
       <div class="article-layout">
         <article class="article-body">
           <h1>${escapeHtml(item.h1)}</h1>
           <div class="article-meta"><span>最近更新：${TODAY}</span><span>适用域名：fastizi.blog</span></div>
-          ${contactExtraHtml}
           ${item.sections
             .map(
-              (s) => `<h2>${escapeHtml(s.heading)}</h2>${s.body.map((p) => `<p>${escapeHtml(p)}</p>`).join("\n")}`
+              (s) => `<h2>${escapeHtml(s.heading)}</h2>${"rawHtml" in s && s.rawHtml ? s.rawHtml : ""}${s.body.map((p) => `<p>${escapeHtml(p)}</p>`).join("\n")}`
             )
             .join("\n")}
         </article>

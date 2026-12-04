@@ -40,51 +40,52 @@
         </ul>
       </nav>
       <div class="header-actions">
-        <div class="contact-widget" data-contact-widget>
-          <button class="contact-trigger" type="button" data-contact-toggle aria-expanded="false" aria-haspopup="true" aria-controls="header-contact-menu">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            <span>联络我们</span>
-            <svg class="contact-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        <div class="contact-dropdown" data-contact-wrap>
+          <button class="contact-trigger" type="button" data-contact-toggle aria-expanded="false" aria-haspopup="dialog" aria-controls="header-contact-panel">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>联系我们</span>
           </button>
-          <div class="contact-popover" id="header-contact-menu" data-contact-menu hidden>
+          <div class="contact-popover" id="header-contact-panel" data-contact-panel role="dialog" aria-label="Fastizi.blog 官方联络通道" hidden>
             <div class="contact-pop-head">
-              <strong>官方商务与内容联络</strong>
-              <span>机场评测收录 · 套餐纠错 · 广告合作</span>
+              <span class="contact-pop-badge">官方通道 · 24h 内响应</span>
+              <strong>商务合作、品牌收录与内容勘误</strong>
+              <p>欢迎机场服务商申请建档核验、提交最新套餐变动凭证，或咨询站务与选型建议。</p>
             </div>
             <div class="contact-channel-list">
               <div class="contact-channel-card">
                 <div class="contact-channel-info">
-                  <span class="contact-icon contact-icon-gmail" aria-hidden="true">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                  <span class="contact-channel-icon contact-icon-gmail" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
                   </span>
                   <div>
-                    <div class="contact-channel-label">Gmail 官方邮箱</div>
+                    <div class="contact-channel-title">Gmail 官方邮箱</div>
                     <div class="contact-channel-val">xintangtang888@gmail.com</div>
                   </div>
                 </div>
-                <div class="contact-channel-actions">
-                  <a class="btn-channel btn-gmail" href="mailto:xintangtang888@gmail.com">发送邮件</a>
-                  <button class="btn-copy" type="button" data-copy-text="xintangtang888@gmail.com">复制</button>
+                <div class="contact-channel-btns">
+                  <a class="btn-ch btn-ch-gmail" href="mailto:xintangtang888@gmail.com?subject=Fastizi.blog%20%E5%95%86%E5%8A%A1%E5%90%88%E4%BD%9C%E4%B8%8E%E8%B5%84%E6%96%99%E6%A0%B8%E9%AA%8C">写邮件</a>
+                  <button class="btn-ch-copy" type="button" data-copy="xintangtang888@gmail.com">复制</button>
                 </div>
               </div>
               <div class="contact-channel-card">
                 <div class="contact-channel-info">
-                  <span class="contact-icon contact-icon-tg" aria-hidden="true">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                  <span class="contact-channel-icon contact-icon-tg" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
                   </span>
                   <div>
-                    <div class="contact-channel-label">Telegram 即时沟通</div>
+                    <div class="contact-channel-title">Telegram 即时沟通</div>
                     <div class="contact-channel-val">@xintangtang</div>
                   </div>
                 </div>
-                <div class="contact-channel-actions">
-                  <a class="btn-channel btn-tg" href="https://t.me/xintangtang" target="_blank" rel="noopener noreferrer">Telegram 直达</a>
-                  <button class="btn-copy" type="button" data-copy-text="@xintangtang">复制</button>
+                <div class="contact-channel-btns">
+                  <a class="btn-ch btn-ch-tg" href="https://t.me/xintangtang" target="_blank" rel="noopener noreferrer">去联系</a>
+                  <button class="btn-ch-copy" type="button" data-copy="@xintangtang">复制</button>
                 </div>
               </div>
             </div>
             <div class="contact-pop-foot">
-              <a href="../contact/index.html">查看完整收录与合作准则 →</a>
+              <span>附带品牌名称或页面链接处理更快</span>
+              <a href="../contact/index.html">详细联络说明 →</a>
             </div>
           </div>
         </div>
@@ -108,7 +109,6 @@
         <article class="article-body">
           <h1>关于 Fastizi.blog</h1>
           <div class="article-meta"><span>最近更新：2026-12-04</span><span>适用域名：fastizi.blog</span></div>
-          
           <h2>站点定位</h2><p>Fastizi.blog 是一个以中文网络工具与跨境代理技术科普、机场参数核验和全平台客户端教程为核心内容的静态资讯站。</p>
 <p>我们致力于帮助普通用户在信息繁杂的市场中，以结构化、可复核的方式对比价格、流量倍率、协议兼容性与使用风险。</p>
 <h2>我们的原则（不虚构原则）</h2><p>本站不虚构评测团队规模，不编造“十年资深测试实验室”履历，也不伪造任何测速跑分截图。</p>

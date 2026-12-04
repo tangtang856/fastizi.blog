@@ -1481,9 +1481,9 @@ window.FASTIZI_SEARCH_INDEX = [
     "relPath": "editorial-policy/index.html"
   },
   {
-    "title": "联络我们：官方 Gmail 与 Telegram 合作/勘误通道",
-    "description": "Fastizi.blog 官方联络中心：提供 Gmail（xintangtang888@gmail.com）与 Telegram（@xintangtang）商务合作、品牌收录与内容勘误渠道。",
-    "keywords": "联络我们：商务合作、机场收录与内容勘误,Fastizi.blog",
+    "title": "联系我们 · Gmail与Telegram商务合作与勘误通道",
+    "description": "Fastizi.blog 官方联系页面：通过 Gmail (xintangtang888@gmail.com) 或 Telegram (@xintangtang) 联系我们提交机场收录、价格更新与站点反馈。",
+    "keywords": "联系我们（商务合作与内容勘误）,Fastizi.blog",
     "category": "trust",
     "categoryLabel": "站点说明",
     "relPath": "contact/index.html"

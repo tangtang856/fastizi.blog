@@ -10,63 +10,70 @@
     });
   }
 
-  // 顶部“联络我们”弹窗与一键复制交互
-  var contactWidget = document.querySelector("[data-contact-widget]");
-  if (contactWidget) {
-    var trigger = contactWidget.querySelector("[data-contact-toggle]");
-    var menu = contactWidget.querySelector("[data-contact-menu]");
-    if (trigger && menu) {
-      function setOpen(open) {
-        trigger.setAttribute("aria-expanded", open ? "true" : "false");
-        if (open) {
-          menu.removeAttribute("hidden");
-        } else {
-          menu.setAttribute("hidden", "");
-        }
-      }
-
-      trigger.addEventListener("click", function (e) {
-        e.stopPropagation();
-        var isOpen = trigger.getAttribute("aria-expanded") === "true";
-        setOpen(!isOpen);
-      });
-
-      document.addEventListener("click", function (e) {
-        if (!contactWidget.contains(e.target)) {
-          setOpen(false);
-        }
-      });
-
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") {
-          setOpen(false);
-        }
-      });
+  // 顶部「联系我们」弹窗交互 + 一键复制账号/邮箱
+  var contactWrap = document.querySelector("[data-contact-wrap]");
+  var contactToggle = document.querySelector("[data-contact-toggle]");
+  var contactPanel = document.querySelector("[data-contact-panel]");
+  if (contactWrap && contactToggle && contactPanel) {
+    function closeContact() {
+      contactPanel.hidden = true;
+      contactToggle.setAttribute("aria-expanded", "false");
+      contactWrap.classList.remove("is-open");
     }
+
+    contactToggle.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var willOpen = contactPanel.hidden;
+      if (willOpen && nav && nav.classList.contains("is-open") && btn) {
+        nav.classList.remove("is-open");
+        btn.setAttribute("aria-expanded", "false");
+      }
+      contactPanel.hidden = !willOpen;
+      contactToggle.setAttribute("aria-expanded", willOpen ? "true" : "false");
+      contactWrap.classList.toggle("is-open", willOpen);
+    });
+
+    document.addEventListener("click", function (e) {
+      if (!contactPanel.hidden && !contactWrap.contains(e.target)) {
+        closeContact();
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !contactPanel.hidden) {
+        closeContact();
+        contactToggle.focus();
+      }
+    });
   }
 
-  document.querySelectorAll("[data-copy-text]").forEach(function (copyBtn) {
+  document.querySelectorAll("[data-copy]").forEach(function (copyBtn) {
     copyBtn.addEventListener("click", function () {
-      var text = copyBtn.getAttribute("data-copy-text") || "";
+      var text = copyBtn.getAttribute("data-copy") || "";
       if (!text) return;
       var orig = copyBtn.textContent;
       function markCopied() {
         copyBtn.textContent = "已复制";
+        copyBtn.classList.add("is-copied");
         setTimeout(function () {
           copyBtn.textContent = orig;
+          copyBtn.classList.remove("is-copied");
         }, 1600);
       }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(markCopied).catch(function () {});
-      } else {
+      function fallbackCopy() {
         var ta = document.createElement("textarea");
         ta.value = text;
         ta.style.position = "fixed";
         ta.style.opacity = "0";
         document.body.appendChild(ta);
         ta.select();
-        try { document.execCommand("copy"); markCopied(); } catch (err) {}
+        try { document.execCommand("copy"); markCopied(); } catch (_) {}
         document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(markCopied).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
       }
     });
   });

@@ -168,7 +168,7 @@ pre code { background: transparent; border: none; color: inherit; padding: 0; }
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 0.15rem;
+  gap: 0.2rem;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -176,16 +176,12 @@ pre code { background: transparent; border: none; color: inherit; padding: 0; }
 
 .nav-links a {
   display: inline-block;
-  padding: 0.44rem 0.62rem;
+  padding: 0.42rem 0.62rem;
   border-radius: var(--radius-sm);
   color: var(--text-secondary);
   font-size: 0.9rem;
   font-weight: 600;
   white-space: nowrap;
-}
-
-@media (max-width: 1180px) {
-  .nav-links a { padding: 0.42rem 0.5rem; font-size: 0.87rem; }
 }
 
 .nav-links a:hover,
@@ -195,73 +191,80 @@ pre code { background: transparent; border: none; color: inherit; padding: 0; }
   text-decoration: none;
 }
 
-.header-actions { display: flex; align-items: center; gap: 0.5rem; position: relative; }
+.header-actions { display: flex; align-items: center; gap: 0.55rem; }
 
-/* Header Contact Widget (Gmail + Telegram Popover) */
-.contact-widget { position: relative; }
+/* Header Contact Us Button + Professional Dropdown Popover */
+.contact-dropdown {
+  position: relative;
+}
 
 .contact-trigger {
   display: inline-flex;
   align-items: center;
   gap: 0.38rem;
-  padding: 0.44rem 0.82rem;
-  border-radius: 999px;
+  padding: 0.42rem 0.85rem;
   border: 1px solid var(--primary-border);
-  background: linear-gradient(135deg, #eef2ff 0%, #f0f9ff 100%);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #eef2ff 0%, #ecfeff 100%);
   color: var(--primary);
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   font-weight: 700;
-  cursor: pointer;
   white-space: nowrap;
-  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.15s ease, background-color 0.15s ease;
 }
 
 .contact-trigger:hover,
-.contact-trigger[aria-expanded="true"] {
-  background: var(--primary);
+.contact-dropdown.is-open .contact-trigger {
+  background: linear-gradient(135deg, var(--primary) 0%, #0284c7 100%);
   border-color: var(--primary);
   color: #ffffff;
   box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
-}
-
-.contact-caret {
-  transition: transform 0.18s ease;
-}
-.contact-trigger[aria-expanded="true"] .contact-caret {
-  transform: rotate(180deg);
 }
 
 .contact-popover {
   position: absolute;
   top: calc(100% + 10px);
   right: 0;
-  width: 340px;
+  width: 356px;
   max-width: calc(100vw - 1.5rem);
-  background: #ffffff;
+  background: var(--bg-surface);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
-  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.18);
-  padding: 1rem;
+  box-shadow: var(--shadow-lg);
+  padding: 1.05rem;
   z-index: 60;
 }
 
-.contact-popover[hidden] { display: none; }
-
 .contact-pop-head {
-  padding-bottom: 0.7rem;
-  margin-bottom: 0.75rem;
+  padding-bottom: 0.8rem;
   border-bottom: 1px solid var(--border);
+  margin-bottom: 0.8rem;
 }
+
+.contact-pop-badge {
+  display: inline-block;
+  padding: 0.14rem 0.52rem;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
 .contact-pop-head strong {
   display: block;
-  font-size: 0.96rem;
+  font-size: 0.98rem;
   color: var(--text-primary);
+  margin-bottom: 0.25rem;
 }
-.contact-pop-head span {
-  display: block;
-  font-size: 0.78rem;
+
+.contact-pop-head p {
+  margin: 0;
+  font-size: 0.81rem;
+  line-height: 1.48;
   color: var(--text-muted);
-  margin-top: 0.15rem;
 }
 
 .contact-channel-list {
@@ -271,85 +274,110 @@ pre code { background: transparent; border: none; color: inherit; padding: 0; }
 }
 
 .contact-channel-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.75rem 0.82rem;
   background: var(--bg-muted);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 0.72rem 0.8rem;
 }
 
 .contact-channel-info {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
-  margin-bottom: 0.55rem;
+  gap: 0.6rem;
 }
 
-.contact-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+.contact-channel-icon {
   width: 34px;
   height: 34px;
   border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
+  color: #ffffff;
 }
-.contact-icon-gmail { background: #fee2e2; color: #dc2626; }
-.contact-icon-tg { background: #e0f2fe; color: #0284c7; }
 
-.contact-channel-label {
-  font-size: 0.76rem;
-  color: var(--text-muted);
+.contact-icon-gmail { background: linear-gradient(135deg, #ea4335 0%, #c5221f 100%); }
+.contact-icon-tg { background: linear-gradient(135deg, #0088cc 0%, #0284c7 100%); }
+
+.contact-channel-title {
+  font-size: 0.77rem;
   font-weight: 600;
+  color: var(--text-muted);
 }
+
 .contact-channel-val {
-  font-size: 0.86rem;
+  font-size: 0.89rem;
   font-weight: 700;
   color: var(--text-primary);
   word-break: break-all;
 }
 
-.contact-channel-actions {
+.contact-channel-btns {
   display: flex;
+  align-items: center;
   gap: 0.45rem;
 }
 
-.btn-channel {
+.btn-ch {
   flex: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.4rem 0.65rem;
+  padding: 0.38rem 0.7rem;
   border-radius: var(--radius-sm);
-  font-size: 0.8rem;
+  font-size: 0.81rem;
   font-weight: 700;
-  color: #ffffff;
-  text-decoration: none;
-  transition: opacity 0.15s ease;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  transition: opacity 0.14s ease;
 }
-.btn-channel:hover { text-decoration: none; opacity: 0.92; color: #ffffff; }
-.btn-gmail { background: linear-gradient(135deg, #ea4335 0%, #c5221f 100%); }
-.btn-tg { background: linear-gradient(135deg, #229ed9 0%, #0284c7 100%); }
+.btn-ch:hover { opacity: 0.9; }
+.btn-ch-gmail { background: #dc2626; }
+.btn-ch-tg { background: #0284c7; }
 
-.btn-copy {
-  padding: 0.4rem 0.65rem;
+.btn-ch-copy {
+  padding: 0.38rem 0.7rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
-  background: #ffffff;
+  background: var(--bg-surface);
   color: var(--text-secondary);
-  font-size: 0.78rem;
+  font-size: 0.79rem;
   font-weight: 600;
   cursor: pointer;
 }
-.btn-copy:hover { border-color: var(--primary); color: var(--primary); }
+.btn-ch-copy:hover { border-color: var(--primary); color: var(--primary); }
+.btn-ch-copy.is-copied {
+  border-color: var(--success);
+  color: var(--success);
+  background: var(--success-bg);
+}
 
 .contact-pop-foot {
-  margin-top: 0.75rem;
-  padding-top: 0.6rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+  padding-top: 0.65rem;
   border-top: 1px solid var(--border);
-  text-align: center;
-  font-size: 0.8rem;
+  font-size: 0.76rem;
+  color: var(--text-muted);
 }
-.contact-pop-foot a { font-weight: 600; }
+.contact-pop-foot a { font-weight: 700; white-space: nowrap; }
+
+.contact-page-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+}
+@media (max-width: 640px) {
+  .contact-page-grid { grid-template-columns: 1fr; }
+}
 
 .header-search-form {
   display: flex;
@@ -407,21 +435,9 @@ pre code { background: transparent; border: none; color: inherit; padding: 0; }
   .nav-links a { padding: 0.6rem 0.75rem; }
 }
 
-@media (max-width: 560px) {
-  .header-inner { gap: 0.5rem; }
-  .brand-logo { font-size: 1.02rem; gap: 0.42rem; }
-  .brand-badge { width: 29px; height: 29px; font-size: 0.88rem; }
-  .header-actions { gap: 0.32rem; }
-  .contact-trigger { padding: 0.38rem 0.6rem; font-size: 0.8rem; gap: 0.25rem; }
-  .search-btn-mobile, .menu-toggle { padding: 0.38rem 0.55rem; font-size: 0.8rem; }
-  .contact-popover {
-    position: fixed;
-    top: 104px;
-    left: 0.75rem;
-    right: 0.75rem;
-    width: auto;
-    max-width: none;
-  }
+@media (max-width: 640px) {
+  .contact-trigger { padding: 0.38rem 0.65rem; font-size: 0.8rem; }
+  .contact-popover { position: fixed; top: 72px; left: 0.75rem; right: 0.75rem; width: auto; max-width: none; }
 }
 
 /* Breadcrumbs */
