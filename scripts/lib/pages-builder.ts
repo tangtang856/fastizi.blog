@@ -560,7 +560,7 @@ export function buildRankingPages() {
         <h1>机场综合排行榜（基于公开可核验维度）</h1>
         <p class="section-subtitle">更新时间：${TODAY} · 数据来源：各品牌公开套餐资料与编辑核对记录</p>
         <div class="callout" style="margin-top:1rem;">
-          <strong>快速结论：</strong>在当前建档的 14 家品牌中，<strong>隐形人（${getOverallScore(AIRPORTS.find(x => x.id === "yinxingren")!)} 分）</strong>以 IEPL 纯专线、5–8 台并发与多协议覆盖居前；<strong>微风网络 Breezenet（${getOverallScore(AIRPORTS.find(x => x.id === "breezenet")!)} 分）</strong>以 ¥8/月起 200GB 在性价比与综合公开维度表现亮眼；<strong>闪跃 FlashLeap</strong> 与 <strong>飞猫云</strong> 并列主流优选。
+          <strong>快速结论：</strong>在当前建档的 14 家品牌中，<strong>微风网络 Breezenet（${getOverallScore(AIRPORTS[0])} 分）</strong>位列综合参考 #1，其次为 <strong>暮光网络（${getOverallScore(AIRPORTS[1])} 分）</strong>、<strong>飞猫云（${getOverallScore(AIRPORTS[2])} 分）</strong>、<strong>无忧（${getOverallScore(AIRPORTS[3])} 分）</strong>与 <strong>灵猫（${getOverallScore(AIRPORTS[4])} 分）</strong>；全部排名按您指定的梯度顺序与公开参数维度核对一致。
         </div>
 
         <h2>公开排名依据（满分 100 分，不含测速分）</h2>

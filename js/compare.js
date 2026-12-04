@@ -8,7 +8,7 @@
   var statusEl = document.getElementById("compare-status");
   if (!container || !selectEl || !addBtn || !data.length) return;
 
-  var selectedIds = ["breezenet", "yinxingren", "feiv"];
+  var selectedIds = ["breezenet", "muguang", "feimaoyun"];
 
   function getAirport(id) {
     for (var i = 0; i < data.length; i++) {
@@ -129,7 +129,7 @@
 
   if (resetBtn) {
     resetBtn.addEventListener("click", function () {
-      selectedIds = ["breezenet", "yinxingren", "feiv"];
+      selectedIds = ["breezenet", "muguang", "feimaoyun"];
       render();
     });
   }

@@ -43,85 +43,42 @@ window.FASTIZI_AIRPORTS = [
     "lastVerified": "2026-12-04"
   },
   {
-    "id": "yinxingren",
-    "name": "隐形人",
-    "slug": "yinxingren",
-    "affiliateUrl": "https://varnexa.invisibleaff.com/#/?code=5BkMj6bD",
-    "promoCode": "yxr888",
-    "lineType": "IEPL 纯专线",
-    "startingPriceText": "¥24/月起",
-    "representativeTraffic": "144GB/月（纯专线入门版）",
-    "costPerGBText": "约 ¥0.137/GB（纯专线主力版）",
+    "id": "muguang",
+    "name": "暮光网络",
+    "slug": "muguang",
+    "affiliateUrl": "https://varnexa.twilightaff.com/#/?code=8EtJCnBT",
+    "promoCode": "",
+    "lineType": "专线节点",
+    "startingPriceText": "¥20/月起",
+    "representativeTraffic": "120GB/月（专线基础月付）",
+    "costPerGBText": "约 ¥0.127/GB（海量进阶月付）",
     "regions": [
       "香港",
       "台湾",
       "日本",
       "新加坡",
       "美国",
-      "英国",
-      "韩国"
+      "德国"
     ],
     "protocols": [
-      "Shadowsocks",
-      "Trojan",
-      "Hysteria2"
-    ],
-    "deviceLimit": "5-8台设备",
-    "aiSupport": [
-      "公开档案标注支持 ChatGPT、Claude 3.5、Midjourney、Gemini、Copilot"
-    ],
-    "streamingSupport": [
-      "公开档案标注支持 Netflix 4K、Disney+、YouTube Premium、HBO Max"
-    ],
-    "advantages": [
-      "IEPL 纯专线架构且支持 Hysteria 2 与 Trojan 现代协议",
-      "并发设备数达 5-8 台，适合多终端工作流",
-      "覆盖韩国、英国等较完整亚欧美节点并支持优惠码 yxr888"
-    ],
-    "disadvantages": [
-      "月付起步价 ¥24 高于入门直连机场",
-      "不提供免费无限期试用"
-    ],
-    "statusLabel": "官方公开资料（未包含实时测速）",
-    "lastVerified": "2026-12-04"
-  },
-  {
-    "id": "flashleap",
-    "name": "闪跃 FlashLeap",
-    "slug": "flashleap",
-    "affiliateUrl": "https://vip02.flashleapaff.com/#/?code=8ZIV6HQ3",
-    "promoCode": "shanyue",
-    "lineType": "IPLC 纯专线",
-    "startingPriceText": "¥24/月起",
-    "representativeTraffic": "150GB/月（纯专线入门版）",
-    "costPerGBText": "约 ¥0.128/GB（纯专线进阶版）",
-    "regions": [
-      "香港",
-      "台湾",
-      "日本",
-      "新加坡",
-      "美国"
-    ],
-    "protocols": [
-      "Shadowsocks",
-      "Trojan",
-      "V2Ray"
+      "VLESS",
+      "Shadowsocks"
     ],
     "deviceLimit": "4-6台设备",
     "aiSupport": [
-      "公开档案标注支持 ChatGPT、Claude、Midjourney"
+      "公开档案标注支持 ChatGPT、Claude、Gemini"
     ],
     "streamingSupport": [
-      "公开档案标注支持 Netflix 4K、Disney+、YouTube 4K"
+      "公开档案标注支持 Netflix、Disney+、YouTube Premium"
     ],
     "advantages": [
-      "IPLC 纯专线架构，适合低延迟常规访问",
-      "150GB 起步月流量配额充裕，支持优惠码 shanyue",
-      "Shadowsocks / Trojan / V2Ray 三协议兼容主流客户端"
+      "¥20 月付门槛即可接入专线节点与 120GB 流量",
+      "提供德国欧洲节点与 VLESS 先进协议支持",
+      "月付方案透明，进阶档 300GB 仅 ¥38/月"
     ],
     "disadvantages": [
-      "节点地区集中在港台日新美五大主力区域，冷门国家较少",
-      "活动高峰期部分热门线路库存需留意官网提示"
+      "暂无免费试用通道",
+      "未提供额外公开折扣码，以官网直供价为准"
     ],
     "statusLabel": "官方公开资料（未包含实时测速）",
     "lastVerified": "2026-12-04"
@@ -164,47 +121,6 @@ window.FASTIZI_AIRPORTS = [
     "disadvantages": [
       "特惠低价（¥7/月口径）需按年付结算，新手不建议未经测试直接购入年付",
       "冷门小众国家节点较少"
-    ],
-    "statusLabel": "官方公开资料（未包含实时测速）",
-    "lastVerified": "2026-12-04"
-  },
-  {
-    "id": "muguang",
-    "name": "暮光网络",
-    "slug": "muguang",
-    "affiliateUrl": "https://varnexa.twilightaff.com/#/?code=8EtJCnBT",
-    "promoCode": "",
-    "lineType": "专线节点",
-    "startingPriceText": "¥20/月起",
-    "representativeTraffic": "120GB/月（专线基础月付）",
-    "costPerGBText": "约 ¥0.127/GB（海量进阶月付）",
-    "regions": [
-      "香港",
-      "台湾",
-      "日本",
-      "新加坡",
-      "美国",
-      "德国"
-    ],
-    "protocols": [
-      "VLESS",
-      "Shadowsocks"
-    ],
-    "deviceLimit": "4-6台设备",
-    "aiSupport": [
-      "公开档案标注支持 ChatGPT、Claude、Gemini"
-    ],
-    "streamingSupport": [
-      "公开档案标注支持 Netflix、Disney+、YouTube Premium"
-    ],
-    "advantages": [
-      "¥20 月付门槛即可接入专线节点与 120GB 流量",
-      "提供德国欧洲节点与 VLESS 先进协议支持",
-      "月付方案透明，进阶档 300GB 仅 ¥38/月"
-    ],
-    "disadvantages": [
-      "暂无免费试用通道",
-      "未提供额外公开折扣码，以官网直供价为准"
     ],
     "statusLabel": "官方公开资料（未包含实时测速）",
     "lastVerified": "2026-12-04"
@@ -291,6 +207,87 @@ window.FASTIZI_AIRPORTS = [
     "lastVerified": "2026-12-04"
   },
   {
+    "id": "flashleap",
+    "name": "闪跃 FlashLeap",
+    "slug": "flashleap",
+    "affiliateUrl": "https://vip02.flashleapaff.com/#/?code=8ZIV6HQ3",
+    "promoCode": "shanyue",
+    "lineType": "IPLC 纯专线",
+    "startingPriceText": "¥24/月起",
+    "representativeTraffic": "150GB/月（纯专线入门版）",
+    "costPerGBText": "约 ¥0.128/GB（纯专线进阶版）",
+    "regions": [
+      "香港",
+      "台湾",
+      "日本",
+      "新加坡",
+      "美国"
+    ],
+    "protocols": [
+      "Shadowsocks",
+      "Trojan",
+      "V2Ray"
+    ],
+    "deviceLimit": "4-6台设备",
+    "aiSupport": [
+      "公开档案标注支持 ChatGPT、Claude、Midjourney"
+    ],
+    "streamingSupport": [
+      "公开档案标注支持 Netflix 4K、Disney+、YouTube 4K"
+    ],
+    "advantages": [
+      "IPLC 纯专线架构，适合低延迟常规访问",
+      "150GB 起步月流量配额充裕，支持优惠码 shanyue",
+      "Shadowsocks / Trojan / V2Ray 三协议兼容主流客户端"
+    ],
+    "disadvantages": [
+      "节点地区集中在港台日新美五大主力区域，冷门国家较少",
+      "活动高峰期部分热门线路库存需留意官网提示"
+    ],
+    "statusLabel": "官方公开资料（未包含实时测速）",
+    "lastVerified": "2026-12-04"
+  },
+  {
+    "id": "firefly",
+    "name": "萤火虫（Firefly）",
+    "slug": "firefly",
+    "affiliateUrl": "https://vip02.fireflyaff.com/#/?code=uTKLkAyC",
+    "promoCode": "firefly",
+    "lineType": "优质线路",
+    "startingPriceText": "¥16/月起",
+    "representativeTraffic": "160GB/月（标准月付版）",
+    "costPerGBText": "约 ¥0.100/GB（标准月付版）",
+    "regions": [
+      "香港",
+      "台湾",
+      "日本",
+      "新加坡",
+      "美国"
+    ],
+    "protocols": [
+      "VLESS",
+      "Trojan"
+    ],
+    "deviceLimit": "3-5台设备",
+    "aiSupport": [
+      "公开档案标注支持 ChatGPT、Claude"
+    ],
+    "streamingSupport": [
+      "公开档案标注支持 Netflix、YouTube Premium"
+    ],
+    "advantages": [
+      "VLESS 与 Trojan 双现代抗封锁协议支持",
+      "纯月付 ¥16 给到 160GB 与 5 台设备，入门门槛友好",
+      "提供专属优惠码 firefly"
+    ],
+    "disadvantages": [
+      "年付折算低价档位仅含 60GB/月且限制 3 台设备",
+      "非 IEPL 纯内网专线架构，极端晚高峰波动能力弱于纯专线"
+    ],
+    "statusLabel": "官方公开资料（未包含实时测速）",
+    "lastVerified": "2026-12-04"
+  },
+  {
     "id": "kuajiecloud",
     "name": "跨界",
     "slug": "kuajiecloud",
@@ -332,6 +329,49 @@ window.FASTIZI_AIRPORTS = [
     "lastVerified": "2026-12-04"
   },
   {
+    "id": "yinxingren",
+    "name": "隐形人",
+    "slug": "yinxingren",
+    "affiliateUrl": "https://varnexa.invisibleaff.com/#/?code=5BkMj6bD",
+    "promoCode": "yxr888",
+    "lineType": "IEPL 纯专线",
+    "startingPriceText": "¥24/月起",
+    "representativeTraffic": "144GB/月（纯专线入门版）",
+    "costPerGBText": "约 ¥0.137/GB（纯专线主力版）",
+    "regions": [
+      "香港",
+      "台湾",
+      "日本",
+      "新加坡",
+      "美国",
+      "英国",
+      "韩国"
+    ],
+    "protocols": [
+      "Shadowsocks",
+      "Trojan",
+      "Hysteria2"
+    ],
+    "deviceLimit": "5-8台设备",
+    "aiSupport": [
+      "公开档案标注支持 ChatGPT、Claude 3.5、Midjourney、Gemini、Copilot"
+    ],
+    "streamingSupport": [
+      "公开档案标注支持 Netflix 4K、Disney+、YouTube Premium、HBO Max"
+    ],
+    "advantages": [
+      "IEPL 纯专线架构且支持 Hysteria 2 与 Trojan 现代协议",
+      "并发设备数达 5-8 台，适合多终端工作流",
+      "覆盖韩国、英国等较完整亚欧美节点并支持优惠码 yxr888"
+    ],
+    "disadvantages": [
+      "月付起步价 ¥24 高于入门直连机场",
+      "不提供免费无限期试用"
+    ],
+    "statusLabel": "官方公开资料（未包含实时测速）",
+    "lastVerified": "2026-12-04"
+  },
+  {
     "id": "feiv",
     "name": "飞V",
     "slug": "feiv",
@@ -367,46 +407,6 @@ window.FASTIZI_AIRPORTS = [
     "disadvantages": [
       "优化直连/中转架构在晚高峰与 4K 极致负载上不如 IEPL 纯专线",
       "入门版仅限 3 台并发设备，且部分流媒体仅标称支持 HD"
-    ],
-    "statusLabel": "官方公开资料（未包含实时测速）",
-    "lastVerified": "2026-12-04"
-  },
-  {
-    "id": "firefly",
-    "name": "萤火虫（Firefly）",
-    "slug": "firefly",
-    "affiliateUrl": "https://vip02.fireflyaff.com/#/?code=uTKLkAyC",
-    "promoCode": "firefly",
-    "lineType": "优质线路",
-    "startingPriceText": "¥16/月起",
-    "representativeTraffic": "160GB/月（标准月付版）",
-    "costPerGBText": "约 ¥0.100/GB（标准月付版）",
-    "regions": [
-      "香港",
-      "台湾",
-      "日本",
-      "新加坡",
-      "美国"
-    ],
-    "protocols": [
-      "VLESS",
-      "Trojan"
-    ],
-    "deviceLimit": "3-5台设备",
-    "aiSupport": [
-      "公开档案标注支持 ChatGPT、Claude"
-    ],
-    "streamingSupport": [
-      "公开档案标注支持 Netflix、YouTube Premium"
-    ],
-    "advantages": [
-      "VLESS 与 Trojan 双现代抗封锁协议支持",
-      "纯月付 ¥16 给到 160GB 与 5 台设备，入门门槛友好",
-      "提供专属优惠码 firefly"
-    ],
-    "disadvantages": [
-      "年付折算低价档位仅含 60GB/月且限制 3 台设备",
-      "非 IEPL 纯内网专线架构，极端晚高峰波动能力弱于纯专线"
     ],
     "statusLabel": "官方公开资料（未包含实时测速）",
     "lastVerified": "2026-12-04"

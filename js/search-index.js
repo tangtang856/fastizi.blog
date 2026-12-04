@@ -137,36 +137,20 @@ window.FASTIZI_SEARCH_INDEX = [
     "relPath": "review/breezenet/index.html"
   },
   {
-    "title": "隐形人资料库：全系套餐价格、流量与线路参数",
-    "description": "隐形人 结构化参数档案：包含各套餐周期、每 GB 成本核算、协议列表、支付方式与公开来源记录。",
-    "keywords": "隐形人套餐,隐形人价格,隐形人参数",
+    "title": "暮光网络资料库：全系套餐价格、流量与线路参数",
+    "description": "暮光网络 结构化参数档案：包含各套餐周期、每 GB 成本核算、协议列表、支付方式与公开来源记录。",
+    "keywords": "暮光网络套餐,暮光网络价格,暮光网络参数",
     "category": "airport",
     "categoryLabel": "机场档案",
-    "relPath": "airport/yinxingren/index.html"
+    "relPath": "airport/muguang/index.html"
   },
   {
-    "title": "隐形人深度评测：套餐价格、线路解析与优缺点核验",
-    "description": "隐形人 独立评测报告：梳理官方公开套餐、每 GB 成本、协议客户端支持、AI 与流媒体解锁声明及购买前注意事项。",
-    "keywords": "隐形人评测,隐形人怎么样,隐形人机场",
+    "title": "暮光网络深度评测：套餐价格、线路解析与优缺点核验",
+    "description": "暮光网络 独立评测报告：梳理官方公开套餐、每 GB 成本、协议客户端支持、AI 与流媒体解锁声明及购买前注意事项。",
+    "keywords": "暮光网络评测,暮光网络怎么样,暮光网络机场",
     "category": "review",
     "categoryLabel": "独立评测",
-    "relPath": "review/yinxingren/index.html"
-  },
-  {
-    "title": "闪跃 FlashLeap资料库：全系套餐价格、流量与线路参数",
-    "description": "闪跃 FlashLeap 结构化参数档案：包含各套餐周期、每 GB 成本核算、协议列表、支付方式与公开来源记录。",
-    "keywords": "闪跃 FlashLeap套餐,闪跃 FlashLeap价格,闪跃 FlashLeap参数",
-    "category": "airport",
-    "categoryLabel": "机场档案",
-    "relPath": "airport/flashleap/index.html"
-  },
-  {
-    "title": "闪跃 FlashLeap深度评测：套餐价格、线路解析与优缺点核验",
-    "description": "闪跃 FlashLeap 独立评测报告：梳理官方公开套餐、每 GB 成本、协议客户端支持、AI 与流媒体解锁声明及购买前注意事项。",
-    "keywords": "闪跃 FlashLeap评测,闪跃 FlashLeap怎么样,闪跃 FlashLeap机场",
-    "category": "review",
-    "categoryLabel": "独立评测",
-    "relPath": "review/flashleap/index.html"
+    "relPath": "review/muguang/index.html"
   },
   {
     "title": "飞猫云资料库：全系套餐价格、流量与线路参数",
@@ -183,22 +167,6 @@ window.FASTIZI_SEARCH_INDEX = [
     "category": "review",
     "categoryLabel": "独立评测",
     "relPath": "review/feimaoyun/index.html"
-  },
-  {
-    "title": "暮光网络资料库：全系套餐价格、流量与线路参数",
-    "description": "暮光网络 结构化参数档案：包含各套餐周期、每 GB 成本核算、协议列表、支付方式与公开来源记录。",
-    "keywords": "暮光网络套餐,暮光网络价格,暮光网络参数",
-    "category": "airport",
-    "categoryLabel": "机场档案",
-    "relPath": "airport/muguang/index.html"
-  },
-  {
-    "title": "暮光网络深度评测：套餐价格、线路解析与优缺点核验",
-    "description": "暮光网络 独立评测报告：梳理官方公开套餐、每 GB 成本、协议客户端支持、AI 与流媒体解锁声明及购买前注意事项。",
-    "keywords": "暮光网络评测,暮光网络怎么样,暮光网络机场",
-    "category": "review",
-    "categoryLabel": "独立评测",
-    "relPath": "review/muguang/index.html"
   },
   {
     "title": "无忧资料库：全系套餐价格、流量与线路参数",
@@ -233,36 +201,20 @@ window.FASTIZI_SEARCH_INDEX = [
     "relPath": "review/lingmao/index.html"
   },
   {
-    "title": "跨界资料库：全系套餐价格、流量与线路参数",
-    "description": "跨界 结构化参数档案：包含各套餐周期、每 GB 成本核算、协议列表、支付方式与公开来源记录。",
-    "keywords": "跨界套餐,跨界价格,跨界参数",
+    "title": "闪跃 FlashLeap资料库：全系套餐价格、流量与线路参数",
+    "description": "闪跃 FlashLeap 结构化参数档案：包含各套餐周期、每 GB 成本核算、协议列表、支付方式与公开来源记录。",
+    "keywords": "闪跃 FlashLeap套餐,闪跃 FlashLeap价格,闪跃 FlashLeap参数",
     "category": "airport",
     "categoryLabel": "机场档案",
-    "relPath": "airport/kuajiecloud/index.html"
+    "relPath": "airport/flashleap/index.html"
   },
   {
-    "title": "跨界深度评测：套餐价格、线路解析与优缺点核验",
-    "description": "跨界 独立评测报告：梳理官方公开套餐、每 GB 成本、协议客户端支持、AI 与流媒体解锁声明及购买前注意事项。",
-    "keywords": "跨界评测,跨界怎么样,跨界机场",
+    "title": "闪跃 FlashLeap深度评测：套餐价格、线路解析与优缺点核验",
+    "description": "闪跃 FlashLeap 独立评测报告：梳理官方公开套餐、每 GB 成本、协议客户端支持、AI 与流媒体解锁声明及购买前注意事项。",
+    "keywords": "闪跃 FlashLeap评测,闪跃 FlashLeap怎么样,闪跃 FlashLeap机场",
     "category": "review",
     "categoryLabel": "独立评测",
-    "relPath": "review/kuajiecloud/index.html"
-  },
-  {
-    "title": "飞V资料库：全系套餐价格、流量与线路参数",
-    "description": "飞V 结构化参数档案：包含各套餐周期、每 GB 成本核算、协议列表、支付方式与公开来源记录。",
-    "keywords": "飞V套餐,飞V价格,飞V参数",
-    "category": "airport",
-    "categoryLabel": "机场档案",
-    "relPath": "airport/feiv/index.html"
-  },
-  {
-    "title": "飞V深度评测：套餐价格、线路解析与优缺点核验",
-    "description": "飞V 独立评测报告：梳理官方公开套餐、每 GB 成本、协议客户端支持、AI 与流媒体解锁声明及购买前注意事项。",
-    "keywords": "飞V评测,飞V怎么样,飞V机场",
-    "category": "review",
-    "categoryLabel": "独立评测",
-    "relPath": "review/feiv/index.html"
+    "relPath": "review/flashleap/index.html"
   },
   {
     "title": "萤火虫（Firefly）资料库：全系套餐价格、流量与线路参数",
@@ -279,6 +231,54 @@ window.FASTIZI_SEARCH_INDEX = [
     "category": "review",
     "categoryLabel": "独立评测",
     "relPath": "review/firefly/index.html"
+  },
+  {
+    "title": "跨界资料库：全系套餐价格、流量与线路参数",
+    "description": "跨界 结构化参数档案：包含各套餐周期、每 GB 成本核算、协议列表、支付方式与公开来源记录。",
+    "keywords": "跨界套餐,跨界价格,跨界参数",
+    "category": "airport",
+    "categoryLabel": "机场档案",
+    "relPath": "airport/kuajiecloud/index.html"
+  },
+  {
+    "title": "跨界深度评测：套餐价格、线路解析与优缺点核验",
+    "description": "跨界 独立评测报告：梳理官方公开套餐、每 GB 成本、协议客户端支持、AI 与流媒体解锁声明及购买前注意事项。",
+    "keywords": "跨界评测,跨界怎么样,跨界机场",
+    "category": "review",
+    "categoryLabel": "独立评测",
+    "relPath": "review/kuajiecloud/index.html"
+  },
+  {
+    "title": "隐形人资料库：全系套餐价格、流量与线路参数",
+    "description": "隐形人 结构化参数档案：包含各套餐周期、每 GB 成本核算、协议列表、支付方式与公开来源记录。",
+    "keywords": "隐形人套餐,隐形人价格,隐形人参数",
+    "category": "airport",
+    "categoryLabel": "机场档案",
+    "relPath": "airport/yinxingren/index.html"
+  },
+  {
+    "title": "隐形人深度评测：套餐价格、线路解析与优缺点核验",
+    "description": "隐形人 独立评测报告：梳理官方公开套餐、每 GB 成本、协议客户端支持、AI 与流媒体解锁声明及购买前注意事项。",
+    "keywords": "隐形人评测,隐形人怎么样,隐形人机场",
+    "category": "review",
+    "categoryLabel": "独立评测",
+    "relPath": "review/yinxingren/index.html"
+  },
+  {
+    "title": "飞V资料库：全系套餐价格、流量与线路参数",
+    "description": "飞V 结构化参数档案：包含各套餐周期、每 GB 成本核算、协议列表、支付方式与公开来源记录。",
+    "keywords": "飞V套餐,飞V价格,飞V参数",
+    "category": "airport",
+    "categoryLabel": "机场档案",
+    "relPath": "airport/feiv/index.html"
+  },
+  {
+    "title": "飞V深度评测：套餐价格、线路解析与优缺点核验",
+    "description": "飞V 独立评测报告：梳理官方公开套餐、每 GB 成本、协议客户端支持、AI 与流媒体解锁声明及购买前注意事项。",
+    "keywords": "飞V评测,飞V怎么样,飞V机场",
+    "category": "review",
+    "categoryLabel": "独立评测",
+    "relPath": "review/feiv/index.html"
   },
   {
     "title": "梯子云 LadderCloud资料库：全系套餐价格、流量与线路参数",
