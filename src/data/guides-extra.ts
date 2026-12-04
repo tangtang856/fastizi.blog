@@ -6,7 +6,7 @@ export const EXTRA_GUIDES: EditorialArticle[] = [
   {
     section: "guides",
     slug: "v2rayn-setup",
-    title: "Windows v2rayN 安装与机场订阅配置完整教程 - Fastizi.blog",
+    title: "Windows v2rayN 安装与机场订阅配置完整教程 - 快梯观察",
     description: "Windows 系统使用开源客户端 v2rayN 导入机场订阅、切换 Xray/Sing-box 内核与启用路由分流的图文指南。",
     h1: "Windows v2rayN 客户端安装与机场订阅配置教程",
     categoryLabel: "使用教程 · Windows",
@@ -39,7 +39,7 @@ export const EXTRA_GUIDES: EditorialArticle[] = [
   {
     section: "guides",
     slug: "clash-verge-tun-mode",
-    title: "Clash Verge Rev 开启 TUN 虚拟网卡模式教程（接管游戏与终端） - Fastizi.blog",
+    title: "Clash Verge Rev 开启 TUN 虚拟网卡模式教程（接管游戏与终端） - 快梯观察",
     description: "讲解 Clash Verge Rev 安装服务模式（Service Mode）与开启 TUN 虚拟网卡模式接管命令行、桌面客户端与游戏流量的完整步骤。",
     h1: "Clash Verge Rev 开启 TUN 模式（虚拟网卡全局接管）教程",
     categoryLabel: "使用教程 · Windows",
@@ -67,7 +67,7 @@ export const EXTRA_GUIDES: EditorialArticle[] = [
   {
     section: "guides",
     slug: "windows-bypass-lan",
-    title: "Windows 开梯子后无法访问内网OA或路由器后台怎么办？绕过局域网设置 - Fastizi.blog",
+    title: "Windows 开梯子后无法访问内网OA或路由器后台怎么办？绕过局域网设置 - 快梯观察",
     description: "解决开启代理后内网系统、NAS、公司 OA 或 192.168 路由器管理页无法打开的绕过局域网配置方法。",
     h1: "Windows 开启代理后无法访问局域网/公司内网解决教程",
     categoryLabel: "使用教程 · Windows",
@@ -95,7 +95,7 @@ export const EXTRA_GUIDES: EditorialArticle[] = [
   {
     section: "guides",
     slug: "windows-system-proxy-fix",
-    title: "Windows 关闭梯子后浏览器彻底断网怎么修复？代理残留清理指南 - Fastizi.blog",
+    title: "Windows 关闭梯子后浏览器彻底断网怎么修复？代理残留清理指南 - 快梯观察",
     description: "彻底修复 Windows 异常退出代理软件或蓝屏重启后，系统代理端口未恢复导致 Edge/Chrome 无法上网的问题。",
     h1: "Windows 退出客户端后浏览器断网（代理残留）修复教程",
     categoryLabel: "使用教程 · Windows",
@@ -123,7 +123,7 @@ export const EXTRA_GUIDES: EditorialArticle[] = [
   {
     section: "guides",
     slug: "sing-box-windows",
-    title: "Windows Sing-box 客户端基础入门：轻量级下一代代理核心指南 - Fastizi.blog",
+    title: "Windows Sing-box 客户端基础入门：轻量级下一代代理核心指南 - 快梯观察",
     description: "介绍 Windows 平台使用 Sing-box 原生内核或图形前端（如 Nekoray/SFI）配置现代协议机场订阅的方法。",
     h1: "Windows Sing-box 客户端基础配置与订阅转换入门",
     categoryLabel: "使用教程 · Windows",
@@ -151,7 +151,7 @@ export const EXTRA_GUIDES: EditorialArticle[] = [
   {
     section: "guides",
     slug: "clash-verge-macos-rule",
-    title: "macOS Clash Verge Rev 规则分流与开机自启优化设置 - Fastizi.blog",
+    title: "macOS Clash Verge Rev 规则分流与开机自启优化设置 - 快梯观察",
     description: "macOS 平台配置 Clash Verge Rev 的默认规则分流、菜单栏状态显示与低功耗后台运行优化技巧。",
     h1: "macOS Clash Verge Rev 分流规则与菜单栏优化教程",
     categoryLabel: "使用教程 · macOS",
@@ -179,7 +179,7 @@ export const EXTRA_GUIDES: EditorialArticle[] = [
   {
     section: "guides",
     slug: "surge-macos-intro",
-    title: "macOS Surge 高级网络调试与机场托管配置入门教程 - Fastizi.blog",
+    title: "macOS Surge 高级网络调试与机场托管配置入门教程 - 快梯观察",
     description: "面向 Mac 开发者与进阶用户介绍 Surge for Mac 的托管订阅导入、增强模式（Enhanced Mode）与流量抓包基础。",
     h1: "macOS Surge 客户端托管订阅与增强模式入门教程",
     categoryLabel: "使用教程 · macOS",
@@ -207,7 +207,7 @@ export const EXTRA_GUIDES: EditorialArticle[] = [
   {
     section: "guides",
     slug: "macos-terminal-proxy",
-    title: "macOS 终端 Git、Homebrew、npm 与 curl 走梯子代理配置教程 - Fastizi.blog",
+    title: "macOS 终端 Git、Homebrew、npm 与 curl 走梯子代理配置教程 - 快梯观察",
     description: "手把手教你在 Mac 终端（zsh/bash）配置临时与快捷别名代理命令，解决 git clone、brew install 与 npm 卡死问题。",
     h1: "macOS 终端命令行（Git / Brew / npm）配置代理教程",
     categoryLabel: "使用教程 · macOS",
@@ -235,7 +235,7 @@ export const EXTRA_GUIDES: EditorialArticle[] = [
   {
     section: "guides",
     slug: "macos-apple-silicon-gatekeeper",
-    title: "macOS 提示“无法验证开发者”或“应用已损坏”怎么安全处理？ - Fastizi.blog",
+    title: "macOS 提示“无法验证开发者”或“应用已损坏”怎么安全处理？ - 快梯观察",
     description: "解释 macOS Gatekeeper 拦截未公证开源代理软件的原因，以及区分安全放行与危险破解包的校验方法。",
     h1: "macOS 安装开源代理客户端提示“已损坏”安全处理教程",
     categoryLabel: "使用教程 · macOS",
@@ -263,7 +263,7 @@ export const EXTRA_GUIDES: EditorialArticle[] = [
   {
     section: "guides",
     slug: "shadowrocket-rules",
-    title: "iOS Shadowrocket（小火箭）分流规则配置教程：国内直连与 AI 专用分组 - Fastizi.blog",
+    title: "iOS Shadowrocket（小火箭）分流规则配置教程：国内直连与 AI 专用分组 - 快梯观察",
     description: "教你在 iPhone 小火箭中配置规则分流、避免国内 App 消耗流量，以及单独为 ChatGPT/Claude 指定非香港节点。",
     h1: "iOS Shadowrocket（小火箭）规则分流与 AI 分组教程",
     categoryLabel: "使用教程 · iOS",
@@ -291,7 +291,7 @@ export const EXTRA_GUIDES: EditorialArticle[] = [
   {
     section: "guides",
     slug: "shadowrocket-dns-leak",
-    title: "iOS Shadowrocket 开启代理后依然有 DNS 泄露或定位异常怎么排查？ - Fastizi.blog",
+    title: "iOS Shadowrocket 开启代理后依然有 DNS 泄露或定位异常怎么排查？ - 快梯观察",
     description: "解析 iPhone 上 Shadowrocket 的 DNS 解析设置、DoH/DoT 加密开启及本地直连分流避免泄露的方法。",
     h1: "iOS Shadowrocket DNS 设置与防泄露排查教程",
     categoryLabel: "使用教程 · iOS",
@@ -319,7 +319,7 @@ export const EXTRA_GUIDES: EditorialArticle[] = [
   {
     section: "guides",
     slug: "stash-ios-guide",
-    title: "iOS Stash 客户端安装与 Clash 订阅无缝导入教程 - Fastizi.blog",
+    title: "iOS Stash 客户端安装与 Clash 订阅无缝导入教程 - 快梯观察",
     description: "介绍兼容 Clash YAML 语法的 iOS 端付费代理客户端 Stash 的基础界面、订阅导入与规则覆写用法。",
     h1: "iOS Stash 客户端（原生兼容 Clash 订阅）配置教程",
     categoryLabel: "使用教程 · iOS",
@@ -347,7 +347,7 @@ export const EXTRA_GUIDES: EditorialArticle[] = [
   {
     section: "guides",
     slug: "loon-ios-guide",
-    title: "iOS Loon 客户端使用入门：插件系统与机场订阅导入步骤 - Fastizi.blog",
+    title: "iOS Loon 客户端使用入门：插件系统与机场订阅导入步骤 - 快梯观察",
     description: "介绍 iOS 平台高颜值轻量网络工具 Loon 的基本使用方法、节点测速与常用基础插件管理。",
     h1: "iOS Loon 客户端安装与订阅配置入门教程",
     categoryLabel: "使用教程 · iOS",
@@ -375,7 +375,7 @@ export const EXTRA_GUIDES: EditorialArticle[] = [
   {
     section: "guides",
     slug: "quantumult-x-intro",
-    title: "iOS Quantumult X（圈X）基础配置教程：从零导入机场订阅 - Fastizi.blog",
+    title: "iOS Quantumult X（圈X）基础配置教程：从零导入机场订阅 - 快梯观察",
     description: "详解苹果生态进阶代理软件 Quantumult X（俗称圈X）的节点资源导入、策略图标切换与基础分流启用方法。",
     h1: "iOS Quantumult X（圈X）机场订阅导入与基础入门",
     categoryLabel: "使用教程 · iOS",
@@ -403,7 +403,7 @@ export const EXTRA_GUIDES: EditorialArticle[] = [
   {
     section: "guides",
     slug: "ios-apple-id-safety",
-    title: "iPhone 下载小火箭外区 Apple ID 安全指南：严防锁机风险 - Fastizi.blog",
+    title: "iPhone 下载小火箭外区 Apple ID 安全指南：严防锁机风险 - 快梯观察",
     description: "详细说明注册或使用非国区 Apple ID 购买 Shadowrocket 时的账号安全铁律，远离共享账号被锁风险。",
     h1: "iOS 使用外区 Apple ID 安全注意事项与防锁机教程",
     categoryLabel: "使用教程 · iOS",
@@ -431,7 +431,7 @@ export const EXTRA_GUIDES: EditorialArticle[] = [
   {
     section: "guides",
     slug: "v2rayng-setup",
-    title: "Android 安卓 v2rayNG 安装与机场订阅使用教程 - Fastizi.blog",
+    title: "Android 安卓 v2rayNG 安装与机场订阅使用教程 - 快梯观察",
     description: "安卓端老牌轻量开源客户端 v2rayNG 的下载、导入机场订阅、开启绕过大陆及故障排查步骤。",
     h1: "Android v2rayNG 客户端安装与机场订阅配置教程",
     categoryLabel: "使用教程 · Android",
@@ -459,7 +459,7 @@ export const EXTRA_GUIDES: EditorialArticle[] = [
   {
     section: "guides",
     slug: "nekobox-android",
-    title: "Android NekoBox for Android 安装配置教程（支持 Sing-box 内核） - Fastizi.blog",
+    title: "Android NekoBox for Android 安装配置教程（支持 Sing-box 内核） - 快梯观察",
     description: "介绍安卓端基于 Sing-box 的开源全协议代理软件 NekoBox（NB4A）的下载、订阅导入与协议兼容技巧。",
     h1: "Android NekoBox 客户端安装与全协议配置教程",
     categoryLabel: "使用教程 · Android",
@@ -487,7 +487,7 @@ export const EXTRA_GUIDES: EditorialArticle[] = [
   {
     section: "guides",
     slug: "android-per-app-proxy",
-    title: "安卓手机怎么让国内银行与外卖 App 不走梯子？分应用代理设置教程 - Fastizi.blog",
+    title: "安卓手机怎么让国内银行与外卖 App 不走梯子？分应用代理设置教程 - 快梯观察",
     description: "教你利用 Clash Meta for Android 与 v2rayNG 的访问控制/分应用代理功能，彻底解决开代理后国内软件变慢问题。",
     h1: "Android 分应用代理（仅海外 App 走梯子）设置教程",
     categoryLabel: "使用教程 · Android",
@@ -515,7 +515,7 @@ export const EXTRA_GUIDES: EditorialArticle[] = [
   {
     section: "guides",
     slug: "android-battery-keepalive",
-    title: "安卓锁屏几分钟梯子就断连怎么办？手机后台保活完整设置 - Fastizi.blog",
+    title: "安卓锁屏几分钟梯子就断连怎么办？手机后台保活完整设置 - 快梯观察",
     description: "针对小米 HyperOS、华为鸿蒙、OPPO ColorOS 与 vivo OriginOS 的省电杀后台机制，提供代理客户端锁屏保活方法。",
     h1: "Android 客户端锁屏断连与后台保活设置教程",
     categoryLabel: "使用教程 · Android",
@@ -543,7 +543,7 @@ export const EXTRA_GUIDES: EditorialArticle[] = [
   {
     section: "guides",
     slug: "android-tv-proxy",
-    title: "Android TV / 谷歌电视盒子安装代理客户端看 YouTube 4K 教程 - Fastizi.blog",
+    title: "Android TV / 谷歌电视盒子安装代理客户端看 YouTube 4K 教程 - 快梯观察",
     description: "教你在安卓电视、小米盒子或 Shield TV 上安装适配遥控器操作的代理客户端并导入机场订阅。",
     h1: "Android TV 电视盒子安装与遥控器配置代理教程",
     categoryLabel: "使用教程 · Android",
@@ -571,7 +571,7 @@ export const EXTRA_GUIDES: EditorialArticle[] = [
   {
     section: "guides",
     slug: "openwrt-openclash",
-    title: "OpenWrt 软路由 OpenClash 插件入门：全屋设备无感分流配置 - Fastizi.blog",
+    title: "OpenWrt 软路由 OpenClash 插件入门：全屋设备无感分流配置 - 快梯观察",
     description: "讲解 OpenWrt 路由器端部署 OpenClash 的基础模式选择（Fake-IP vs Redir-Host）、订阅导入与防止网关环路技巧。",
     h1: "OpenWrt 软路由 OpenClash 基础配置与防踩坑教程",
     categoryLabel: "使用教程 · 路由器",
@@ -599,7 +599,7 @@ export const EXTRA_GUIDES: EditorialArticle[] = [
   {
     section: "guides",
     slug: "openwrt-passwall",
-    title: "OpenWrt PassWall 插件配置机场订阅教程（轻量高效之选） - Fastizi.blog",
+    title: "OpenWrt PassWall 插件配置机场订阅教程（轻量高效之选） - 快梯观察",
     description: "对比 OpenClash，介绍性能开销更低的 OpenWrt 代理插件 PassWall 的节点订阅导入、分流设置与故障排查。",
     h1: "OpenWrt 路由器 PassWall 插件配置与订阅导入教程",
     categoryLabel: "使用教程 · 路由器",
@@ -627,7 +627,7 @@ export const EXTRA_GUIDES: EditorialArticle[] = [
   {
     section: "guides",
     slug: "linux-mihomo-cli",
-    title: "Linux 桌面与服务器配置 Mihomo (Clash Meta) 命令行教程 - Fastizi.blog",
+    title: "Linux 桌面与服务器配置 Mihomo (Clash Meta) 命令行教程 - 快梯观察",
     description: "针对 Ubuntu、Debian 与 Arch Linux 终端环境，部署 Mihomo 二进制内核、systemd 守护进程与 Web 面板控制。",
     h1: "Linux 系统部署 Mihomo 命令行代理与 systemd 服务教程",
     categoryLabel: "使用教程 · Linux",
@@ -655,7 +655,7 @@ export const EXTRA_GUIDES: EditorialArticle[] = [
   {
     section: "guides",
     slug: "subscription-converter-safe",
-    title: "机场订阅转换安全指南：不要把订阅链接发给来路不明的在线转换站 - Fastizi.blog",
+    title: "机场订阅转换安全指南：不要把订阅链接发给来路不明的在线转换站 - 快梯观察",
     description: "揭示第三方公共订阅转换 API 泄露订阅令牌与被盗用流量的风险，教你优先使用本地客户端解析或自建后端。",
     h1: "机场订阅转换安全警告与本地化替代方案教程",
     categoryLabel: "使用教程 · 安全",
@@ -683,7 +683,7 @@ export const EXTRA_GUIDES: EditorialArticle[] = [
   {
     section: "guides",
     slug: "client-url-test-vs-select",
-    title: "Clash 节点组选自动测速（url-test）还是手动选择（select）？实战指南 - Fastizi.blog",
+    title: "Clash 节点组选自动测速（url-test）还是手动选择（select）？实战指南 - 快梯观察",
     description: "深入分析代理客户端中自动选择（url-test）、故障转移（fallback）与手动选择（select）策略组的适用场景与 AI 防封禁忌。",
     h1: "代理客户端策略组选择指南：自动测速 vs 手动固定",
     categoryLabel: "使用教程 · 进阶",

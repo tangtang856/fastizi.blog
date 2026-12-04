@@ -2,7 +2,7 @@
 window.FASTIZI_SEARCH_INDEX = [
   {
     "title": "2026机场推荐与性价比梯子导航｜VPN机场节点评测与对比",
-    "description": "Fastizi.blog 提供中文机场推荐、VPN 机场节点参数核验、性价比机场每 GB 成本排行、独立评测、横向对比与 Windows/Android/iOS/macOS 全平台教程。",
+    "description": "快梯观察 提供中文机场推荐、VPN 机场节点参数核验、性价比机场每 GB 成本排行、独立评测、横向对比与 Windows/Android/iOS/macOS 全平台教程。",
     "keywords": "机场推荐,机场节点,性价比机场,梯子推荐,vpn,vpn机场,vpn节点,vpn推荐",
     "category": "home",
     "categoryLabel": "首页",
@@ -66,7 +66,7 @@ window.FASTIZI_SEARCH_INDEX = [
   },
   {
     "title": "机场排行榜中心：综合榜、性价比榜、低预算与稳定性榜",
-    "description": "汇总 Fastizi.blog 四大维度机场排行榜，全部采用公开可核验指标与透明每 GB 计算公式。",
+    "description": "汇总 快梯观察 四大维度机场排行榜，全部采用公开可核验指标与透明每 GB 计算公式。",
     "keywords": "机场排行榜,性价比机场排行,稳定机场榜单",
     "category": "ranking",
     "categoryLabel": "机场排行",
@@ -1457,49 +1457,49 @@ window.FASTIZI_SEARCH_INDEX = [
     "relPath": "blog/4k-streaming-family-combo/index.html"
   },
   {
-    "title": "Fastizi.blog 资料核验方法公开：为什么我们拒绝写虚构测速跑分？",
+    "title": "快梯观察 资料核验方法公开：为什么我们拒绝写虚构测速跑分？",
     "description": "透明说明本站机场数据库如何汇总外部公开参数、区分月付/年付/不限时，并坚持对未实测指标标注尚未核实。",
-    "keywords": "为什么我们不贴假测速截图？Fastizi.blog 机场数据库核验准则,站点理念",
+    "keywords": "为什么我们不贴假测速截图？快梯观察 机场数据库核验准则,站点理念",
     "category": "blog",
     "categoryLabel": "博客文章",
     "relPath": "blog/how-fastizi-audits-data/index.html"
   },
   {
     "title": "关于我们",
-    "description": "了解 Fastizi.blog 的定位、结构化机场数据库建设目标以及公开信息核验原则。",
-    "keywords": "关于 Fastizi.blog,Fastizi.blog",
+    "description": "了解 快梯观察 的定位、结构化机场数据库建设目标以及公开信息核验原则。",
+    "keywords": "关于 快梯观察,快梯观察",
     "category": "trust",
     "categoryLabel": "站点说明",
     "relPath": "about/index.html"
   },
   {
     "title": "编辑政策与评分规则说明",
-    "description": "公开说明 Fastizi.blog 的内容来源、机场推荐标准、排行榜计算公式、更新机制与商业推广披露准则。",
-    "keywords": "编辑政策、推荐标准与排名依据,Fastizi.blog",
+    "description": "公开说明 快梯观察 的内容来源、机场推荐标准、排行榜计算公式、更新机制与商业推广披露准则。",
+    "keywords": "编辑政策、推荐标准与排名依据,快梯观察",
     "category": "trust",
     "categoryLabel": "站点说明",
     "relPath": "editorial-policy/index.html"
   },
   {
     "title": "联系我们 · Gmail与Telegram商务合作与勘误通道",
-    "description": "Fastizi.blog 官方联系页面：通过 Gmail (xintangtang888@gmail.com) 或 Telegram (@xintangtang) 联系我们提交机场收录、价格更新与站点反馈。",
-    "keywords": "联系我们（商务合作与内容勘误）,Fastizi.blog",
+    "description": "快梯观察 官方联系页面：通过 Gmail (xintangtang888@gmail.com) 或 Telegram (@xintangtang) 联系我们提交机场收录、价格更新与站点反馈。",
+    "keywords": "联系我们（商务合作与内容勘误）,快梯观察",
     "category": "trust",
     "categoryLabel": "站点说明",
     "relPath": "contact/index.html"
   },
   {
     "title": "隐私政策",
-    "description": "Fastizi.blog 隐私政策：静态网站访问机制、本地交互数据处理说明与第三方链接提示。",
-    "keywords": "隐私政策,Fastizi.blog",
+    "description": "快梯观察 隐私政策：静态网站访问机制、本地交互数据处理说明与第三方链接提示。",
+    "keywords": "隐私政策,快梯观察",
     "category": "trust",
     "categoryLabel": "站点说明",
     "relPath": "privacy-policy/index.html"
   },
   {
     "title": "免责声明",
-    "description": "Fastizi.blog 免责声明：技术科普性质、信息时效性局限以及合法合规使用提醒。",
-    "keywords": "免责声明,Fastizi.blog",
+    "description": "快梯观察 免责声明：技术科普性质、信息时效性局限以及合法合规使用提醒。",
+    "keywords": "免责声明,快梯观察",
     "category": "trust",
     "categoryLabel": "站点说明",
     "relPath": "disclaimer/index.html"

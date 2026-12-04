@@ -59,7 +59,7 @@ export function buildHomePage(): { relPath: string; html: string; title: string;
     },
     {
       q: "为什么本站排行榜没有贴出晚高峰测速跑分图？",
-      a: "测速跑分受测试地点、宽带运营商与时段影响极大。为避免虚构测试结果，Fastizi.blog 只采用公开可核验的参数与计费规则进行排序，所有尚未经过连续实测的速率数据均明确标注为“尚未核实”。"
+      a: "测速跑分受测试地点、宽带运营商与时段影响极大。为避免虚构测试结果，快梯观察 只采用公开可核验的参数与计费规则进行排序，所有尚未经过连续实测的速率数据均明确标注为“尚未核实”。"
     }
   ];
 
@@ -74,7 +74,7 @@ export function buildHomePage(): { relPath: string; html: string; title: string;
         <span class="hero-eyebrow">2026 中文机场与 VPN 节点独立核验平台</span>
         <h1>机场推荐、梯子推荐与节点选购指南：结构化核验、套餐对比与教程</h1>
         <p class="hero-lead">
-          Fastizi.blog 面向需要稳定跨境网络访问的用户，围绕<strong>机场推荐</strong>、<strong>性价比机场</strong>、<strong>梯子推荐</strong>与 <strong>VPN 节点</strong>建立透明参数档案。坚持按纯月付每 GB 成本、IEPL/IPLC 专线架构、协议兼容与地区测速参考给出客观决策依据。
+          快梯观察 面向需要稳定跨境网络访问的用户，围绕<strong>机场推荐</strong>、<strong>性价比机场</strong>、<strong>梯子推荐</strong>与 <strong>VPN 节点</strong>建立透明参数档案。坚持按纯月付每 GB 成本、IEPL/IPLC 专线架构、协议兼容与地区测速参考给出客观决策依据。
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="${prefix}ranking/overall/index.html">查看 #1–#14 综合排行</a>
@@ -482,9 +482,9 @@ export function buildHomePage(): { relPath: string; html: string; title: string;
   </section>
   `;
 
-  const title = "2026机场推荐与性价比梯子导航｜VPN机场节点评测与对比 - Fastizi.blog";
+  const title = "2026机场推荐与性价比梯子导航｜VPN机场节点评测与对比 - 快梯观察";
   const desc =
-    "Fastizi.blog 提供中文机场推荐、VPN 机场节点参数核验、性价比机场每 GB 成本排行、独立评测、横向对比与 Windows/Android/iOS/macOS 全平台教程。";
+    "快梯观察 提供中文机场推荐、VPN 机场节点参数核验、性价比机场每 GB 成本排行、独立评测、横向对比与 Windows/Android/iOS/macOS 全平台教程。";
   const homeKeywords = "机场推荐,机场节点,性价比机场,梯子推荐,vpn,vpn机场,vpn节点,vpn推荐";
 
   const html = renderPage({
@@ -497,14 +497,14 @@ export function buildHomePage(): { relPath: string; html: string; title: string;
       {
         "@context": "https://schema.org",
         "@type": "Organization",
-        name: "Fastizi.blog",
+        name: "快梯观察",
         url: `${SITE_DOMAIN}/`,
         description: desc
       },
       {
         "@context": "https://schema.org",
         "@type": "WebSite",
-        name: "Fastizi.blog",
+        name: "快梯观察",
         url: `${SITE_DOMAIN}/`,
         potentialAction: {
           "@type": "SearchAction",
@@ -534,7 +534,7 @@ export function buildRecommendPages() {
   {
     const relPath = "recommend/index.html";
     const prefix = prefixForPath(relPath);
-    const title = "梯子推荐与按需求机场专题汇总 - Fastizi.blog";
+    const title = "梯子推荐与按需求机场专题汇总 - 快梯观察";
     const desc = "按低预算、高端 IEPL 专线、新手入门、稳定优先、AI 服务与流媒体解锁六大核心场景分类推荐机场与 VPN 节点。";
     const bodyHtml = `
     <section class="section">
@@ -575,7 +575,7 @@ export function buildRecommendPages() {
           {
             "@context": "https://schema.org",
             "@type": "ItemList",
-            name: "Fastizi.blog 机场推荐专题",
+            name: "快梯观察 机场推荐专题",
             itemListElement: RECOMMEND_TOPICS.map((t, idx) => ({
               "@type": "ListItem",
               position: idx + 1,
@@ -693,8 +693,8 @@ export function buildRankingPages() {
   {
     const relPath = "ranking/index.html";
     const prefix = prefixForPath(relPath);
-    const title = "机场排行榜中心：综合榜、性价比榜、低预算与稳定性榜 - Fastizi.blog";
-    const desc = "汇总 Fastizi.blog 四大维度机场排行榜，全部采用公开可核验指标与透明每 GB 计算公式。";
+    const title = "机场排行榜中心：综合榜、性价比榜、低预算与稳定性榜 - 快梯观察";
+    const desc = "汇总 快梯观察 四大维度机场排行榜，全部采用公开可核验指标与透明每 GB 计算公式。";
     const rankCards = [
       { path: "ranking/overall/index.html", name: "2026 综合排行榜", desc: "依据计费透明度、线路架构、协议兼容与设备政策四项公开维度汇总（满分 100 分）。" },
       { path: "ranking/value/index.html", name: "性价比每 GB 排行榜", desc: "仅纳入已核实月付套餐，按折算月费 ÷ 实际可用流量由低到高排序。" },
@@ -762,7 +762,7 @@ export function buildRankingPages() {
     const relPath = "ranking/overall/index.html";
     const prefix = prefixForPath(relPath);
     const ranked = getSortedOverall();
-    const title = "2026机场综合排行榜：公开维度核验评分 - Fastizi.blog";
+    const title = "2026机场综合排行榜：公开维度核验评分 - 快梯观察";
     const desc = "基于计费透明度、线路架构、协议兼容与设备政策四项可核验维度的机场综合排行榜，不含虚构测速结果。";
 
     const bodyHtml = `
@@ -888,7 +888,7 @@ export function buildRankingPages() {
   {
     const relPath = "ranking/value/index.html";
     const prefix = prefixForPath(relPath);
-    const title = "性价比机场排行榜：按每GB单价与周期实算对比 - Fastizi.blog";
+    const title = "性价比机场排行榜：按每GB单价与周期实算对比 - 快梯观察";
     const desc = "严格区分月付与年付、折算美元汇率与流量倍率的性价比机场排行榜，未核实或不限时套餐不参与自动排序。";
 
     const verifiedMonthlyRows = AIRPORTS.flatMap((a) =>
@@ -1076,7 +1076,7 @@ export function buildRankingPages() {
   {
     const relPath = "ranking/budget/index.html";
     const prefix = prefixForPath(relPath);
-    const title = "低预算机场门槛排行榜：按起步月付排序 - Fastizi.blog";
+    const title = "低预算机场门槛排行榜：按起步月付排序 - 快梯观察";
     const desc = "按最低已核实月付门槛由低到高排序的低预算机场排行榜，帮助预算有限的新手控制首月试错成本。";
 
     const budgetSorted = AIRPORTS.filter((a) => a.plans.some((p) => p.verified && p.cycle === "monthly"))
@@ -1158,7 +1158,7 @@ export function buildRankingPages() {
   {
     const relPath = "ranking/stable/index.html";
     const prefix = prefixForPath(relPath);
-    const title = "稳定性导向机场排行榜：运营年限与专线架构对比 - Fastizi.blog";
+    const title = "稳定性导向机场排行榜：运营年限与专线架构对比 - 快梯观察";
     const desc = "依据运营年限、专线/容灾架构（IEPL/IPLC/自动换 IP）及防拥挤分组策略整理的稳定性参考排行榜。";
 
     const stableSorted = [...AIRPORTS].sort(
@@ -1241,7 +1241,7 @@ export function buildAirportAndReviewPages() {
   {
     const relPath = "airport/index.html";
     const prefix = prefixForPath(relPath);
-    const title = "机场资料数据库目录：公开套餐、协议与核验状态 - Fastizi.blog";
+    const title = "机场资料数据库目录：公开套餐、协议与核验状态 - 快梯观察";
     const desc = "集中查阅已建档 VPN 机场的套餐明细、节点地区、支持协议、设备并发限制与资料核验状态。";
     const bodyHtml = `
     <section class="section">
@@ -1275,7 +1275,7 @@ export function buildAirportAndReviewPages() {
   {
     const relPath = "review/index.html";
     const prefix = prefixForPath(relPath);
-    const title = "独立机场评测中心：优缺点、适用人群与风险提示 - Fastizi.blog";
+    const title = "独立机场评测中心：优缺点、适用人群与风险提示 - 快梯观察";
     const desc = "阅读各主流机场品牌的 17 项标准化独立评测，清晰区分官方公开资料与尚未核实信息。";
     const bodyHtml = `
     <section class="section">
@@ -1327,7 +1327,7 @@ export function buildAirportAndReviewPages() {
     {
       const relPath = `airport/${airport.slug}/index.html`;
       const prefix = prefixForPath(relPath);
-      const title = `${airport.name}机场怎么样？套餐价格、流量配额、节点机房与测速档案 - Fastizi.blog`;
+      const title = `${airport.name}机场怎么样？套餐价格、流量配额、节点机房与测速档案 - 快梯观察`;
       const desc = `${airport.name}（${shortName}）完整参数档案：${airport.lineType}架构，${formatStartingPrice(airport)}起步（${planSummaryText}），覆盖${airport.regions.join("、")}等节点，汇总协议支持、并发数及第三方测速基准数据。`;
       const keywords = `${shortName},${shortName}机场,${airport.name}套餐价格,${airport.name}流量,${airport.name}节点,${airport.name}测速,${airport.lineType}${airport.promoCode ? `,${airport.promoCode}` : ""}`;
 
@@ -1467,7 +1467,7 @@ export function buildAirportAndReviewPages() {
               ${airport.sources.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}
               <li>深度文章入口：<a href="${prefix}review/${airport.slug}/index.html">${escapeHtml(airport.name)} 完整评测（优缺点分析、同类横比与 FAQ 问答）</a></li>
             </ul>
-            <p class="section-subtitle">档案维护人：Fastizi.blog 编辑整理 · 最后核验日期：${escapeHtml(airport.lastVerified || TODAY)}</p>
+            <p class="section-subtitle">档案维护人：快梯观察 编辑整理 · 最后核验日期：${escapeHtml(airport.lastVerified || TODAY)}</p>
           </div>
           ${renderPostPager(
             { label: "上一家品牌档案", title: prevAirport.name, href: `${prefix}airport/${prevAirport.slug}/index.html` },
@@ -1505,7 +1505,7 @@ export function buildAirportAndReviewPages() {
     {
       const relPath = `review/${airport.slug}/index.html`;
       const prefix = prefixForPath(relPath);
-      const title = `${shortName}如何？2026${airport.name}机场评测：套餐价格、流量与节点测速分析 - Fastizi.blog`;
+      const title = `${shortName}如何？2026${airport.name}机场评测：套餐价格、流量与节点测速分析 - 快梯观察`;
       const benchmarkSnippet = hkRow
         ? `第三方档案参考香港节点约${hkRow.ping}、峰值${hkRow.peakDownload}`
         : `提供多地区主流节点`;
@@ -1797,7 +1797,7 @@ export function buildAirportAndReviewPages() {
               description: desc,
               datePublished: airport.lastVerified || TODAY,
               dateModified: airport.lastVerified || TODAY,
-              author: { "@type": "Organization", name: "Fastizi.blog" },
+              author: { "@type": "Organization", name: "快梯观察" },
               mainEntityOfPage: canonicalUrl(relPath)
             }
           ],
@@ -1813,7 +1813,7 @@ export function buildAirportAndReviewPages() {
 export function buildComparePage() {
   const relPath = "compare/index.html";
   const prefix = prefixForPath(relPath);
-  const title = "机场横向对比工具：价格、每GB成本、协议与解锁一屏比较 - Fastizi.blog";
+  const title = "机场横向对比工具：价格、每GB成本、协议与解锁一屏比较 - 快梯观察";
   const desc = "在线对比 2–4 家机场或 VPN 机场的套餐价格、月付流量、每 GB 成本、线路协议、设备限制与 AI/流媒体支持情况。";
 
   const defaults = AIRPORTS.slice(0, 3);
@@ -1909,7 +1909,7 @@ export function buildEditorialPages() {
   }> = [
     {
       section: "guides",
-      title: "VPN与代理客户端新手使用教程中心（全平台） - Fastizi.blog",
+      title: "VPN与代理客户端新手使用教程中心（全平台） - 快梯观察",
       desc: "涵盖 Windows、Android、iOS（Shadowrocket）、macOS 主流代理客户端下载、订阅导入与常见故障排查教程。",
       h1: "全平台 VPN 与代理客户端使用教程中心",
       lead: "从安装正版开源客户端到导入机场订阅、开启规则分流与排查订阅报错，按你的设备平台选择对应教程即可快速上手。",
@@ -1918,7 +1918,7 @@ export function buildEditorialPages() {
     },
     {
       section: "blog",
-      title: "选型指南与避坑博客文章列表 - Fastizi.blog",
+      title: "选型指南与避坑博客文章列表 - 快梯观察",
       desc: "围绕新手选机场、每 GB 成本计算、VPN 机场差异、AI 节点防风控与主备容灾搭配的原创深度文章。",
       h1: "机场选型指南与深度专题文章",
       lead: "所有文章围绕用户真实搜索意图撰写，坚持先给结论、再拆解技术原理与可验证依据，拒绝拼凑洗稿。",
@@ -1927,7 +1927,7 @@ export function buildEditorialPages() {
     },
     {
       section: "glossary",
-      title: "机场与代理技术知识百科（术语表） - Fastizi.blog",
+      title: "机场与代理技术知识百科（术语表） - 快梯观察",
       desc: "系统解释 IEPL/IPLC 专线、CN2 GIA、AS9929、Shadowsocks/Trojan/Reality/Hysteria 2、流量倍率与原生 IP 等专业术语。",
       h1: "机场节点与代理网络知识百科",
       lead: "读懂机场详情页里的专业参数：线路简称、协议代号、倍率扣费与 IP 类型不再一头雾水。",
@@ -2057,7 +2057,7 @@ export function buildEditorialPages() {
           <div class="article-meta">
             <span><strong>发布日期：</strong>${escapeHtml(art.publishedDate)}</span>
             <span><strong>更新日期：</strong>${escapeHtml(art.updatedDate)}</span>
-            <span><strong>编辑：</strong>Fastizi.blog</span>
+            <span><strong>编辑：</strong>快梯观察</span>
           </div>
 
           <div class="callout">
@@ -2152,7 +2152,7 @@ export function buildEditorialPages() {
         relFilePath: relPath,
         title: art.title,
         description: art.description,
-        keywords: `${art.h1},${art.categoryLabel},Fastizi.blog`,
+        keywords: `${art.h1},${art.categoryLabel},快梯观察`,
         activeNav: navMap[art.section],
         ogType: "article",
         breadcrumbs: [
@@ -2168,7 +2168,7 @@ export function buildEditorialPages() {
             description: art.description,
             datePublished: art.publishedDate,
             dateModified: art.updatedDate,
-            author: { "@type": "Organization", name: "Fastizi.blog" },
+            author: { "@type": "Organization", name: "快梯观察" },
             mainEntityOfPage: canonicalUrl(relPath)
           }
         ],
@@ -2192,14 +2192,14 @@ export function buildTrustAndUtilityPages() {
   }> = [
     {
       slug: "about",
-      title: "关于我们 - Fastizi.blog",
-      desc: "了解 Fastizi.blog 的定位、结构化机场数据库建设目标以及公开信息核验原则。",
-      h1: "关于 Fastizi.blog",
+      title: "关于我们 - 快梯观察",
+      desc: "了解 快梯观察 的定位、结构化机场数据库建设目标以及公开信息核验原则。",
+      h1: "关于 快梯观察",
       sections: [
         {
           heading: "站点定位",
           body: [
-            "Fastizi.blog 是一个以中文网络工具与跨境代理技术科普、机场参数核验和全平台客户端教程为核心内容的静态资讯站。",
+            "快梯观察 是一个以中文网络工具与跨境代理技术科普、机场参数核验和全平台客户端教程为核心内容的静态资讯站。",
             "我们致力于帮助普通用户在信息繁杂的市场中，以结构化、可复核的方式对比价格、流量倍率、协议兼容性与使用风险。"
           ]
         },
@@ -2214,8 +2214,8 @@ export function buildTrustAndUtilityPages() {
     },
     {
       slug: "editorial-policy",
-      title: "编辑政策与评分规则说明 - Fastizi.blog",
-      desc: "公开说明 Fastizi.blog 的内容来源、机场推荐标准、排行榜计算公式、更新机制与商业推广披露准则。",
+      title: "编辑政策与评分规则说明 - 快梯观察",
+      desc: "公开说明 快梯观察 的内容来源、机场推荐标准、排行榜计算公式、更新机制与商业推广披露准则。",
       h1: "编辑政策、推荐标准与排名依据",
       sections: [
         {
@@ -2248,8 +2248,8 @@ export function buildTrustAndUtilityPages() {
     },
     {
       slug: "contact",
-      title: "联系我们 · Gmail与Telegram商务合作与勘误通道 - Fastizi.blog",
-      desc: "Fastizi.blog 官方联系页面：通过 Gmail (xintangtang888@gmail.com) 或 Telegram (@xintangtang) 联系我们提交机场收录、价格更新与站点反馈。",
+      title: "联系我们 · Gmail与Telegram商务合作与勘误通道 - 快梯观察",
+      desc: "快梯观察 官方联系页面：通过 Gmail (xintangtang888@gmail.com) 或 Telegram (@xintangtang) 联系我们提交机场收录、价格更新与站点反馈。",
       h1: "联系我们（商务合作与内容勘误）",
       sections: [
         {
@@ -2269,7 +2269,7 @@ export function buildTrustAndUtilityPages() {
                 </div>
                 <p style="font-size:0.84rem;color:var(--text-secondary);margin:0;">适合正式商务对接、品牌白皮书投递、套餐勘误及版权沟通，通常 24 小时内回复。</p>
                 <div class="contact-channel-btns">
-                  <a class="btn-ch btn-ch-gmail" href="mailto:xintangtang888@gmail.com?subject=Fastizi.blog%20%E5%95%86%E5%8A%A1%E5%90%88%E4%BD%9C%E4%B8%8E%E8%B5%84%E6%96%99%E6%A0%B8%E9%AA%8C">立即发送 Gmail</a>
+                  <a class="btn-ch btn-ch-gmail" href="mailto:xintangtang888@gmail.com?subject=快梯观察%20%E5%95%86%E5%8A%A1%E5%90%88%E4%BD%9C%E4%B8%8E%E8%B5%84%E6%96%99%E6%A0%B8%E9%AA%8C">立即发送 Gmail</a>
                   <button class="btn-ch-copy" type="button" data-copy="xintangtang888@gmail.com">复制邮箱</button>
                 </div>
               </div>
@@ -2303,14 +2303,14 @@ export function buildTrustAndUtilityPages() {
     },
     {
       slug: "privacy-policy",
-      title: "隐私政策 - Fastizi.blog",
-      desc: "Fastizi.blog 隐私政策：静态网站访问机制、本地交互数据处理说明与第三方链接提示。",
+      title: "隐私政策 - 快梯观察",
+      desc: "快梯观察 隐私政策：静态网站访问机制、本地交互数据处理说明与第三方链接提示。",
       h1: "隐私政策",
       sections: [
         {
           heading: "数据收集说明",
           body: [
-            "Fastizi.blog 为纯静态 HTML 内容网站，不提供用户注册登录，不要求输入个人身份证件、手机号或支付凭证。",
+            "快梯观察 为纯静态 HTML 内容网站，不提供用户注册登录，不要求输入个人身份证件、手机号或支付凭证。",
             "站内搜索与机场横向比较工具均完全在您的浏览器本地内存运行，不会向本站服务器上传您的搜索关键词或对比选择记录。"
           ]
         },
@@ -2325,14 +2325,14 @@ export function buildTrustAndUtilityPages() {
     },
     {
       slug: "disclaimer",
-      title: "免责声明 - Fastizi.blog",
-      desc: "Fastizi.blog 免责声明：技术科普性质、信息时效性局限以及合法合规使用提醒。",
+      title: "免责声明 - 快梯观察",
+      desc: "快梯观察 免责声明：技术科普性质、信息时效性局限以及合法合规使用提醒。",
       h1: "免责声明",
       sections: [
         {
           heading: "内容参考性质",
           body: [
-            "Fastizi.blog 所刊载的代理软件教程、网络架构科普及第三方机场资料整理，仅用于跨境网络技术研究与信息对比参考，不构成对任何第三方服务的担保或诱导购买承诺。"
+            "快梯观察 所刊载的代理软件教程、网络架构科普及第三方机场资料整理，仅用于跨境网络技术研究与信息对比参考，不构成对任何第三方服务的担保或诱导购买承诺。"
           ]
         },
         {
@@ -2379,14 +2379,14 @@ export function buildTrustAndUtilityPages() {
       relPath,
       title: item.title,
       desc: item.desc,
-      keywords: `${item.h1},Fastizi.blog`,
+      keywords: `${item.h1},快梯观察`,
       cat: "trust",
       catLabel: "站点说明",
       html: renderPage({
         relFilePath: relPath,
         title: item.title,
         description: item.desc,
-        keywords: `${item.h1},Fastizi.blog`,
+        keywords: `${item.h1},快梯观察`,
         activeNav: "other",
         breadcrumbs: [{ label: "首页", relPath: "index.html" }, { label: item.h1 }],
         bodyHtml
@@ -2397,8 +2397,8 @@ export function buildTrustAndUtilityPages() {
   // Search Page (noindex, follow; works offline via js/search-index.js)
   {
     const relPath = "search/index.html";
-    const title = "站内搜索：快速检索机场评测、教程与百科 - Fastizi.blog";
-    const desc = "在 Fastizi.blog 站内快速检索机场推荐专题、品牌评测、每 GB 排行、客户端教程与知识百科。";
+    const title = "站内搜索：快速检索机场评测、教程与百科 - 快梯观察";
+    const desc = "在 快梯观察 站内快速检索机场推荐专题、品牌评测、每 GB 排行、客户端教程与知识百科。";
     const bodyHtml = `
     <section class="section">
       <div class="container">
@@ -2430,7 +2430,7 @@ export function buildTrustAndUtilityPages() {
       relPath,
       title,
       desc,
-      keywords: "站内搜索,Fastizi.blog",
+      keywords: "站内搜索,快梯观察",
       cat: "utility",
       catLabel: "搜索",
       noindex: true,
@@ -2450,8 +2450,8 @@ export function buildTrustAndUtilityPages() {
   // 404 Page (noindex, excluded from sitemap)
   {
     const relPath = "404.html";
-    const title = "页面未找到 (404) - Fastizi.blog";
-    const desc = "您访问的页面可能已移动或不存在，请返回 Fastizi.blog 首页或使用站内搜索查找所需机场资讯。";
+    const title = "页面未找到 (404) - 快梯观察";
+    const desc = "您访问的页面可能已移动或不存在，请返回 快梯观察 首页或使用站内搜索查找所需机场资讯。";
     const bodyHtml = `
     <section class="section">
       <div class="container">

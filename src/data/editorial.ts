@@ -44,7 +44,7 @@ export const RECOMMEND_TOPICS: RecommendTopic[] = [
     slug: "budget",
     name: "低预算与高性价比机场推荐",
     shortLabel: "低预算",
-    title: "低预算便宜机场推荐：低门槛月付方案对比 - Fastizi.blog",
+    title: "低预算便宜机场推荐：低门槛月付方案对比 - 快梯观察",
     description:
       "整理低预算与高性价比机场推荐方案，聚焦月付门槛、实际可用流量与每 GB 成本核算，避免低价年付踩坑。",
     h1: "低预算与低门槛月付机场推荐",
@@ -73,7 +73,7 @@ export const RECOMMEND_TOPICS: RecommendTopic[] = [
     slug: "premium",
     name: "高端 IEPL / IPLC 专线机场推荐",
     shortLabel: "高端专线",
-    title: "高端IEPL/IPLC专线机场推荐：低延迟主力方案 - Fastizi.blog",
+    title: "高端IEPL/IPLC专线机场推荐：低延迟主力方案 - 快梯观察",
     description:
       "面向开发者、远程办公与重度用户的 IEPL/IPLC 专线机场推荐，对比专线架构、分组限速策略与多国节点覆盖。",
     h1: "高端 IEPL / IPLC 专线机场推荐",
@@ -98,7 +98,7 @@ export const RECOMMEND_TOPICS: RecommendTopic[] = [
     slug: "beginner",
     name: "新手入门机场推荐",
     shortLabel: "新手入门",
-    title: "新手入门梯子与机场推荐：客户端简单、支持月付方案 - Fastizi.blog",
+    title: "新手入门梯子与机场推荐：客户端简单、支持月付方案 - 快梯观察",
     description:
       "专为首次接触机场与代理客户端的新手整理：重点考察客户端兼容性、一键订阅便利度、月付试错成本与基础避坑清单。",
     h1: "新手入门机场推荐与购买避坑指南",
@@ -123,7 +123,7 @@ export const RECOMMEND_TOPICS: RecommendTopic[] = [
     slug: "stable",
     name: "稳定优先型机场节点推荐",
     shortLabel: "稳定优先",
-    title: "稳定机场节点推荐：BGP中转与IEPL专线线路对比 - Fastizi.blog",
+    title: "稳定机场节点推荐：BGP中转与IEPL专线线路对比 - 快梯观察",
     description:
       "围绕长期可用性、运营年限与容灾机制梳理稳定优先型机场节点推荐，提供主备双机场搭配建议。",
     h1: "稳定优先型机场节点推荐与线路核验",
@@ -148,7 +148,7 @@ export const RECOMMEND_TOPICS: RecommendTopic[] = [
     slug: "ai",
     name: "AI 服务专用机场推荐",
     shortLabel: "AI 服务",
-    title: "ChatGPT与Claude AI专用机场推荐：节点解锁核验 - Fastizi.blog",
+    title: "ChatGPT与Claude AI专用机场推荐：节点解锁核验 - 快梯观察",
     description:
       "针对 ChatGPT、Claude、Gemini 与 Cursor 等 AI 工具的机场节点推荐，解析 IP 纯净度要求与香港节点限制。",
     h1: "AI 服务（ChatGPT / Claude / Gemini）专用机场推荐",
@@ -173,7 +173,7 @@ export const RECOMMEND_TOPICS: RecommendTopic[] = [
     slug: "streaming",
     name: "流媒体解锁机场推荐",
     shortLabel: "流媒体",
-    title: "Netflix与Disney+流媒体解锁机场推荐 - Fastizi.blog",
+    title: "Netflix与Disney+流媒体解锁机场推荐 - 快梯观察",
     description:
       "针对 Netflix、Disney+、YouTube 4K 与动画疯等流媒体解锁需求的机场推荐与流量规划建议。",
     h1: "流媒体解锁机场推荐：Netflix 与 Disney+ 兼容整理",
@@ -201,7 +201,7 @@ const CORE_EDITORIAL_ARTICLES: EditorialArticle[] = [
   {
     section: "guides",
     slug: "windows",
-    title: "Windows电脑梯子教程：Clash Verge Rev安装与订阅导入 - Fastizi.blog",
+    title: "Windows电脑梯子教程：Clash Verge Rev安装与订阅导入 - 快梯观察",
     description: "Windows 10/11 使用 Clash Verge Rev 与 v2rayN 配置机场订阅的完整图文步骤教程，含 TUN 模式与分流说明。",
     h1: "Windows 客户端使用教程（Clash Verge Rev / v2rayN）",
     categoryLabel: "使用教程 · Windows",
@@ -249,7 +249,7 @@ const CORE_EDITORIAL_ARTICLES: EditorialArticle[] = [
   {
     section: "guides",
     slug: "android",
-    title: "Android安卓手机梯子教程：Clash Meta安装配置指南 - Fastizi.blog",
+    title: "Android安卓手机梯子教程：Clash Meta安装配置指南 - 快梯观察",
     description: "Android 手机端安装 Clash Meta for Android 与 v2rayNG 的步骤详解，包括订阅更新、分流应用与后台保活设置。",
     h1: "Android 安卓客户端安装与订阅配置教程",
     categoryLabel: "使用教程 · Android",
@@ -293,7 +293,7 @@ const CORE_EDITORIAL_ARTICLES: EditorialArticle[] = [
   {
     section: "guides",
     slug: "ios",
-    title: "iOS小火箭Shadowrocket教程：外区ID与节点导入步骤 - Fastizi.blog",
+    title: "iOS小火箭Shadowrocket教程：外区ID与节点导入步骤 - 快梯观察",
     description: "iPhone 与 iPad 配置 Shadowrocket（小火箭）的完整步骤说明，包含美区 Apple ID 注意事项、订阅导入与防隐私风险提示。",
     h1: "iOS 苹果客户端（Shadowrocket）使用教程",
     categoryLabel: "使用教程 · iOS",
@@ -340,7 +340,7 @@ const CORE_EDITORIAL_ARTICLES: EditorialArticle[] = [
   {
     section: "guides",
     slug: "macos",
-    title: "macOS苹果电脑梯子教程：Clash Verge Rev系统代理设置 - Fastizi.blog",
+    title: "macOS苹果电脑梯子教程：Clash Verge Rev系统代理设置 - 快梯观察",
     description: "MacBook / iMac (Apple Silicon 与 Intel) 配置 Clash Verge Rev 与 Surge 的实操指南，含终端环境变量设置。",
     h1: "macOS 客户端安装与系统代理配置教程",
     categoryLabel: "使用教程 · macOS",
@@ -375,7 +375,7 @@ const CORE_EDITORIAL_ARTICLES: EditorialArticle[] = [
   {
     section: "guides",
     slug: "subscription-import",
-    title: "机场订阅链接怎么导入？常见拉取失败排查指南 - Fastizi.blog",
+    title: "机场订阅链接怎么导入？常见拉取失败排查指南 - 快梯观察",
     description: "解决机场订阅下载失败、节点全部超时、格式不识别与本地时间误差等常见客户端报错的完整排查手册。",
     h1: "机场订阅链接导入方法与常见报错排查",
     categoryLabel: "使用教程 · 排障",
@@ -413,7 +413,7 @@ const CORE_EDITORIAL_ARTICLES: EditorialArticle[] = [
   {
     section: "blog",
     slug: "how-to-choose-airport",
-    title: "新手怎么选机场不踩坑？五个核验维度与月付原则 - Fastizi.blog",
+    title: "新手怎么选机场不踩坑？五个核验维度与月付原则 - 快梯观察",
     description: "总结新手挑选靠谱 VPN 机场与梯子的五个实战核验标准：月付门槛、线路架构、每 GB 成本、服务条款与容灾策略。",
     h1: "新手如何选择靠谱机场？五个核心判断维度",
     categoryLabel: "选型指南",
@@ -451,7 +451,7 @@ const CORE_EDITORIAL_ARTICLES: EditorialArticle[] = [
         ]
       }
     ],
-    sources: ["Fastizi.blog 编辑部机场评估框架", "公开服务条款核对清单"],
+    sources: ["快梯观察 编辑部机场评估框架", "公开服务条款核对清单"],
     relatedLinks: [
       { label: "机场综合排行榜", path: "ranking/overall/index.html" },
       { label: "机场横向比较工具", path: "compare/index.html" },
@@ -467,7 +467,7 @@ const CORE_EDITORIAL_ARTICLES: EditorialArticle[] = [
   {
     section: "blog",
     slug: "cost-per-gb-guide",
-    title: "机场每GB单价怎么算？警惕流量倍率与年付陷阱 - Fastizi.blog",
+    title: "机场每GB单价怎么算？警惕流量倍率与年付陷阱 - 快梯观察",
     description: "深入拆解性价比机场的真实流量单价计算公式：月付折算、流量倍率折损与不限时套餐的正确对比方法。",
     h1: "如何正确计算性价比机场的每 GB 流量成本",
     categoryLabel: "选型指南",
@@ -493,7 +493,7 @@ const CORE_EDITORIAL_ARTICLES: EditorialArticle[] = [
         ]
       }
     ],
-    sources: ["Fastizi.blog 性价比核算规则说明", "各公开品牌套餐参数样本"],
+    sources: ["快梯观察 性价比核算规则说明", "各公开品牌套餐参数样本"],
     relatedLinks: [
       { label: "性价比机场排行榜", path: "ranking/value/index.html" },
       { label: "什么是流量倍率", path: "glossary/traffic-multiplier/index.html" },
@@ -503,7 +503,7 @@ const CORE_EDITORIAL_ARTICLES: EditorialArticle[] = [
   {
     section: "blog",
     slug: "vpn-vs-airport",
-    title: "VPN机场与传统商业VPN有什么区别？怎么选更实用 - Fastizi.blog",
+    title: "VPN机场与传统商业VPN有什么区别？怎么选更实用 - 快梯观察",
     description: "客观对比国内俗称的 VPN 机场（SS/Trojan/Reality 代理）与海外传统商业 VPN 在协议、连接率、客户端与隐私上的差异。",
     h1: "VPN 机场与传统商业 VPN 核心差异解析",
     categoryLabel: "概念与选型",
@@ -539,7 +539,7 @@ const CORE_EDITORIAL_ARTICLES: EditorialArticle[] = [
   {
     section: "blog",
     slug: "ai-unlock-guide",
-    title: "使用ChatGPT与Claude总是提示拒绝访问？AI节点选择指南 - Fastizi.blog",
+    title: "使用ChatGPT与Claude总是提示拒绝访问？AI节点选择指南 - 快梯观察",
     description: "系统分析 ChatGPT、Claude 与 Gemini 风控原因，教你通过地区筛选、IP 纯净度与规则绑定稳定使用 AI 服务。",
     h1: "使用 AI 服务时为什么总被风控？节点挑选指南",
     categoryLabel: "场景指南 · AI",
@@ -574,7 +574,7 @@ const CORE_EDITORIAL_ARTICLES: EditorialArticle[] = [
   {
     section: "blog",
     slug: "backup-strategy",
-    title: "为什么老用户总是主备双机场？高可用梯子容灾策略说明 - Fastizi.blog",
+    title: "为什么老用户总是主备双机场？高可用梯子容灾策略说明 - 快梯观察",
     description: "解析跨境网络环境下的主备双机场搭配方案：如何用主力专线加低成本按量备用实现全年高可用连接。",
     h1: "为什么老用户习惯配置主备双机场？",
     categoryLabel: "进阶技巧",
@@ -610,7 +610,7 @@ const CORE_EDITORIAL_ARTICLES: EditorialArticle[] = [
   {
     section: "glossary",
     slug: "iepl-iplc",
-    title: "IEPL与IPLC专线节点是什么？VPN节点线路原理详解 - Fastizi.blog",
+    title: "IEPL与IPLC专线节点是什么？VPN节点线路原理详解 - 快梯观察",
     description: "通俗解释机场参数中常见的 IEPL、IPLC 国际专线与普通公网中转、直连线路之间的原理差异与成本区别。",
     h1: "IEPL 与 IPLC 专线：机场节点底层线路解析",
     categoryLabel: "知识百科 · 线路",
@@ -644,7 +644,7 @@ const CORE_EDITORIAL_ARTICLES: EditorialArticle[] = [
   {
     section: "glossary",
     slug: "cn2-gia",
-    title: "CN2 GIA与AS9929是什么意思？直连优化线路科普 - Fastizi.blog",
+    title: "CN2 GIA与AS9929是什么意思？直连优化线路科普 - 快梯观察",
     description: "解析中国电信 CN2 GIA、中国联通 AS9929 以及中国移动 CMI 等常见跨境优化线路的特点与适用人群。",
     h1: "CN2 GIA 与 AS9929：三大运营商优化线路百科",
     categoryLabel: "知识百科 · 线路",
@@ -678,7 +678,7 @@ const CORE_EDITORIAL_ARTICLES: EditorialArticle[] = [
   {
     section: "glossary",
     slug: "protocols",
-    title: "SS、Trojan、VLESS Reality与Hysteria 2协议有什么区别 - Fastizi.blog",
+    title: "SS、Trojan、VLESS Reality与Hysteria 2协议有什么区别 - 快梯观察",
     description: "对比 Shadowsocks、Trojan、VLESS+Reality 和 Hysteria 2 四大主流机场代理协议的加密原理、伪装特性与客户端支持。",
     h1: "主流代理协议解析：Shadowsocks、Trojan、Reality 与 Hysteria 2",
     categoryLabel: "知识百科 · 协议",
@@ -708,7 +708,7 @@ const CORE_EDITORIAL_ARTICLES: EditorialArticle[] = [
   {
     section: "glossary",
     slug: "traffic-multiplier",
-    title: "机场流量倍率是什么意思？1x与2x倍率扣费逻辑 - Fastizi.blog",
+    title: "机场流量倍率是什么意思？1x与2x倍率扣费逻辑 - 快梯观察",
     description: "详解机场节点标注的 0.5x、1x、2x、10x 流量倍率计费规则，以及常见的金融/BT/政治审计规则常识。",
     h1: "机场流量倍率与流媒体审计规则说明",
     categoryLabel: "知识百科 · 计费",
@@ -736,7 +736,7 @@ const CORE_EDITORIAL_ARTICLES: EditorialArticle[] = [
   {
     section: "glossary",
     slug: "native-ip",
-    title: "原生IP、广播IP与家宽节点有什么区别？ - Fastizi.blog",
+    title: "原生IP、广播IP与家宽节点有什么区别？ - 快梯观察",
     description: "科普机场节点说明中常见的原生 IP、广播 IP、机房商宽与住宅家宽 IP 差异，理解它们对流媒体和 AI 解锁的意义。",
     h1: "原生 IP、广播 IP 与家宽节点基础科普",
     categoryLabel: "知识百科 · IP 质量",

@@ -7,7 +7,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "shadowsocks-aead-2022",
-    title: "为什么老牌 IEPL 专线机场至今依然保留 Shadowsocks 协议？ - Fastizi.blog",
+    title: "为什么老牌 IEPL 专线机场至今依然保留 Shadowsocks 协议？ - 快梯观察",
     description: "解释 Shadowsocks AEAD / 2022 在专线环境下的低 CPU 开销、极低握手延迟与全客户端兼容性优势。",
     h1: "都有新协议了，为什么专线机场还在主力用 Shadowsocks？",
     categoryLabel: "技术原理 · 协议",
@@ -27,7 +27,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "trojan-tls-handshake",
-    title: "Trojan 协议为什么抗干扰且省心？TLS 443 伪装原理浅析 - Fastizi.blog",
+    title: "Trojan 协议为什么抗干扰且省心？TLS 443 伪装原理浅析 - 快梯观察",
     description: "通俗讲解 Trojan 如何模仿标准 HTTPS 网站流量绕过深度包检测，以及客户端证书校验注意事项。",
     h1: "Trojan 协议工作原理解析：为什么它能像普通网页一样传输？",
     categoryLabel: "技术原理 · 协议",
@@ -47,7 +47,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "vless-reality-explained",
-    title: "VLESS 与 Reality 技术解析：无需自备证书的下一代伪装协议 - Fastizi.blog",
+    title: "VLESS 与 Reality 技术解析：无需自备证书的下一代伪装协议 - 快梯观察",
     description: "深入浅出介绍 Xray 推出的 VLESS + Reality 如何消除 TLS 指纹与自建域名特征，提升公网抗封锁能力。",
     h1: "VLESS 与 Reality 是什么？下一代抗封锁代理技术解读",
     categoryLabel: "技术原理 · 协议",
@@ -67,7 +67,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "hysteria2-quic-tuning",
-    title: "Hysteria 2 协议凭什么在弱网环境下能跑满宽带？QUIC 拥塞控制科普 - Fastizi.blog",
+    title: "Hysteria 2 协议凭什么在弱网环境下能跑满宽带？QUIC 拥塞控制科普 - 快梯观察",
     description: "解析 Hysteria 2 基于 QUIC 的暴力抗丢包机制与适用场景，同时提醒关注客户端带宽上限设置。",
     h1: "Hysteria 2 为什么能跑出超高带宽？QUIC 传输机制与注意事项",
     categoryLabel: "技术原理 · 协议",
@@ -87,7 +87,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "tuic-v5-overview",
-    title: "TUIC v5 协议是什么？与 Hysteria 2 同为 QUIC 协议有何区别 - Fastizi.blog",
+    title: "TUIC v5 协议是什么？与 Hysteria 2 同为 QUIC 协议有何区别 - 快梯观察",
     description: "对比 TUIC v5 与 Hysteria 2 在多路复用、0-RTT 握手与标准 BBR 拥塞控制上的设计差异。",
     h1: "TUIC v5 与 Hysteria 2 有何不同？两大新兴 QUIC 协议对比",
     categoryLabel: "技术原理 · 协议",
@@ -107,7 +107,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "vmess-timestamp-sync",
-    title: "V2Ray (VMess) 节点延迟绿灯却打不开网页？90% 是系统时间没同步 - Fastizi.blog",
+    title: "V2Ray (VMess) 节点延迟绿灯却打不开网页？90% 是系统时间没同步 - 快梯观察",
     description: "解释 VMess 协议强制校验客户端与服务器 UTC 时间差不超过 90 秒的原理与一键校准方法。",
     h1: "节点测速有延迟却完全无法上网？检查电脑手机系统时间误差",
     categoryLabel: "技术排查 · 协议",
@@ -127,7 +127,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "iepl-vs-iplc-deep-dive",
-    title: "IEPL 与 IPLC 在实际用机场时有多大区别？别被术语绕晕 - Fastizi.blog",
+    title: "IEPL 与 IPLC 在实际用机场时有多大区别？别被术语绕晕 - 快梯观察",
     description: "深入对比运营商二层/三层国际专线架构在消费级机场中的应用实况，帮用户理性看待专线命名。",
     h1: "IEPL 和 IPLC 到底选哪个？普通用户选专线机场的务实视角",
     categoryLabel: "技术原理 · 线路",
@@ -147,7 +147,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "bgp-anycast-entry",
-    title: "什么是多线 BGP 入口？为什么能同时兼顾电信、联通和移动 - Fastizi.blog",
+    title: "什么是多线 BGP 入口？为什么能同时兼顾电信、联通和移动 - 快梯观察",
     description: "解释中转与专线机场前端常见的多线 BGP 机房原理，以及它如何避免单线宽带跨网绕路。",
     h1: "多线 BGP 入口是什么意思？为什么能解决三网跨网卡顿？",
     categoryLabel: "技术原理 · 线路",
@@ -167,7 +167,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "datacenter-vs-isp-ip",
-    title: "为什么双 ISP 住宅 IP 比普通机房 IP 更难被 AI 和流媒体封禁？ - Fastizi.blog",
+    title: "为什么双 ISP 住宅 IP 比普通机房 IP 更难被 AI 和流媒体封禁？ - 快梯观察",
     description: "解析 ASN 数据库如何区分普通 IDC 机房 IP 与住宅/双 ISP 运营商 IP，理解机场落地解锁质量差异。",
     h1: "双 ISP 与原生住宅落地 IP 是什么？为什么对解锁如此重要",
     categoryLabel: "技术原理 · IP",
@@ -187,7 +187,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "residential-ip-use-cases",
-    title: "普通人看剧用 AI 需要专门高价买独享静态住宅 IP 吗？实话实说 - Fastizi.blog",
+    title: "普通人看剧用 AI 需要专门高价买独享静态住宅 IP 吗？实话实说 - 快梯观察",
     description: "帮普通用户区分“日常机场共享原生节点”与“跨境电商独享静态家宽”的适用边界，避免花冤枉钱。",
     h1: "日常查资料和用 ChatGPT，有必要花高价买独享静态住宅 IP 吗？",
     categoryLabel: "技术原理 · 选型",
@@ -207,7 +207,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "cdn-relay-vs-direct",
-    title: "Cloudflare CDN 套壳中转与直接国内入口中转差在哪里？ - Fastizi.blog",
+    title: "Cloudflare CDN 套壳中转与直接国内入口中转差在哪里？ - 快梯观察",
     description: "对比自建 Cloudflare Workers/CDN 节点与商业机场国内中转入口在速度与丢包上的本质区别。",
     h1: "为什么自己套 Cloudflare CDN 搭建免费节点晚上依然慢？对比中转机场",
     categoryLabel: "技术原理 · 线路",
@@ -227,7 +227,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "websocket-tls-fallback",
-    title: "什么是 WebSocket + TLS（WS+TLS）与回落（Fallback）机制？ - Fastizi.blog",
+    title: "什么是 WebSocket + TLS（WS+TLS）与回落（Fallback）机制？ - 快梯观察",
     description: "科普代理协议中常见的 WebSocket 传输层与服务端回落伪装技术，了解老牌稳健架构如何工作。",
     h1: "代理节点参数里的 WS + TLS 是什么意思？稳定伪装机制科普",
     categoryLabel: "技术原理 · 协议",
@@ -247,7 +247,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "multi-hop-relay-latency",
-    title: "机场中转服务器“多跳落地”会让延迟翻倍吗？延迟计算科普 - Fastizi.blog",
+    title: "机场中转服务器“多跳落地”会让延迟翻倍吗？延迟计算科普 - 快梯观察",
     description: "用实际路由跳数解析为什么国内中转加境外落地反而比直连更快、更稳。",
     h1: "中转机场明明多经过了一台服务器，为什么打开网页反而更快？",
     categoryLabel: "技术原理 · 线路",
@@ -269,7 +269,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "clash-rule-vs-global",
-    title: "Clash 的 Rule（规则）、Global（全局）与 Direct（直连）怎么选？ - Fastizi.blog",
+    title: "Clash 的 Rule（规则）、Global（全局）与 Direct（直连）怎么选？ - 快梯观察",
     description: "清晰解释客户端三大核心运行模式的区别，指出新手误开 Global 全局模式带来的弊端。",
     h1: "新手必懂：代理客户端 Rule 规则、Global 全局与 Direct 直连区别",
     categoryLabel: "客户端与规则",
@@ -289,7 +289,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "geosite-geoip-updates",
-    title: "用了半年梯子后部分新上线国内站点突然变慢？记得更新 GeoIP/Geosite 库 - Fastizi.blog",
+    title: "用了半年梯子后部分新上线国内站点突然变慢？记得更新 GeoIP/Geosite 库 - 快梯观察",
     description: "说明客户端内置地理位置数据库过时带来的分流误判问题，教你设置定期自动更新 Geo 数据库。",
     h1: "为什么半年没更新规则，有些国内新网站也开始跑代理流量了？",
     categoryLabel: "客户端与规则",
@@ -309,7 +309,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "fake-ip-vs-redir-host",
-    title: "DNS 设置选 Fake-IP 还是 Redir-Host？彻底讲清两者原理与利弊 - Fastizi.blog",
+    title: "DNS 设置选 Fake-IP 还是 Redir-Host？彻底讲清两者原理与利弊 - 快梯观察",
     description: "深入浅出对比 Clash 与 OpenClash 中两大 DNS 处理模式在响应速度、内网穿透和游戏兼容性上的区别。",
     h1: "Fake-IP 和 Redir-Host 怎么选？原理差异与常见兼容问题",
     categoryLabel: "客户端与规则",
@@ -329,7 +329,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "domestic-bank-direct-rules",
-    title: "开着梯子打开网银、12306 或政务 App 报错？强制直连规则写法 - Fastizi.blog",
+    title: "开着梯子打开网银、12306 或政务 App 报错？强制直连规则写法 - 快梯观察",
     description: "解决银行、税务、社保与票务网站检测到境外代理环境拒绝服务的困扰，提供稳定强制直连配置方法。",
     h1: "开梯子进不去网银或 12306？把国内高风控域名强制直连教程",
     categoryLabel: "客户端与规则",
@@ -349,7 +349,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "ad-blocking-rule-pitfalls",
-    title: "订阅里自带“去广告规则”反而导致某些网页功能失效？排查与取舍 - Fastizi.blog",
+    title: "订阅里自带“去广告规则”反而导致某些网页功能失效？排查与取舍 - 快梯观察",
     description: "提醒新手注意过度激进的 Reject 去广告规则可能导致验证码加载不出、统计回调失败或登录按钮无效。",
     h1: "代理配置开启去广告规则后网站登录失败？常见误杀排查",
     categoryLabel: "客户端与规则",
@@ -369,7 +369,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "dns-doh-dot-leak-prevention",
-    title: "怎么测试自己当前有没有 DNS 泄露？加密 DNS（DoH/DoT）原理科普 - Fastizi.blog",
+    title: "怎么测试自己当前有没有 DNS 泄露？加密 DNS（DoH/DoT）原理科普 - 快梯观察",
     description: "科普明文 UDP 53 端口 DNS 查询被窃听或污染的危害，以及 DoH / DoT 在代理客户端中的正确配置方式。",
     h1: "如何自查 DNS 是否泄露？DoH 与 DoT 加密解析配置科普",
     categoryLabel: "安全与隐私",
@@ -389,7 +389,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "webrtc-ip-leak-check",
-    title: "明明挂了美国节点，为什么网页还是测出了我的真实本地 IP？查查 WebRTC - Fastizi.blog",
+    title: "明明挂了美国节点，为什么网页还是测出了我的真实本地 IP？查查 WebRTC - 快梯观察",
     description: "解释浏览器 WebRTC 音视频通信协议如何绕过普通 HTTP 代理暴露内网或真实出口 IP，提供防护办法。",
     h1: "挂了梯子还是暴露真实 IP？浏览器 WebRTC 泄露原理与关闭方法",
     categoryLabel: "安全与隐私",
@@ -409,7 +409,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "browser-fingerprint-vs-ip",
-    title: "海外账号被风控不只看机场 IP！浏览器指纹、时区与语言设置科普 - Fastizi.blog",
+    title: "海外账号被风控不只看机场 IP！浏览器指纹、时区与语言设置科普 - 快梯观察",
     description: "拆解海外金融、AI 与电商平台识别跨区用户的多维特征：IP 地址、浏览器时区、系统语言与 Canvas 指纹。",
     h1: "换了纯净美国节点还被风控？你忽略了时区、语言与浏览器指纹",
     categoryLabel: "安全与隐私",
@@ -429,7 +429,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "public-wifi-proxy-safety",
-    title: "在机场、咖啡厅或酒店公共 Wi-Fi 使用梯子安全吗？加密传输常识 - Fastizi.blog",
+    title: "在机场、咖啡厅或酒店公共 Wi-Fi 使用梯子安全吗？加密传输常识 - 快梯观察",
     description: "说明公共开放 Wi-Fi 的中间人监听风险，以及合规加密代理隧道如何保护本地局域网内的明文嗅探。",
     h1: "出差住酒店连公共 Wi-Fi 时开启机场代理能防窃听吗？",
     categoryLabel: "安全与隐私",
@@ -449,7 +449,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "opensource-client-checksum",
-    title: "千万别从百度搜“Clash 下载”！正版开源代理软件验证与防毒指南 - Fastizi.blog",
+    title: "千万别从百度搜“Clash 下载”！正版开源代理软件验证与防毒指南 - 快梯观察",
     description: "揭露搜索引擎高仿假客户端网站捆绑木马盗窃钱包与账号的骗局，教用户核对 GitHub 官方源与哈希校验。",
     h1: "警惕山寨 Clash 捆绑木马！开源代理客户端认准官方源与校验方法",
     categoryLabel: "安全与隐私",
@@ -469,7 +469,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "split-tunneling-zoom-teams",
-    title: "开腾讯会议或 Zoom 视频开会时到底该走代理还是直连？分流优化方案 - Fastizi.blog",
+    title: "开腾讯会议或 Zoom 视频开会时到底该走代理还是直连？分流优化方案 - 快梯观察",
     description: "解决视频会议软件在错误代理策略下画面卡顿掉帧的问题，区分国内会议与跨国会议分流设置。",
     h1: "视频开会怕卡顿掉线？腾讯会议 / Zoom / Teams 代理分流建议",
     categoryLabel: "客户端与规则",
@@ -489,7 +489,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "subscription-link-security",
-    title: "发现流量莫名其妙少得特别快？一分钟排查订阅令牌泄露并重置链接 - Fastizi.blog",
+    title: "发现流量莫名其妙少得特别快？一分钟排查订阅令牌泄露并重置链接 - 快梯观察",
     description: "教用户判断订阅链接是否泄露、在机场控制台一键重置订阅 Token，并启用客户端密码与设备隔离。",
     h1: "机场流量一夜清空？警惕订阅链接泄露并立即重置订阅地址",
     categoryLabel: "安全与隐私",
@@ -509,7 +509,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "clash-rule-providers-guide",
-    title: "什么是 Clash 规则集（Rule Providers）？如何用少量配置覆盖全网分流 - Fastizi.blog",
+    title: "什么是 Clash 规则集（Rule Providers）？如何用少量配置覆盖全网分流 - 快梯观察",
     description: "科普现代 Mihomo 配置中的 rule-providers 机制，理解主流机场订阅是如何做到上万条域名自动更新的。",
     h1: "一文读懂 Clash 规则集（Rule Providers）：高效分流的背后机制",
     categoryLabel: "客户端与规则",
@@ -531,7 +531,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "breezenet-vs-feiv-budget",
-    title: "微风网络 Breezenet vs 飞V 对比：8元与4.9元低预算机场怎么选？ - Fastizi.blog",
+    title: "微风网络 Breezenet vs 飞V 对比：8元与4.9元低预算机场怎么选？ - 快梯观察",
     description: "正面对比微风网络 Breezenet（¥8/月）与飞V（¥4.9/月及不限时包）在流量、协议、线路与设备上的核心差异。",
     h1: "微风网络 Breezenet vs 飞V：10 元以内低预算梯子深度对比",
     categoryLabel: "品牌对比",
@@ -551,7 +551,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "yinxingren-vs-flashleap-premium",
-    title: "隐形人 vs 闪跃 FlashLeap 对比：同为 24 元档纯专线怎么选？ - Fastizi.blog",
+    title: "隐形人 vs 闪跃 FlashLeap 对比：同为 24 元档纯专线怎么选？ - 快梯观察",
     description: "对比同为 ¥24/月起步的 IEPL 纯专线代表隐形人与 IPLC 纯专线代表闪跃 FlashLeap 的并发、协议与地区差异。",
     h1: "隐形人 vs 闪跃 FlashLeap：24 元档纯专线机场横向对比",
     categoryLabel: "品牌对比",
@@ -571,7 +571,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "feimaoyun-vs-firefly-compare",
-    title: "飞猫云 vs 萤火虫（Firefly）对比：同为 16 元纯月付谁更划算？ - Fastizi.blog",
+    title: "飞猫云 vs 萤火虫（Firefly）对比：同为 16 元纯月付谁更划算？ - 快梯观察",
     description: "从纯月付流量、年付折算门槛、协议支持与地区覆盖角度对比飞猫云与萤火虫（Firefly）。",
     h1: "飞猫云 vs 萤火虫（Firefly）：16 元月付档位实算对比",
     categoryLabel: "品牌对比",
@@ -591,7 +591,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "wuyou-vs-lingmao-iplc",
-    title: "无忧 vs 灵猫对比：19元与25元两款 IPLC 专线机场如何挑选？ - Fastizi.blog",
+    title: "无忧 vs 灵猫对比：19元与25元两款 IPLC 专线机场如何挑选？ - 快梯观察",
     description: "横向对比无忧与灵猫两款主打 IPLC 专线的品牌，分析门槛预算、英国节点需求与 4K 支持声明。",
     h1: "无忧 vs 灵猫：IPLC 专线机场入门预算与规格对比",
     categoryLabel: "品牌对比",
@@ -611,7 +611,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "muguang-vs-kuajiecloud",
-    title: "暮光网络 vs 跨界对比：同为 20 元 120GB 专线，选 VLESS 还是 Trojan？ - Fastizi.blog",
+    title: "暮光网络 vs 跨界对比：同为 20 元 120GB 专线，选 VLESS 还是 Trojan？ - 快梯观察",
     description: "对比暮光网络与跨界在同样 ¥20/月 120GB 起步规格下，协议栈（VLESS vs Trojan）与欧洲节点的微妙区别。",
     h1: "暮光网络 vs 跨界：同样 20 元 120GB，核心细节差在哪里？",
     categoryLabel: "品牌对比",
@@ -631,7 +631,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "laddercloud-vs-wavenet",
-    title: "梯子云 LadderCloud vs 浪网 WaveNet：25元与30元中高阶方案对比 - Fastizi.blog",
+    title: "梯子云 LadderCloud vs 浪网 WaveNet：25元与30元中高阶方案对比 - 快梯观察",
     description: "对比梯子云 LadderCloud 与浪网 WaveNet 在大流量弹性、并发设备上限（6台 vs 8台）与协议上的不同定位。",
     h1: "梯子云 LadderCloud vs 浪网 WaveNet：中高阶大流量与多设备对比",
     categoryLabel: "品牌对比",
@@ -651,7 +651,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "lingdongcloud-vs-quanqiuyun",
-    title: "灵动云 vs 全球云对比：20 元入门均衡机场谁的流量更划算？ - Fastizi.blog",
+    title: "灵动云 vs 全球云对比：20 元入门均衡机场谁的流量更划算？ - 快梯观察",
     description: "对比同样 20 元起步的灵动云与全球云在基础月流量（100GB vs 120GB）、进阶档流量（260GB vs 300GB）与优惠码的差异。",
     h1: "灵动云 vs 全球云：20 元均衡档位流量配额与协议对比",
     categoryLabel: "品牌对比",
@@ -671,7 +671,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "under-10-rmb-airports",
-    title: "2026 月付 10 元以内低门槛梯子与机场盘点：学生党极简选择 - Fastizi.blog",
+    title: "2026 月付 10 元以内低门槛梯子与机场盘点：学生党极简选择 - 快梯观察",
     description: "梳理建档品牌中纯月付低于 10 元以及年付折算低于 10 元/月的低预算机场，明确区分计费周期与适合度。",
     h1: "10 元以内能用的梯子有哪些？纯月付 vs 年付折算实盘整理",
     categoryLabel: "合集盘点",
@@ -691,7 +691,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "tier-15-20-rmb-airports",
-    title: "15–20 元黄金性价比档位机场盘点：6 大热门均衡方案对比 - Fastizi.blog",
+    title: "15–20 元黄金性价比档位机场盘点：6 大热门均衡方案对比 - 快梯观察",
     description: "横向对比 16–20 元月付区间内的飞猫云、萤火虫、无忧、暮光网络、跨界、灵动云与全球云七款产品。",
     h1: "15–20 元档黄金价位机场全盘点：7 款月付主力怎么挑？",
     categoryLabel: "合集盘点",
@@ -711,7 +711,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "tier-24-30-rmb-iplc-airports",
-    title: "24–30 元纯专线机场盘点：隐形人、闪跃、灵猫、梯子云与浪网对比 - Fastizi.blog",
+    title: "24–30 元纯专线机场盘点：隐形人、闪跃、灵猫、梯子云与浪网对比 - 快梯观察",
     description: "全面梳理 24–30 元月付中高端专线与优化档位在设备并发、协议及多国节点上的核心区别。",
     h1: "24–30 元中高阶专线机场对比：5 大主力品牌适用人群划分",
     categoryLabel: "合集盘点",
@@ -731,7 +731,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "vless-protocol-airports",
-    title: "支持 VLESS 协议的机场合集：兼容 Sing-box 与 Clash Meta 推荐 - Fastizi.blog",
+    title: "支持 VLESS 协议的机场合集：兼容 Sing-box 与 Clash Meta 推荐 - 快梯观察",
     description: "筛选建档品牌中原生提供 VLESS 协议的 5 家机场，方便偏好现代轻量协议的用户快速锁定目标。",
     h1: "哪些机场支持 VLESS 协议？建档品牌协议支持合集",
     categoryLabel: "技术选型",
@@ -751,7 +751,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "hysteria2-high-concurrency-airports",
-    title: "支持 Hysteria 2 协议与 8 台高并发设备的机场有哪些？ - Fastizi.blog",
+    title: "支持 Hysteria 2 协议与 8 台高并发设备的机场有哪些？ - 快梯观察",
     description: "重点盘点支持 Hysteria 2 协议以及提供最高 8 台在线并发设备的建档品牌，适合多设备重度玩家。",
     h1: "需要 Hysteria 2 协议或 8 台设备并发？专项机场筛选指南",
     categoryLabel: "技术选型",
@@ -770,7 +770,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "promo-code-brands-summary",
-    title: "2026 提供专属优惠码的 6 家机场品牌汇总与下单核验指南 - Fastizi.blog",
+    title: "2026 提供专属优惠码的 6 家机场品牌汇总与下单核验指南 - 快梯观察",
     description: "集中整理微风网络、飞猫云、无忧、闪跃 FlashLeap、萤火虫、隐形人与全球云的参考优惠码与适用提示。",
     h1: "有优惠券的机场合集：7 家支持参考优惠码的品牌清单",
     categoryLabel: "合集盘点",
@@ -790,7 +790,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "europe-uk-de-node-airports",
-    title: "含英国、德国欧洲节点的机场合集：学术文献与欧洲业务适用 - Fastizi.blog",
+    title: "含英国、德国欧洲节点的机场合集：学术文献与欧洲业务适用 - 快梯观察",
     description: "筛选覆盖英国与德国节点的建档机场，满足欧区合规服务、海外高校资源及欧洲电商业务需求。",
     h1: "需要英国或德国节点？覆盖欧洲区的建档机场全整理",
     categoryLabel: "区域筛选",
@@ -810,7 +810,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "korea-node-airports",
-    title: "需要韩国首尔节点怎么办？含韩国地区的建档机场整理 - Fastizi.blog",
+    title: "需要韩国首尔节点怎么办？含韩国地区的建档机场整理 - 快梯观察",
     description: "整理建档品牌中明确提供韩国节点的服务商，满足韩区游戏、韩流媒体与韩国本地网站访问。",
     h1: "含韩国节点的机场推荐：飞猫云与隐形人对比整理",
     categoryLabel: "区域筛选",
@@ -830,7 +830,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "onetime-traffic-pack-guide",
-    title: "不限时按量流量包值得买吗？用飞V 29元200GB举例讲清适用人群 - Fastizi.blog",
+    title: "不限时按量流量包值得买吗？用飞V 29元200GB举例讲清适用人群 - 快梯观察",
     description: "解析不限时永久不过期流量包的优缺点，帮极轻度用户与需要备用梯子的老用户节省年度支出。",
     h1: "不限时按量付费机场适合谁？备用容灾与极低频用户的省钱思路",
     categoryLabel: "选型指南 · 套餐",
@@ -841,7 +841,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
       { id: "onetime-risk", heading: "一、不限时流量包的两项注意事项", paragraphs: ["1. 不限时是指流量本身不到期，依然受机场整体持续运营状况影响，切勿一次性买上千 GB 囤积；2. 不可把不限时买断单价直接混进月付性价比榜。"] },
       { id: "onetime-value", heading: "二、最佳搭档用法", paragraphs: ["放进客户端第二个订阅位置平时关闭更新留着应急，主力万一临时维护 10 秒切过去顶上。"] }
     ],
-    sources: ["飞V公开套餐规格", "Fastizi.blog 性价比核算规则"],
+    sources: ["飞V公开套餐规格", "快梯观察 性价比核算规则"],
     relatedLinks: [
       { label: "飞V独立评测", path: "review/feiv/index.html" },
       { label: "主备双机场容灾策略", path: "blog/backup-strategy/index.html" }
@@ -850,7 +850,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "device-concurrency-comparison",
-    title: "机场 3–5 台、4–6 台与 5–8 台设备并发限制怎么选才不超限？ - Fastizi.blog",
+    title: "机场 3–5 台、4–6 台与 5–8 台设备并发限制怎么选才不超限？ - 快梯观察",
     description: "对照 14 家建档机场的在线并发档位，帮你根据手头手机、电脑、平板与软路由数量挑选合适套餐。",
     h1: "3台、4–6台还是5–8台并发？根据自己设备数选对机场档位",
     categoryLabel: "选型指南 · 设备",
@@ -870,7 +870,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "student-budget-combo-2026",
-    title: "2026 学生党百元以内一年怎么配梯子？高性价比组合思路 - Fastizi.blog",
+    title: "2026 学生党百元以内一年怎么配梯子？高性价比组合思路 - 快梯观察",
     description: "面向预算极其有限的学生群体，分析纯月付可控试错、飞V 不限时包与微风入门版的组合成本。",
     h1: "学生党低预算怎么配梯子？一年控制在百元左右的务实思路",
     categoryLabel: "场景方案 · 预算",
@@ -890,7 +890,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "remote-dev-ai-combo",
-    title: "远程开发与 AI 重度生产力用户：主力专线加备用机场怎么搭配？ - Fastizi.blog",
+    title: "远程开发与 AI 重度生产力用户：主力专线加备用机场怎么搭配？ - 快梯观察",
     description: "针对全职依赖 GitHub、Cursor、Claude 与跨国远程会议的开发者，设计高可用主备机场架构方案。",
     h1: "写代码与用 AI 不能断网：开发者主备双机场高可用配置方案",
     categoryLabel: "场景方案 · 开发",
@@ -910,7 +910,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "4k-streaming-family-combo",
-    title: "客厅电视 + 手机平板看 4K：大流量机场套餐怎么选每 GB 最便宜？ - Fastizi.blog",
+    title: "客厅电视 + 手机平板看 4K：大流量机场套餐怎么选每 GB 最便宜？ - 快梯观察",
     description: "专门针对 4K 视频追剧党，对比微风网络进阶版 500GB 与飞猫云 350GB 的单位流量成本。",
     h1: "天天看 4K 流媒体太费流量？两款高性价比大流量月付方案对比",
     categoryLabel: "场景方案 · 流媒体",
@@ -921,7 +921,7 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
       { id: "tv-split", heading: "一、别忘把国内视频软件彻底直连", paragraphs: ["在电视盒子或手机上务必确保国内爱优腾和 B站常规区走直连，免得国内追剧消耗宝贵境外流量。"] },
       { id: "premium-alt", heading: "二、需要纯专线大流量的进阶备选", paragraphs: ["若预算充裕且看重纯 IPLC/IEPL 专线 4K，也可对比闪跃进阶版（¥46 / 360GB）与隐形人主力版（¥48 / 350GB）。"] }
     ],
-    sources: ["Fastizi.blog 性价比排行榜实算"],
+    sources: ["快梯观察 性价比排行榜实算"],
     relatedLinks: [
       { label: "性价比每 GB 排行榜", path: "ranking/value/index.html" },
       { label: "YouTube 4K 缓冲排查", path: "blog/youtube-4k-buffering-fix/index.html" }
@@ -930,18 +930,18 @@ export const BLOG_CLUSTERS_B: EditorialArticle[] = [
   {
     section: "blog",
     slug: "how-fastizi-audits-data",
-    title: "Fastizi.blog 资料核验方法公开：为什么我们拒绝写虚构测速跑分？ - Fastizi.blog",
+    title: "快梯观察 资料核验方法公开：为什么我们拒绝写虚构测速跑分？ - 快梯观察",
     description: "透明说明本站机场数据库如何汇总外部公开参数、区分月付/年付/不限时，并坚持对未实测指标标注尚未核实。",
-    h1: "为什么我们不贴假测速截图？Fastizi.blog 机场数据库核验准则",
+    h1: "为什么我们不贴假测速截图？快梯观察 机场数据库核验准则",
     categoryLabel: "站点理念",
     publishedDate: TODAY,
     updatedDate: TODAY,
-    directAnswer: "网络上有大量网站随便生成几张“1000Mbps 零丢包”假测速图来诱导下单。Fastizi.blog 坚持只展示可追溯的公开套餐价格、流量配额、协议与优惠码，用统一数学公式透明折算每 GB 单价，并在没有执行本地连续实测前把速率数据统一标注为“尚未核实”。",
+    directAnswer: "网络上有大量网站随便生成几张“1000Mbps 零丢包”假测速图来诱导下单。快梯观察 坚持只展示可追溯的公开套餐价格、流量配额、协议与优惠码，用统一数学公式透明折算每 GB 单价，并在没有执行本地连续实测前把速率数据统一标注为“尚未核实”。",
     sections: [
       { id: "rule-1", heading: "一、月付、年付、按量绝不混排", paragraphs: ["年付低月均价与不限时流量包在排行榜中均严格拆表展示，避免误导新手对真实月付成本的判断。"] },
       { id: "rule-2", heading: "二、推广披露与负面提示独立保留", paragraphs: ["哪怕页面包含推广链接，各品牌的局限与购买前注意事项依然完整保留。"] }
     ],
-    sources: ["Fastizi.blog 编辑政策"],
+    sources: ["快梯观察 编辑政策"],
     relatedLinks: [
       { label: "编辑政策完整说明", path: "editorial-policy/index.html" },
       { label: "关于我们", path: "about/index.html" }

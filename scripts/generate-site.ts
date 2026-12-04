@@ -94,7 +94,7 @@ function main(): void {
   const searchEntries = allPages
     .filter((p) => !p.noindex)
     .map((p) => ({
-      title: p.title.replace(" - Fastizi.blog", ""),
+      title: p.title.replace(" - 快梯观察", "").replace(" - Fastizi.blog", ""),
       description: p.desc,
       keywords: p.keywords,
       category: p.cat,

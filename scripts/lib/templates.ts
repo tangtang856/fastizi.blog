@@ -2,7 +2,7 @@ import type { Airport, Plan } from "../../src/data/airports";
 import { calculateCostPerGBCNY, getOverallScore, toMonthlyCNY } from "../../src/data/airports";
 
 export const SITE_DOMAIN = "https://fastizi.blog";
-export const SITE_NAME = "Fastizi.blog";
+export const SITE_NAME = "快梯观察";
 export const TODAY = "2026-12-04";
 export const INDEXNOW_KEY = "f4a9c2e81b7d4039a6e5c1f82d9b4703";
 
@@ -192,15 +192,18 @@ export function renderPage(meta: PageMeta): string {
 <body id="top">
   <div class="top-strip">
     <div class="container top-strip-inner">
-      <span>Fastizi.blog · 2026 中文机场节点数据库 · 14 家档案 · 100 篇指南 · 30 篇教程</span>
+      <span>快梯观察（fastizi.blog）· 2026 中文机场节点数据库 · 14 家档案 · 100 篇指南 · 30 篇教程</span>
       <span><a href="${prefix}editorial-policy/index.html">公开参数核验准则</a> · <a href="${prefix}compare/index.html">横向比较工具</a></span>
     </div>
   </div>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-logo" href="${prefix}index.html">
-        <span class="brand-badge" aria-hidden="true">F</span>
-        <span>Fastizi.blog</span>
+        <span class="brand-badge" aria-hidden="true">快</span>
+        <span class="brand-title-wrap">
+          <span class="brand-name">快梯观察</span>
+          <span class="brand-domain">fastizi.blog</span>
+        </span>
       </a>
       <nav class="nav-wrap" id="primary-nav" data-nav-wrap aria-label="主导航">
         <ul class="nav-links">
@@ -213,7 +216,7 @@ export function renderPage(meta: PageMeta): string {
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
             <span>联系我们</span>
           </button>
-          <div class="contact-popover" id="header-contact-panel" data-contact-panel role="dialog" aria-label="Fastizi.blog 官方联络通道" hidden>
+          <div class="contact-popover" id="header-contact-panel" data-contact-panel role="dialog" aria-label="快梯观察 官方联络通道" hidden>
             <div class="contact-pop-head">
               <span class="contact-pop-badge">官方通道 · 24h 内响应</span>
               <strong>商务合作、品牌收录与内容勘误</strong>
@@ -231,7 +234,7 @@ export function renderPage(meta: PageMeta): string {
                   </div>
                 </div>
                 <div class="contact-channel-btns">
-                  <a class="btn-ch btn-ch-gmail" href="mailto:xintangtang888@gmail.com?subject=Fastizi.blog%20%E5%95%86%E5%8A%A1%E5%90%88%E4%BD%9C%E4%B8%8E%E8%B5%84%E6%96%99%E6%A0%B8%E9%AA%8C">写邮件</a>
+                  <a class="btn-ch btn-ch-gmail" href="mailto:xintangtang888@gmail.com?subject=%E5%BF%AB%E6%A2%AF%E8%A7%82%E5%AF%9F%20(fastizi.blog)%20%E5%95%86%E5%8A%A1%E5%90%88%E4%BD%9C%E4%B8%8E%E8%B5%84%E6%96%99%E6%A0%B8%E9%AA%8C">写邮件</a>
                   <button class="btn-ch-copy" type="button" data-copy="xintangtang888@gmail.com">复制</button>
                 </div>
               </div>
@@ -278,7 +281,7 @@ export function renderPage(meta: PageMeta): string {
     <div class="container">
       <div class="footer-grid">
         <div>
-          <div class="footer-title">Fastizi.blog 中文机场资讯与核验导航</div>
+          <div class="footer-title">快梯观察（fastizi.blog）中文机场资讯与核验导航</div>
           <p>专注机场推荐、性价比机场核算、VPN 机场节点技术科普与全平台客户端教程。坚持公开参数与未核实标注原则，不虚构任何测速评分。</p>
         </div>
         <div>
@@ -315,7 +318,7 @@ export function renderPage(meta: PageMeta): string {
         </div>
       </div>
       <div class="footer-bottom">
-        <span>&copy; 2026 Fastizi.blog · 内容仅供技术研究与公开信息核验参考</span>
+        <span>&copy; 2026 快梯观察（fastizi.blog）· 内容仅供技术研究与公开信息核验参考</span>
         <span>最近核验日期：${TODAY}</span>
       </div>
     </div>

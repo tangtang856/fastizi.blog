@@ -7,7 +7,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "monthly-vs-annual-plan",
-    title: "买机场选月付还是年付？风险与成本账算清楚 - Fastizi.blog",
+    title: "买机场选月付还是年付？风险与成本账算清楚 - 快梯观察",
     description: "对比机场月付、季付与年付的真实风险收益比，解释为什么新购节点永远应该先从月付开始。",
     h1: "机场买月付还是年付？把资金风险与单价算明白",
     categoryLabel: "选型指南 · 避坑",
@@ -18,7 +18,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
       { id: "risk-math", heading: "一、算清“省下的钱”与“承担的风险”", paragraphs: ["假设月付 ¥20、年付 ¥144（省 ¥96），如果某家服务商在第 4 个月停运或你更换宽带后不再顺畅，年付反而比连续月付多损失近一倍本金。"] },
       { id: "when-annual", heading: "二、什么情况下才考虑季付或年付？", paragraphs: ["只有在你本人已用月付连续稳定使用 2–3 个周期以上、确认晚高峰本地电信/联通/移动匹配度良好，且金额控制在可承受范围内时，才考虑升级长周期套餐。"] }
     ],
-    sources: ["Fastizi.blog 消费风险控制指南"],
+    sources: ["快梯观察 消费风险控制指南"],
     relatedLinks: [
       { label: "性价比每 GB 排行榜", path: "ranking/value/index.html" },
       { label: "低预算机场推荐", path: "recommend/budget/index.html" }
@@ -27,7 +27,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "airport-trial-checklist",
-    title: "新机场买回来前 48 小时测试清单：别急着评价好坏 - Fastizi.blog",
+    title: "新机场买回来前 48 小时测试清单：别急着评价好坏 - 快梯观察",
     description: "提供新购机场后 48 小时内验证连通率、晚高峰稳定性、DNS 分流与 AI/流媒体解锁的标准化自测步骤。",
     h1: "新机场买回来前 48 小时应该测什么？实用核验清单",
     categoryLabel: "选型指南 · 实操",
@@ -47,7 +47,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "phishing-domain-check",
-    title: "如何识别机场仿冒钓鱼网站？防骗域名核对指南 - Fastizi.blog",
+    title: "如何识别机场仿冒钓鱼网站？防骗域名核对指南 - 快梯观察",
     description: "分析搜索引擎广告与社交媒体中常见的假冒机场官网套路，教你保护账号密码、支付安全与订阅安全。",
     h1: "谨防山寨机场钓鱼站：购买前域名核对安全指南",
     categoryLabel: "选型指南 · 安全",
@@ -67,7 +67,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "device-limit-vs-ip-limit",
-    title: "机场限制“设备数”和限制“在线 IP 数”有什么区别？ - Fastizi.blog",
+    title: "机场限制“设备数”和限制“在线 IP 数”有什么区别？ - 快梯观察",
     description: "解释为什么手机开 Wi-Fi 加流量或公司家里同时挂机容易触发“在线 IP 超限”封禁或断连。",
     h1: "机场限“设备数”还是限“在线 IP 数”？一文搞懂触发机制",
     categoryLabel: "选型指南 · 规则",
@@ -87,7 +87,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "shared-subscription-ban-risk",
-    title: "为什么绝对不要把机场订阅和陌生人合租或发到群里？ - Fastizi.blog",
+    title: "为什么绝对不要把机场订阅和陌生人合租或发到群里？ - 快梯观察",
     description: "说明公开分享或多人低价拼车机场账号带来的封号清零风险、隐私暴露以及连带审计封停隐患。",
     h1: "机场订阅能不能合租拼车？分享链接的三大隐藏风险",
     categoryLabel: "选型指南 · 合规",
@@ -107,7 +107,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "zero-log-vs-audit",
-    title: "机场说“无日志”是真的吗？技术视角看流量审计与隐私边界 - Fastizi.blog",
+    title: "机场说“无日志”是真的吗？技术视角看流量审计与隐私边界 - 快梯观察",
     description: "客观科普代理节点上的流量统计、审计规则与真实隐私保护边界，建立理性的安全认知。",
     h1: "如何理性看待机场的“无日志”宣传与服务端审计？",
     categoryLabel: "选型指南 · 隐私",
@@ -127,7 +127,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "refund-policy-reality",
-    title: "为什么绝大多数机场不支持无理由退款？买前必看规则 - Fastizi.blog",
+    title: "为什么绝大多数机场不支持无理由退款？买前必看规则 - 快梯观察",
     description: "解释代理订阅服务普遍采用“购买后不退款”行业惯例的原因，以及用户如何用低额月付规避损失。",
     h1: "机场购买后能退款吗？行业规则与低成本避坑方案",
     categoryLabel: "选型指南 · 规则",
@@ -147,7 +147,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "peak-hour-congestion",
-    title: "为什么白天飞快晚上 9 点却卡顿？晚高峰国际出口拥堵原理解析 - Fastizi.blog",
+    title: "为什么白天飞快晚上 9 点却卡顿？晚高峰国际出口拥堵原理解析 - 快梯观察",
     description: "从国内骨干网国际出口带宽、QOS 策略与节点超售三个层面解释晚高峰卡顿成因。",
     h1: "白天秒开晚上卡成 PPT？晚高峰机场卡顿的三大元凶",
     categoryLabel: "技术分析",
@@ -167,7 +167,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "overselling-signals",
-    title: "怎么判断一家机场是不是严重超售？看这五个危险信号 - Fastizi.blog",
+    title: "怎么判断一家机场是不是严重超售？看这五个危险信号 - 快梯观察",
     description: "总结低价机场过度超售或即将停运前的常见征兆，帮助用户及时迁移数据与备用订阅。",
     h1: "机场严重超售的五个危险信号：遇到这些情况早做备份",
     categoryLabel: "选型指南 · 避坑",
@@ -187,7 +187,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "renewal-price-check",
-    title: "警惕“首月特价、续费翻倍”！购买机场前如何核对长期续费价 - Fastizi.blog",
+    title: "警惕“首月特价、续费翻倍”！购买机场前如何核对长期续费价 - 快梯观察",
     description: "提醒用户关注一次性优惠码与循环折扣优惠码的区别，避免次月续费突然涨价。",
     h1: "首月便宜续费贵？下单前看清一次性券与循环优惠码",
     categoryLabel: "选型指南 · 计费",
@@ -207,7 +207,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "budget-tier-comparison",
-    title: "5元、20元、40元三个价位的机场到底差在哪里？深度拆解 - Fastizi.blog",
+    title: "5元、20元、40元三个价位的机场到底差在哪里？深度拆解 - 快梯观察",
     description: "横向对比入门低价档、中端均衡档与高阶专线档在带宽上限、节点质量与并发设备上的真实差异。",
     h1: "月付 5 元、20 元与 40 元档位的机场究竟差在哪里？",
     categoryLabel: "选型指南 · 对比",
@@ -218,7 +218,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
       { id: "tier-breakdown", heading: "一、三大价格区间定位对照", paragraphs: ["入门档（<15 元）：适合轻度学生与备用；主流均衡档（15–25 元）：兼顾 100–350GB 流量与稳定协议；高阶档（24–58 元）：适合多设备 5–8 台并发与重度生产力工作流。"] },
       { id: "match-need", heading: "二、不要为不需要的冗余付费", paragraphs: ["如果每月只用 30GB 查资料和用 AI，选 ¥8–¥20 入门档远比盲目买 ¥58 旗舰版划算。"] }
     ],
-    sources: ["Fastizi.blog 14 品牌价位带统计"],
+    sources: ["快梯观察 14 品牌价位带统计"],
     relatedLinks: [
       { label: "15-20元黄金档盘点", path: "blog/tier-15-20-rmb-airports/index.html" },
       { label: "机场横向比较工具", path: "compare/index.html" }
@@ -229,7 +229,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "china-telecom-routing",
-    title: "中国电信宽带用户选什么机场线路最稳？163骨干网与专线差异 - Fastizi.blog",
+    title: "中国电信宽带用户选什么机场线路最稳？163骨干网与专线差异 - 快梯观察",
     description: "针对中国电信家庭宽带晚高峰跨境容易丢包的痛点，给出电信用户选节点与线路架构建议。",
     h1: "中国电信宽带用户选机场：为什么容易晚高峰卡顿及应对建议",
     categoryLabel: "网络与运营商",
@@ -249,7 +249,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "china-unicom-routing",
-    title: "中国联通宽带使用梯子与 VPN 节点体验如何？联通用户选型建议 - Fastizi.blog",
+    title: "中国联通宽带使用梯子与 VPN 节点体验如何？联通用户选型建议 - 快梯观察",
     description: "分析中国联通宽带在跨境访问中的天然路由优势，以及联通用户挑选高速机场节点的技巧。",
     h1: "中国联通宽带用户选机场：出口特征与节点搭配指南",
     categoryLabel: "网络与运营商",
@@ -269,7 +269,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "china-mobile-routing",
-    title: "中国移动宽带（CMI）用什么机场比较好？移动用户避坑指南 - Fastizi.blog",
+    title: "中国移动宽带（CMI）用什么机场比较好？移动用户避坑指南 - 快梯观察",
     description: "针对中国移动家庭宽带墙中墙、端口阻断较严格的特点，给出移动宽带用户的机场协议与线路建议。",
     h1: "中国移动宽带用户选机场：破解延迟波动与协议兼容问题",
     categoryLabel: "网络与运营商",
@@ -289,7 +289,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "campus-network-proxy",
-    title: "大学校园网环境下怎么稳定连梯子？端口与认证防断连技巧 - Fastizi.blog",
+    title: "大学校园网环境下怎么稳定连梯子？端口与认证防断连技巧 - 快梯观察",
     description: "解决高校校园网 Web 认证、IPv6 免费流量及内网防火墙限制下的代理客户端配置问题。",
     h1: "高校校园网环境用机场教程：认证断网与协议防拦截技巧",
     categoryLabel: "网络与运营商",
@@ -309,7 +309,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "company-firewall-443",
-    title: "公司内网限制严格只能走 443 端口怎么用代理？职场网络适配指南 - Fastizi.blog",
+    title: "公司内网限制严格只能走 443 端口怎么用代理？职场网络适配指南 - 快梯观察",
     description: "分析企业内网防火墙仅放行 HTTP/HTTPS (80/443) 端口时，为何普通节点连不上以及如何排查合规端口。",
     h1: "公司办公网防火墙严格封锁端口时，代理节点怎么选？",
     categoryLabel: "网络与运营商",
@@ -329,7 +329,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "5g-hotspot-vs-wifi",
-    title: "手机 5G 流量比家里 Wi-Fi 连机场更快？双网表现差异原因分析 - Fastizi.blog",
+    title: "手机 5G 流量比家里 Wi-Fi 连机场更快？双网表现差异原因分析 - 快梯观察",
     description: "解释为什么同一台机场订阅在手机 5G 移动网络与家庭宽带 Wi-Fi 下的延迟和丢包差异显著。",
     h1: "为什么开手机 5G 连梯子顺滑，连家里 Wi-Fi 却转圈？",
     categoryLabel: "网络与运营商",
@@ -349,7 +349,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "ipv6-dual-stack-pitfalls",
-    title: "开启 IPv6 后部分海外网站无法走代理或提示异常怎么排查？ - Fastizi.blog",
+    title: "开启 IPv6 后部分海外网站无法走代理或提示异常怎么排查？ - 快梯观察",
     description: "解析家庭宽带与手机 5G 开启 IPv6 双栈后导致的 DNS 泄露、代理内核分流失效问题及解决方法。",
     h1: "宽带开启 IPv6 后代理分流异常或泄露？双栈环境排查指南",
     categoryLabel: "网络与排查",
@@ -369,7 +369,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "dns-pollution-fake-ip",
-    title: "什么是 DNS 污染？为什么梯子连上了有些网站还是打不开 - Fastizi.blog",
+    title: "什么是 DNS 污染？为什么梯子连上了有些网站还是打不开 - 快梯观察",
     description: "用通俗语言解释国内网络环境下的 DNS 污染原理，以及代理客户端如何通过远程解析和 Fake-IP 解决。",
     h1: "DNS 污染是什么？彻底搞懂代理客户端如何防止解析错误",
     categoryLabel: "网络与技术",
@@ -389,7 +389,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "mtu-udp-qos-throttling",
-    title: "Hysteria 2 突然速度暴跌或打不开网页？排查 UDP QoS 限速与 MTU - Fastizi.blog",
+    title: "Hysteria 2 突然速度暴跌或打不开网页？排查 UDP QoS 限速与 MTU - 快梯观察",
     description: "解析国内运营商对大流量 UDP 协议的 QoS 限速策略，教你根据当前网络在 Hysteria 2 与 Trojan/VLESS 间切换。",
     h1: "Hysteria 2 速度断崖下跌？排查运营商 UDP QoS 限速指南",
     categoryLabel: "网络与排查",
@@ -409,7 +409,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "router-vs-client-proxy",
-    title: "用软路由全屋翻墙还是电脑手机各自装客户端？优缺点全对比 - Fastizi.blog",
+    title: "用软路由全屋翻墙还是电脑手机各自装客户端？优缺点全对比 - 快梯观察",
     description: "对比 OpenWrt 软路由透明代理与终端设备独立安装 Clash/Shadowrocket 的维护成本、灵活性与适用家庭场景。",
     h1: "软路由全屋代理 vs 终端独立装客户端：普通人该选哪种？",
     categoryLabel: "网络与选型",
@@ -429,7 +429,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "cross-province-exit-differences",
-    title: "为什么同一家机场，广东朋友延迟 15ms 北京朋友却要 45ms？ - Fastizi.blog",
+    title: "为什么同一家机场，广东朋友延迟 15ms 北京朋友却要 45ms？ - 快梯观察",
     description: "科普国内物理地理距离、骨干网入口城市（沪/粤/京）对香港、日本与美国节点基准延迟的影响。",
     h1: "同一款机场节点，不同城市用户测出的延迟为什么差很多？",
     categoryLabel: "网络科普",
@@ -449,7 +449,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "peak-hour-20-23-routing",
-    title: "晚间 20:00–23:00 如何调整节点策略保持流畅？实用切换技巧 - Fastizi.blog",
+    title: "晚间 20:00–23:00 如何调整节点策略保持流畅？实用切换技巧 - 快梯观察",
     description: "给出晚高峰时段遇到局部节点负载飙升时，如何在日本、新加坡、台湾、香港与冷门节点间灵活避堵的经验。",
     h1: "晚高峰 20:00–23:00 避开拥堵节点的实用切换技巧",
     categoryLabel: "网络与技巧",
@@ -471,7 +471,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "chatgpt-plus-ip-hygiene",
-    title: "订阅 ChatGPT Plus 总是付款失败或被拒？节点 IP 与支付环境排查 - Fastizi.blog",
+    title: "订阅 ChatGPT Plus 总是付款失败或被拒？节点 IP 与支付环境排查 - 快梯观察",
     description: "分析升级 ChatGPT Plus 时卡在银行卡被拒或风控页面的常见网络原因，提供纯净美/日节点与苹果内购思路。",
     h1: "ChatGPT Plus 支付总被拒？网络节点 IP 纯净度排查指南",
     categoryLabel: "场景指南 · AI",
@@ -491,7 +491,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "claude-account-ban-triggers",
-    title: "Claude 账号为什么刚注册就被封？三大网络与节点雷区解析 - Fastizi.blog",
+    title: "Claude 账号为什么刚注册就被封？三大网络与节点雷区解析 - 快梯观察",
     description: "总结 Anthropic Claude 极其严格的账号风控机制，指导开发者通过固定地区节点与干净 IP 降低封号概率。",
     h1: "Claude 动不动就封号？千万别踩这三大机场节点雷区",
     categoryLabel: "场景指南 · AI",
@@ -511,7 +511,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "gemini-region-availability",
-    title: "Google Gemini 提示“所在地区暂不支持”怎么办？账号与节点双排查 - Fastizi.blog",
+    title: "Google Gemini 提示“所在地区暂不支持”怎么办？账号与节点双排查 - 快梯观察",
     description: "解释为什么挂了美国节点打开 Gemini 仍然提示不可用，教你检查 Google 账号归属地与浏览器路由规则。",
     h1: "挂了节点 Gemini 依然提示地区不受支持？完整排查指南",
     categoryLabel: "场景指南 · AI",
@@ -531,7 +531,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "cursor-copilot-proxy-setup",
-    title: "Cursor 与 GitHub Copilot 连接超时怎么办？AI 编程 IDE 代理配置 - Fastizi.blog",
+    title: "Cursor 与 GitHub Copilot 连接超时怎么办？AI 编程 IDE 代理配置 - 快梯观察",
     description: "解决程序员使用 Cursor、GitHub Copilot 与 Windsurf 时补全卡死、登录回调失败的客户端 TUN 与 HTTP2 兼容设置。",
     h1: "Cursor / GitHub Copilot 补全转圈或报错？编程软件代理设置指南",
     categoryLabel: "场景指南 · 开发",
@@ -551,7 +551,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "midjourney-discord-proxy",
-    title: "使用 Midjourney 与 Discord 提示连接断开或慢怎么设置规则？ - Fastizi.blog",
+    title: "使用 Midjourney 与 Discord 提示连接断开或慢怎么设置规则？ - 快梯观察",
     description: "针对 Discord WebSocket 语音/图片加载与 Midjourney 出图加载慢，优化节点协议与媒体域名分流。",
     h1: "Midjourney 与 Discord 图片加载慢/频繁断连？代理优化方案",
     categoryLabel: "场景指南 · AI",
@@ -571,7 +571,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "perplexity-api-latency",
-    title: "Perplexity AI 与海外搜索引擎怎么选节点响应最快？ - Fastizi.blog",
+    title: "Perplexity AI 与海外搜索引擎怎么选节点响应最快？ - 快梯观察",
     description: "分析 Perplexity、Kagi 与海外学术搜索工具对节点首包延迟与 Cloudflare 人机验证的敏感度。",
     h1: "Perplexity AI 实时搜索怎么选节点？低延迟与少验证码指南",
     categoryLabel: "场景指南 · AI",
@@ -591,7 +591,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "terminal-git-npm-proxy",
-    title: "GitHub 拉取代码、npm 与 Docker 镜像下载慢？开发者代理全套配置 - Fastizi.blog",
+    title: "GitHub 拉取代码、npm 与 Docker 镜像下载慢？开发者代理全套配置 - 快梯观察",
     description: "汇总 Git、npm、pip、uv、Cargo 与 Docker Desktop 在 Windows/macOS 下正确走本地代理端口的命令配置。",
     h1: "开发者必备：Git / npm / pip / Docker 走本地代理完整配置",
     categoryLabel: "场景指南 · 开发",
@@ -611,7 +611,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "vscode-remote-ssh-proxy",
-    title: "VS Code 连接海外服务器卡在 Downloading Server？Remote-SSH 代理技巧 - Fastizi.blog",
+    title: "VS Code 连接海外服务器卡在 Downloading Server？Remote-SSH 代理技巧 - 快梯观察",
     description: "解决 VS Code Remote-SSH 连接境外 VPS 时远程端下载插件或本地 SSH 握手超时的两大方向排查方法。",
     h1: "VS Code Remote-SSH 连海外服务器卡死？双向网络排查指南",
     categoryLabel: "场景指南 · 开发",
@@ -631,7 +631,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "huggingface-model-download",
-    title: "下载 HuggingFace 大模型权重太消耗机场流量怎么办？省流量实操方案 - Fastizi.blog",
+    title: "下载 HuggingFace 大模型权重太消耗机场流量怎么办？省流量实操方案 - 快梯观察",
     description: "教 AI 开发者区分轻量 API 代理与数十 GB 模型文件拉取，合理规划机场月度套餐额度避免瞬间耗尽。",
     h1: "拉取 HuggingFace 大模型怎么避免一晚上跑光机场月流量？",
     categoryLabel: "场景指南 · AI",
@@ -651,7 +651,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "openai-api-region-check",
-    title: "程序调用 OpenAI / Anthropic API 返回 403 Unsupported Country 排查 - Fastizi.blog",
+    title: "程序调用 OpenAI / Anthropic API 返回 403 Unsupported Country 排查 - 快梯观察",
     description: "解决开发者本地运行 Python/Node 脚本调用海外 AI API 时，尽管浏览器能打开官网但终端脚本仍报地区不支持的问题。",
     h1: "浏览器能用 ChatGPT，为什么代码调 API 却报 403 地区不支持？",
     categoryLabel: "场景指南 · 开发",
@@ -671,7 +671,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "ai-multi-account-isolation",
-    title: "多个海外 AI 或跨境工作账号如何用不同节点隔离防关联？ - Fastizi.blog",
+    title: "多个海外 AI 或跨境工作账号如何用不同节点隔离防关联？ - 快梯观察",
     description: "介绍通过独立浏览器配置文件与代理软件分流端口，实现多账号不同地区出口 IP 隔离的实用方法。",
     h1: "多账号防关联实操：如何让不同浏览器配置走不同机场节点？",
     categoryLabel: "场景指南 · 进阶",
@@ -691,7 +691,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "ai-dedicated-rule-group",
-    title: "如何编写一份不会把 AI 流量漏到香港节点的 Clash 分流规则？ - Fastizi.blog",
+    title: "如何编写一份不会把 AI 流量漏到香港节点的 Clash 分流规则？ - 快梯观察",
     description: "提供针对 OpenAI、Anthropic、Google Gemini 与 Perplexity 的常见核心域名汇总与规则排序原则。",
     h1: "防误连香港节点：为 AI 工具搭建专属 Clash 分流策略组指南",
     categoryLabel: "场景指南 · 规则",
@@ -711,7 +711,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "ai-workflow-quota-planning",
-    title: "只用来写代码和用 ChatGPT，每月到底需要多少机场流量？ - Fastizi.blog",
+    title: "只用来写代码和用 ChatGPT，每月到底需要多少机场流量？ - 快梯观察",
     description: "精确估算文字对话、代码补全、网页检索与文档上传的月度流量消耗，帮开发者避免盲目买大流量套餐浪费钱。",
     h1: "纯办公写代码 + 用 AI，每月到底需要多少 GB 机场流量？",
     categoryLabel: "场景指南 · 预算",
@@ -733,7 +733,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "netflix-originals-vs-full",
-    title: "为什么 Netflix 只能看自制剧看不到当地热门影片？IP 解锁原理解析 - Fastizi.blog",
+    title: "为什么 Netflix 只能看自制剧看不到当地热门影片？IP 解锁原理解析 - 快梯观察",
     description: "通俗解释 Netflix 版权检测的三级状态（屏蔽、仅自制剧、全解锁），教你排查当前节点是否真正解锁非自制内容。",
     h1: "Netflix 只能搜到自制剧？非自制剧与全解锁状态鉴别指南",
     categoryLabel: "流媒体 · 解锁",
@@ -753,7 +753,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "disney-plus-4k-access",
-    title: "Disney+ 提示错误代码 83 或无法播放怎么办？地区与客户端排查 - Fastizi.blog",
+    title: "Disney+ 提示错误代码 83 或无法播放怎么办？地区与客户端排查 - 快梯观察",
     description: "汇总 Disney+ 常见地区锁、IPv6 泄漏和代理节点不兼容的解决方法。",
     h1: "Disney+ 打不开或报错 83？节点区域与设备环境排查指南",
     categoryLabel: "流媒体 · 解锁",
@@ -773,7 +773,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "youtube-4k-buffering-fix",
-    title: "YouTube 看 4K 卡在 480P 或转圈缓冲？带宽与节点排查技巧 - Fastizi.blog",
+    title: "YouTube 看 4K 卡在 480P 或转圈缓冲？带宽与节点排查技巧 - 快梯观察",
     description: "分析 YouTube 4K 60fps 视频所需的最低实际稳定吞吐以及客户端 QUIC 拦截导致的缓冲问题。",
     h1: "YouTube 4K 频繁降画质或转圈？节点带宽与协议排查教程",
     categoryLabel: "流媒体 · 速度",
@@ -793,7 +793,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "tiktok-region-lock-guide",
-    title: "为什么连上了节点 TikTok 还是黑屏无网络？拔卡与定位逻辑解析 - Fastizi.blog",
+    title: "为什么连上了节点 TikTok 还是黑屏无网络？拔卡与定位逻辑解析 - 快梯观察",
     description: "详细拆解 TikTok 手机端极其严苛的 SIM 卡 MCC/MNC 检测、系统语言及节点风控规则。",
     h1: "TikTok 刷不出视频或提示无网络？手机端地区限制深度解析",
     categoryLabel: "流媒体 · 社交",
@@ -813,7 +813,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "bilibili-hk-tw-anime",
-    title: "B站港澳台限定番剧怎么看？台湾与香港节点分流配置技巧 - Fastizi.blog",
+    title: "B站港澳台限定番剧怎么看？台湾与香港节点分流配置技巧 - 快梯观察",
     description: "解决大陆地区 Bilibili 无法观看港澳台版权番剧的问题，实现普通视频直连、仅港澳台番剧走台/港节点。",
     h1: "Bilibili 港澳台限定番剧怎么解锁？精准分流省流量配置",
     categoryLabel: "流媒体 · 娱乐",
@@ -833,7 +833,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "spotify-region-switch",
-    title: "Spotify 提示“海外使用满 14 天限制”或无法登录？节点归属处理 - Fastizi.blog",
+    title: "Spotify 提示“海外使用满 14 天限制”或无法登录？节点归属处理 - 快梯观察",
     description: "解释 Spotify 免费账户的 14 天漫游限制机制，教你匹配账号所在国家节点顺利刷新地区授权。",
     h1: "Spotify 登录报错或 14 天地区过期？节点匹配与换区教程",
     categoryLabel: "流媒体 · 音乐",
@@ -853,7 +853,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "hbo-max-hulu-access",
-    title: "HBO Max 与 Hulu 为什么必须用美国节点？美区流媒体解锁指南 - Fastizi.blog",
+    title: "HBO Max 与 Hulu 为什么必须用美国节点？美区流媒体解锁指南 - 快梯观察",
     description: "梳理 HBO Max（Max）与 Hulu 对美国出口 IP 的严格地域要求以及美区节点选择要点。",
     h1: "HBO Max 与 Hulu 看不了？美区流媒体机场节点挑选要点",
     categoryLabel: "流媒体 · 解锁",
@@ -873,7 +873,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "twitch-low-latency-mode",
-    title: "看 Twitch 直播 1080P 频繁卡顿转圈？低延迟模式与节点优化 - Fastizi.blog",
+    title: "看 Twitch 直播 1080P 频繁卡顿转圈？低延迟模式与节点优化 - 快梯观察",
     description: "针对海外直播平台 Twitch 实时推流易卡顿问题，提供关闭 Low Latency 与挑选高带宽节点方法。",
     h1: "看 Twitch 高清直播总卡顿？节点调度与播放器设置技巧",
     categoryLabel: "流媒体 · 直播",
@@ -893,7 +893,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "apple-tv-tvos-proxy",
-    title: "Apple TV 4K（tvOS）怎么配合机场使用？Shadowrocket/Stash 与旁路由对比 - Fastizi.blog",
+    title: "Apple TV 4K（tvOS）怎么配合机场使用？Shadowrocket/Stash 与旁路由对比 - 快梯观察",
     description: "介绍 tvOS 17+ 原生支持 VPN 客户端后，Apple TV 接入机场看 Netflix 4K 与 Apple TV+ 的两种方案。",
     h1: "Apple TV 4K 怎么连梯子看 4K？tvOS 客户端 vs 旁路由对比",
     categoryLabel: "流媒体 · 设备",
@@ -913,7 +913,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "gaming-console-nat-proxy",
-    title: "PS5 / Switch / Xbox 怎么通过电脑或软路由共享机场节点？ - Fastizi.blog",
+    title: "PS5 / Switch / Xbox 怎么通过电脑或软路由共享机场节点？ - 快梯观察",
     description: "区分游戏主机“联机加速”与“游戏下载/商店访问”，说明机场梯子适合什么主机场景与 NAT 类型影响。",
     h1: "PS5 / Switch 能直接用机场梯子加速吗？局域网共享与限制说明",
     categoryLabel: "流媒体 · 游戏",
@@ -933,7 +933,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "streaming-bandwidth-calculator",
-    title: "看 1080P 和 4K 视频一小时到底跑多少流量？精确对照表 - Fastizi.blog",
+    title: "看 1080P 和 4K 视频一小时到底跑多少流量？精确对照表 - 快梯观察",
     description: "量化统计 YouTube、Netflix、Disney+ 在 720P、1080P、4K 画质下的真实流量消耗，帮你选对机场套餐。",
     h1: "100GB 月流量够看多久 4K？各大画质真实流量消耗对照",
     categoryLabel: "流媒体 · 预算",
@@ -953,7 +953,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "family-streaming-quota",
-    title: "一家多口共用一条机场追剧，选购时怎么避开设备数与流量瓶颈？ - Fastizi.blog",
+    title: "一家多口共用一条机场追剧，选购时怎么避开设备数与流量瓶颈？ - 快梯观察",
     description: "面向家庭多手机、平板与电视同时使用机场的场景，说明并发设备数、分流省流与高流量套餐规划。",
     h1: "家庭多设备共用机场：如何兼顾设备并发限制与 4K 流量配额？",
     categoryLabel: "流媒体 · 规划",
@@ -973,7 +973,7 @@ export const BLOG_CLUSTERS_A: EditorialArticle[] = [
   {
     section: "blog",
     slug: "podcast-audio-proxy",
-    title: "听海外播客、YouTube Music 与有声书怎么配置低功耗极简分流？ - Fastizi.blog",
+    title: "听海外播客、YouTube Music 与有声书怎么配置低功耗极简分流？ - 快梯观察",
     description: "分享仅需访问音频流、播客 RSS 与音乐平台用户的极简轻量化机场使用与省电思路。",
     h1: "只听海外播客与音乐？极简低流量、低功耗梯子配置建议",
     categoryLabel: "流媒体 · 技巧",

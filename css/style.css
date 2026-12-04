@@ -143,13 +143,32 @@ pre code { background: transparent; border: none; color: inherit; padding: 0; }
 .brand-logo {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  font-weight: 800;
-  font-size: 1.18rem;
+  gap: 0.58rem;
   color: var(--text-primary);
   white-space: nowrap;
 }
 .brand-logo:hover { text-decoration: none; color: var(--primary); }
+
+.brand-title-wrap {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand-name {
+  font-size: 1.06rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+}
+.brand-logo:hover .brand-name { color: var(--primary); }
+
+.brand-domain {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
 
 .brand-badge {
   display: inline-flex;
@@ -160,9 +179,10 @@ pre code { background: transparent; border: none; color: inherit; padding: 0; }
   border-radius: 10px;
   background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
   color: #fff;
-  font-size: 1rem;
+  font-size: 1.02rem;
   font-weight: 800;
   box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+  flex-shrink: 0;
 }
 
 .nav-links {
