@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenWrt 软路由 OpenClash 插件入门：全屋设备无感分流配置 - Fastizi.blog</title>
+  <meta name="description" content="讲解 OpenWrt 路由器端部署 OpenClash 的基础模式选择（Fake-IP vs Redir-Host）、订阅导入与防止网关环路技巧。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://fastizi.blog/guides/openwrt-openclash/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="OpenWrt 软路由 OpenClash 插件入门：全屋设备无感分流配置 - Fastizi.blog">
+  <meta property="og:description" content="讲解 OpenWrt 路由器端部署 OpenClash 的基础模式选择（Fake-IP vs Redir-Host）、订阅导入与防止网关环路技巧。">
+  <meta property="og:url" content="https://fastizi.blog/guides/openwrt-openclash/">
+  <meta property="og:site_name" content="Fastizi.blog">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="OpenWrt 软路由 OpenClash 插件入门：全屋设备无感分流配置 - Fastizi.blog">
+  <meta name="twitter:description" content="讲解 OpenWrt 路由器端部署 OpenClash 的基础模式选择（Fake-IP vs Redir-Host）、订阅导入与防止网关环路技巧。">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
+  <link rel="stylesheet" href="../../css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"OpenWrt 软路由 OpenClash 基础配置与防踩坑教程","description":"讲解 OpenWrt 路由器端部署 OpenClash 的基础模式选择（Fake-IP vs Redir-Host）、订阅导入与防止网关环路技巧。","datePublished":"2026-12-04","dateModified":"2026-12-04","author":{"@type":"Organization","name":"Fastizi.blog"},"mainEntityOfPage":"https://fastizi.blog/guides/openwrt-openclash/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://fastizi.blog/"},{"@type":"ListItem","position":2,"name":"使用教程","item":"https://fastizi.blog/guides/"},{"@type":"ListItem","position":3,"name":"OpenWrt 软路由 OpenClash 基础配置与防踩坑教程"}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../../index.html">
+        <span class="brand-badge" aria-hidden="true">F</span>
+        <span>Fastizi.blog</span>
+      </a>
+      <nav class="nav-wrap" id="primary-nav" data-nav-wrap aria-label="主导航">
+        <ul class="nav-links">
+          <li><a href="../../index.html">首页</a></li><li><a href="../../recommend/index.html">机场推荐</a></li><li><a href="../../ranking/overall/index.html">机场排行</a></li><li><a href="../../review/index.html">机场评测</a></li><li><a href="../../compare/index.html">机场对比</a></li><li><a href="../../guides/index.html" aria-current="page">使用教程</a></li><li><a href="../../blog/index.html">博客文章</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a class="search-btn" href="../../search/index.html" aria-label="站内搜索">搜索</a>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="primary-nav">菜单</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="breadcrumb" aria-label="面包屑导航"><div class="container"><ol><li><a href="../../index.html">首页</a></li><li><a href="../../guides/index.html">使用教程</a></li><li aria-current="page">OpenWrt 软路由 OpenClash 基础配置与防踩坑教程</li></ol></div></nav>
+
+  <main>
+    
+    <div class="container">
+      <div class="article-layout">
+        <article class="article-body">
+          <span class="badge badge-info" style="margin-bottom:0.65rem;">使用教程 · 路由器</span>
+          <h1>OpenWrt 软路由 OpenClash 基础配置与防踩坑教程</h1>
+          <div class="article-meta">
+            <span><strong>发布日期：</strong>2026-12-04</span>
+            <span><strong>更新日期：</strong>2026-12-04</span>
+            <span><strong>编辑：</strong>Fastizi.blog</span>
+          </div>
+
+          <div class="callout">
+            <strong>直接结论：</strong>OpenClash 让你无需在 PS5、Switch、电视或手机上逐一安装软件，只需在软路由统一导入机场订阅即可实现全家 Wi-Fi 自动分流。新手推荐优先使用 Fake-IP（增强）模式，并确保旁路由网关与主路由不发生 DHCP 冲突。
+          </div>
+
+          
+          <h2 id="openclash-sub">一、导入机场订阅与选择内核</h2>
+          <p>进入 OpenClash 后台“配置订阅 -&gt; 添加”，填入机场提供的 Clash 订阅链接；在“插件设置 -&gt; 版本更新”中确保已安装 Mihomo（Meta）内核以兼容新协议。</p>
+          
+
+          <h2 id="openclash-lan">二、旁路由接入与手机端断流排查</h2>
+          <p>使用单臂旁路由架构时，建议关闭旁路由的 DHCP 服务（或由主路由下发旁路由 IP 作为网关与 DNS），避免苹果设备唤醒时因异步路由导致网页首包延迟高。</p>
+          
+
+          
+
+          <h2>参考资料来源</h2>
+          <ul><li>OpenClash 官方 Wiki</li></ul>
+
+          <div class="card card-muted" style="margin-top:1.5rem;">
+            <h3>相关延伸阅读</h3>
+            <ul>
+              <li><a href="../../guides/openwrt-passwall/index.html">OpenWrt PassWall 入门教程</a></li><li><a href="../../blog/fake-ip-vs-redir-host/index.html">Fake-IP 与 Redir-Host 差异</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <aside class="sidebar">
+          <div class="sidebar-box">
+            <h3>文章目录</h3>
+            <ul>
+              <li><a href="#openclash-sub">一、导入机场订阅与选择内核</a></li><li><a href="#openclash-lan">二、旁路由接入与手机端断流排查</a></li>
+            </ul>
+          </div>
+          <div class="sidebar-box">
+            <h3>核心专题</h3>
+            <ul>
+              <li><a href="../../recommend/beginner/index.html">新手入门机场推荐</a></li>
+              <li><a href="../../ranking/value/index.html">性价比每 GB 排行榜</a></li>
+              <li><a href="../../compare/index.html">机场横向对比工具</a></li>
+              <li><a href="../../guides/index.html">全平台客户端教程</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-title">Fastizi.blog 中文机场资讯与核验导航</div>
+          <p>专注机场推荐、性价比机场核算、VPN 机场节点技术科普与全平台客户端教程。坚持公开参数与未核实标注原则，不虚构任何测速评分。</p>
+        </div>
+        <div>
+          <div class="footer-title">网站导航</div>
+          <ul class="footer-links">
+            <li><a href="../../index.html">首页</a></li>
+            <li><a href="../../recommend/index.html">机场推荐专题</a></li>
+            <li><a href="../../ranking/index.html">排行榜中心</a></li>
+            <li><a href="../../ranking/overall/index.html">综合排行榜</a></li>
+            <li><a href="../../compare/index.html">机场横向对比</a></li>
+            <li><a href="../../guides/index.html">使用教程中心</a></li>
+            <li><a href="../../glossary/index.html">知识百科</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-title">数据库与评测</div>
+          <ul class="footer-links">
+            <li><a href="../../airport/index.html">机场资料库</a></li>
+            <li><a href="../../review/index.html">独立品牌评测</a></li>
+            <li><a href="../../ranking/value/index.html">性价比排行榜</a></li>
+            <li><a href="../../blog/index.html">选型指南博客</a></li>
+            <li><a href="../../sitemap.xml">XML Sitemap</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-title">合规与站点说明</div>
+          <ul class="footer-links">
+            <li><a href="../../editorial-policy/index.html">编辑政策</a></li>
+            <li><a href="../../about/index.html">关于我们</a></li>
+            <li><a href="../../contact/index.html">联系方式</a></li>
+            <li><a href="../../privacy-policy/index.html">隐私政策</a></li>
+            <li><a href="../../disclaimer/index.html">免责声明</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Fastizi.blog · 内容仅供技术研究与公开信息核验参考</span>
+        <span>最近核验日期：2026-12-04</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../js/site.js" defer></script>
+  
+</body>
+</html>

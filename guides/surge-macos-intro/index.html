@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>macOS Surge 高级网络调试与机场托管配置入门教程 - Fastizi.blog</title>
+  <meta name="description" content="面向 Mac 开发者与进阶用户介绍 Surge for Mac 的托管订阅导入、增强模式（Enhanced Mode）与流量抓包基础。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://fastizi.blog/guides/surge-macos-intro/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="macOS Surge 高级网络调试与机场托管配置入门教程 - Fastizi.blog">
+  <meta property="og:description" content="面向 Mac 开发者与进阶用户介绍 Surge for Mac 的托管订阅导入、增强模式（Enhanced Mode）与流量抓包基础。">
+  <meta property="og:url" content="https://fastizi.blog/guides/surge-macos-intro/">
+  <meta property="og:site_name" content="Fastizi.blog">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="macOS Surge 高级网络调试与机场托管配置入门教程 - Fastizi.blog">
+  <meta name="twitter:description" content="面向 Mac 开发者与进阶用户介绍 Surge for Mac 的托管订阅导入、增强模式（Enhanced Mode）与流量抓包基础。">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
+  <link rel="stylesheet" href="../../css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"macOS Surge 客户端托管订阅与增强模式入门教程","description":"面向 Mac 开发者与进阶用户介绍 Surge for Mac 的托管订阅导入、增强模式（Enhanced Mode）与流量抓包基础。","datePublished":"2026-12-04","dateModified":"2026-12-04","author":{"@type":"Organization","name":"Fastizi.blog"},"mainEntityOfPage":"https://fastizi.blog/guides/surge-macos-intro/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://fastizi.blog/"},{"@type":"ListItem","position":2,"name":"使用教程","item":"https://fastizi.blog/guides/"},{"@type":"ListItem","position":3,"name":"macOS Surge 客户端托管订阅与增强模式入门教程"}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../../index.html">
+        <span class="brand-badge" aria-hidden="true">F</span>
+        <span>Fastizi.blog</span>
+      </a>
+      <nav class="nav-wrap" id="primary-nav" data-nav-wrap aria-label="主导航">
+        <ul class="nav-links">
+          <li><a href="../../index.html">首页</a></li><li><a href="../../recommend/index.html">机场推荐</a></li><li><a href="../../ranking/overall/index.html">机场排行</a></li><li><a href="../../review/index.html">机场评测</a></li><li><a href="../../compare/index.html">机场对比</a></li><li><a href="../../guides/index.html" aria-current="page">使用教程</a></li><li><a href="../../blog/index.html">博客文章</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a class="search-btn" href="../../search/index.html" aria-label="站内搜索">搜索</a>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="primary-nav">菜单</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="breadcrumb" aria-label="面包屑导航"><div class="container"><ol><li><a href="../../index.html">首页</a></li><li><a href="../../guides/index.html">使用教程</a></li><li aria-current="page">macOS Surge 客户端托管订阅与增强模式入门教程</li></ol></div></nav>
+
+  <main>
+    
+    <div class="container">
+      <div class="article-layout">
+        <article class="article-body">
+          <span class="badge badge-info" style="margin-bottom:0.65rem;">使用教程 · macOS</span>
+          <h1>macOS Surge 客户端托管订阅与增强模式入门教程</h1>
+          <div class="article-meta">
+            <span><strong>发布日期：</strong>2026-12-04</span>
+            <span><strong>更新日期：</strong>2026-12-04</span>
+            <span><strong>编辑：</strong>Fastizi.blog</span>
+          </div>
+
+          <div class="callout">
+            <strong>直接结论：</strong>Surge for Mac 是苹果生态下历史悠久的商业级网络调试与代理工具（付费授权）。支持机场提供的 Surge 托管配置 URL 导入，并可通过 Enhanced Mode 无缝接管虚拟网卡与底层终端流量。
+          </div>
+
+          
+          <h2 id="surge-import">一、从机场后台获取 Surge 托管配置</h2>
+          <p>若机场控制台提供 Surge 专用订阅（Managed Config），复制该 URL 后在 Surge 菜单栏选择“Profile -&gt; Install from URL”，导入后即可自动同步节点组与策略。</p>
+          
+
+          <h2 id="surge-enhanced">二、系统代理与增强模式切换</h2>
+          <p>日常浏览仅勾选“Set as System Proxy”即可；当使用 Docker、终端工具或需要接管全局 DNS 请求时，再开启“Enhanced Mode”。</p>
+          
+
+          
+
+          <h2>参考资料来源</h2>
+          <ul><li>Surge Official Documentation</li></ul>
+
+          <div class="card card-muted" style="margin-top:1.5rem;">
+            <h3>相关延伸阅读</h3>
+            <ul>
+              <li><a href="../../guides/macos/index.html">macOS Clash Verge Rev 教程</a></li><li><a href="../../guides/ios/index.html">iOS Shadowrocket 教程</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <aside class="sidebar">
+          <div class="sidebar-box">
+            <h3>文章目录</h3>
+            <ul>
+              <li><a href="#surge-import">一、从机场后台获取 Surge 托管配置</a></li><li><a href="#surge-enhanced">二、系统代理与增强模式切换</a></li>
+            </ul>
+          </div>
+          <div class="sidebar-box">
+            <h3>核心专题</h3>
+            <ul>
+              <li><a href="../../recommend/beginner/index.html">新手入门机场推荐</a></li>
+              <li><a href="../../ranking/value/index.html">性价比每 GB 排行榜</a></li>
+              <li><a href="../../compare/index.html">机场横向对比工具</a></li>
+              <li><a href="../../guides/index.html">全平台客户端教程</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-title">Fastizi.blog 中文机场资讯与核验导航</div>
+          <p>专注机场推荐、性价比机场核算、VPN 机场节点技术科普与全平台客户端教程。坚持公开参数与未核实标注原则，不虚构任何测速评分。</p>
+        </div>
+        <div>
+          <div class="footer-title">网站导航</div>
+          <ul class="footer-links">
+            <li><a href="../../index.html">首页</a></li>
+            <li><a href="../../recommend/index.html">机场推荐专题</a></li>
+            <li><a href="../../ranking/index.html">排行榜中心</a></li>
+            <li><a href="../../ranking/overall/index.html">综合排行榜</a></li>
+            <li><a href="../../compare/index.html">机场横向对比</a></li>
+            <li><a href="../../guides/index.html">使用教程中心</a></li>
+            <li><a href="../../glossary/index.html">知识百科</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-title">数据库与评测</div>
+          <ul class="footer-links">
+            <li><a href="../../airport/index.html">机场资料库</a></li>
+            <li><a href="../../review/index.html">独立品牌评测</a></li>
+            <li><a href="../../ranking/value/index.html">性价比排行榜</a></li>
+            <li><a href="../../blog/index.html">选型指南博客</a></li>
+            <li><a href="../../sitemap.xml">XML Sitemap</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-title">合规与站点说明</div>
+          <ul class="footer-links">
+            <li><a href="../../editorial-policy/index.html">编辑政策</a></li>
+            <li><a href="../../about/index.html">关于我们</a></li>
+            <li><a href="../../contact/index.html">联系方式</a></li>
+            <li><a href="../../privacy-policy/index.html">隐私政策</a></li>
+            <li><a href="../../disclaimer/index.html">免责声明</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Fastizi.blog · 内容仅供技术研究与公开信息核验参考</span>
+        <span>最近核验日期：2026-12-04</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../js/site.js" defer></script>
+  
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Windows 关闭梯子后浏览器彻底断网怎么修复？代理残留清理指南 - Fastizi.blog</title>
+  <meta name="description" content="彻底修复 Windows 异常退出代理软件或蓝屏重启后，系统代理端口未恢复导致 Edge/Chrome 无法上网的问题。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://fastizi.blog/guides/windows-system-proxy-fix/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Windows 关闭梯子后浏览器彻底断网怎么修复？代理残留清理指南 - Fastizi.blog">
+  <meta property="og:description" content="彻底修复 Windows 异常退出代理软件或蓝屏重启后，系统代理端口未恢复导致 Edge/Chrome 无法上网的问题。">
+  <meta property="og:url" content="https://fastizi.blog/guides/windows-system-proxy-fix/">
+  <meta property="og:site_name" content="Fastizi.blog">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Windows 关闭梯子后浏览器彻底断网怎么修复？代理残留清理指南 - Fastizi.blog">
+  <meta name="twitter:description" content="彻底修复 Windows 异常退出代理软件或蓝屏重启后，系统代理端口未恢复导致 Edge/Chrome 无法上网的问题。">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
+  <link rel="stylesheet" href="../../css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Windows 退出客户端后浏览器断网（代理残留）修复教程","description":"彻底修复 Windows 异常退出代理软件或蓝屏重启后，系统代理端口未恢复导致 Edge/Chrome 无法上网的问题。","datePublished":"2026-12-04","dateModified":"2026-12-04","author":{"@type":"Organization","name":"Fastizi.blog"},"mainEntityOfPage":"https://fastizi.blog/guides/windows-system-proxy-fix/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://fastizi.blog/"},{"@type":"ListItem","position":2,"name":"使用教程","item":"https://fastizi.blog/guides/"},{"@type":"ListItem","position":3,"name":"Windows 退出客户端后浏览器断网（代理残留）修复教程"}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../../index.html">
+        <span class="brand-badge" aria-hidden="true">F</span>
+        <span>Fastizi.blog</span>
+      </a>
+      <nav class="nav-wrap" id="primary-nav" data-nav-wrap aria-label="主导航">
+        <ul class="nav-links">
+          <li><a href="../../index.html">首页</a></li><li><a href="../../recommend/index.html">机场推荐</a></li><li><a href="../../ranking/overall/index.html">机场排行</a></li><li><a href="../../review/index.html">机场评测</a></li><li><a href="../../compare/index.html">机场对比</a></li><li><a href="../../guides/index.html" aria-current="page">使用教程</a></li><li><a href="../../blog/index.html">博客文章</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a class="search-btn" href="../../search/index.html" aria-label="站内搜索">搜索</a>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="primary-nav">菜单</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="breadcrumb" aria-label="面包屑导航"><div class="container"><ol><li><a href="../../index.html">首页</a></li><li><a href="../../guides/index.html">使用教程</a></li><li aria-current="page">Windows 退出客户端后浏览器断网（代理残留）修复教程</li></ol></div></nav>
+
+  <main>
+    
+    <div class="container">
+      <div class="article-layout">
+        <article class="article-body">
+          <span class="badge badge-info" style="margin-bottom:0.65rem;">使用教程 · Windows</span>
+          <h1>Windows 退出客户端后浏览器断网（代理残留）修复教程</h1>
+          <div class="article-meta">
+            <span><strong>发布日期：</strong>2026-12-04</span>
+            <span><strong>更新日期：</strong>2026-12-04</span>
+            <span><strong>编辑：</strong>Fastizi.blog</span>
+          </div>
+
+          <div class="callout">
+            <strong>直接结论：</strong>如果非正常关闭代理软件（如强制杀进程或直接关机），Windows 注册表中的系统代理地址（如 127.0.0.1:7897）不会被自动清除，导致浏览器仍尝试向已关闭端口发请求。只需在 Windows 网络设置中关闭“使用代理服务器”即可瞬间恢复。
+          </div>
+
+          
+          <h2 id="manual-reset">一、在 Windows 设置中手动关闭代理开关</h2>
+          <p>按 Win+I 打开系统设置 -&gt; 网络和 Internet -&gt; 代理 -&gt; 手动设置代理 -&gt; 点击“设置”并将“使用代理服务器”拨回“关”，随后点击保存。</p>
+          
+
+          <h2 id="cmd-reset">二、命令行一键清理 WinHTTP 代理残留</h2>
+          <p>若部分桌面应用仍提示连接本地端口失败，以管理员身份运行终端执行 `netsh winhttp reset proxy` 并刷新 DNS 缓存 `ipconfig /flushdns`。</p>
+          
+
+          
+
+          <h2>参考资料来源</h2>
+          <ul><li>Microsoft Windows 代理设置与 WinHTTP 文档</li></ul>
+
+          <div class="card card-muted" style="margin-top:1.5rem;">
+            <h3>相关延伸阅读</h3>
+            <ul>
+              <li><a href="../../guides/subscription-import/index.html">订阅导入常见报错排查</a></li><li><a href="../../guides/windows/index.html">Windows Clash 基础教程</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <aside class="sidebar">
+          <div class="sidebar-box">
+            <h3>文章目录</h3>
+            <ul>
+              <li><a href="#manual-reset">一、在 Windows 设置中手动关闭代理开关</a></li><li><a href="#cmd-reset">二、命令行一键清理 WinHTTP 代理残留</a></li>
+            </ul>
+          </div>
+          <div class="sidebar-box">
+            <h3>核心专题</h3>
+            <ul>
+              <li><a href="../../recommend/beginner/index.html">新手入门机场推荐</a></li>
+              <li><a href="../../ranking/value/index.html">性价比每 GB 排行榜</a></li>
+              <li><a href="../../compare/index.html">机场横向对比工具</a></li>
+              <li><a href="../../guides/index.html">全平台客户端教程</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-title">Fastizi.blog 中文机场资讯与核验导航</div>
+          <p>专注机场推荐、性价比机场核算、VPN 机场节点技术科普与全平台客户端教程。坚持公开参数与未核实标注原则，不虚构任何测速评分。</p>
+        </div>
+        <div>
+          <div class="footer-title">网站导航</div>
+          <ul class="footer-links">
+            <li><a href="../../index.html">首页</a></li>
+            <li><a href="../../recommend/index.html">机场推荐专题</a></li>
+            <li><a href="../../ranking/index.html">排行榜中心</a></li>
+            <li><a href="../../ranking/overall/index.html">综合排行榜</a></li>
+            <li><a href="../../compare/index.html">机场横向对比</a></li>
+            <li><a href="../../guides/index.html">使用教程中心</a></li>
+            <li><a href="../../glossary/index.html">知识百科</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-title">数据库与评测</div>
+          <ul class="footer-links">
+            <li><a href="../../airport/index.html">机场资料库</a></li>
+            <li><a href="../../review/index.html">独立品牌评测</a></li>
+            <li><a href="../../ranking/value/index.html">性价比排行榜</a></li>
+            <li><a href="../../blog/index.html">选型指南博客</a></li>
+            <li><a href="../../sitemap.xml">XML Sitemap</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-title">合规与站点说明</div>
+          <ul class="footer-links">
+            <li><a href="../../editorial-policy/index.html">编辑政策</a></li>
+            <li><a href="../../about/index.html">关于我们</a></li>
+            <li><a href="../../contact/index.html">联系方式</a></li>
+            <li><a href="../../privacy-policy/index.html">隐私政策</a></li>
+            <li><a href="../../disclaimer/index.html">免责声明</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Fastizi.blog · 内容仅供技术研究与公开信息核验参考</span>
+        <span>最近核验日期：2026-12-04</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../js/site.js" defer></script>
+  
+</body>
+</html>

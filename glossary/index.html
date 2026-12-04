@@ -47,13 +47,17 @@
       <div class="container">
         <h1>机场节点与代理网络知识百科</h1>
         <p class="hero-lead">读懂机场详情页里的专业参数：线路简称、协议代号、倍率扣费与 IP 类型不再一头雾水。</p>
+        
+        
+      <div id="group-0" style="margin-top:1.75rem;">
+        <h2 style="margin-bottom:1rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border);">知识百科（5 篇）</h2>
         <div class="grid grid-2">
           <article class="card">
             <div class="card-meta">
               <span class="badge badge-info">知识百科 · 线路</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h2 class="card-title"><a href="../glossary/iepl-iplc/index.html">IEPL 与 IPLC 专线：机场节点底层线路解析</a></h2>
+            <h3 class="card-title"><a href="../glossary/iepl-iplc/index.html">IEPL 与 IPLC 专线：机场节点底层线路解析</a></h3>
             <p>IPLC（国际私用出租线路）与 IEPL（国际以太网专线）是运营商向企业提供的跨境点对点内网传输通道。在机场架构中，使用这类专线意味着跨境一段不经过公共互联网拥堵网关，因此延迟更稳、抗封锁能力显著强于公网直连，但带宽采购成本也明显更高。</p>
             <a class="btn btn-secondary btn-sm" href="../glossary/iepl-iplc/index.html">阅读全文</a>
           </article>
@@ -62,7 +66,7 @@
               <span class="badge badge-info">知识百科 · 线路</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h2 class="card-title"><a href="../glossary/cn2-gia/index.html">CN2 GIA 与 AS9929：三大运营商优化线路百科</a></h2>
+            <h3 class="card-title"><a href="../glossary/cn2-gia/index.html">CN2 GIA 与 AS9929：三大运营商优化线路百科</a></h3>
             <p>CN2 GIA（电信精品网）、AS9929（联通精品网）和 CMI（移动国际优化方向）指的是经过三大运营商优先级更高的骨干网络路由。在不使用中转服务器的情况下，优化直连线路可以大幅改善晚高峰普通公网（如 163 骨干网）丢包卡顿的问题。</p>
             <a class="btn btn-secondary btn-sm" href="../glossary/cn2-gia/index.html">阅读全文</a>
           </article>
@@ -71,7 +75,7 @@
               <span class="badge badge-info">知识百科 · 协议</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h2 class="card-title"><a href="../glossary/protocols/index.html">主流代理协议解析：Shadowsocks、Trojan、Reality 与 Hysteria 2</a></h2>
+            <h3 class="card-title"><a href="../glossary/protocols/index.html">主流代理协议解析：Shadowsocks、Trojan、Reality 与 Hysteria 2</a></h3>
             <p>如果在 IEPL/IPLC 专线上使用，Shadowsocks (SS) 因开销低、延迟小依然是各大老牌专线机场的主力；而在公网直连环境下，基于 TLS 伪装的 Trojan、VLESS + Reality 以及基于 QUIC 拥塞控制的 Hysteria 2 具有更强的抗封锁与高丢包环境提速能力。</p>
             <a class="btn btn-secondary btn-sm" href="../glossary/protocols/index.html">阅读全文</a>
           </article>
@@ -80,7 +84,7 @@
               <span class="badge badge-info">知识百科 · 计费</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h2 class="card-title"><a href="../glossary/traffic-multiplier/index.html">机场流量倍率与流媒体审计规则说明</a></h2>
+            <h3 class="card-title"><a href="../glossary/traffic-multiplier/index.html">机场流量倍率与流媒体审计规则说明</a></h3>
             <p>流量倍率决定了使用某个节点时后台扣除套餐流量的比例。比如在 2x 倍率节点下观看一个 1GB 的视频，面板后台会扣除你 2GB 的套餐流量；而在 0.5x 倍率节点下则只扣除 0.5GB。倍率通常是为了平衡昂贵专线与冷门节点成本。</p>
             <a class="btn btn-secondary btn-sm" href="../glossary/traffic-multiplier/index.html">阅读全文</a>
           </article>
@@ -89,11 +93,12 @@
               <span class="badge badge-info">知识百科 · IP 质量</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h2 class="card-title"><a href="../glossary/native-ip/index.html">原生 IP、广播 IP 与家宽节点基础科普</a></h2>
+            <h3 class="card-title"><a href="../glossary/native-ip/index.html">原生 IP、广播 IP 与家宽节点基础科普</a></h3>
             <p>原生 IP 指 IP 注册归属地与服务器实际物理机房位置一致的 IP；广播 IP 则是服务商将他国 IP 段通过 BGP 路由广播到本地机房使用。对需要解锁当地流媒体、跨境电商账号或使用高敏感度 AI 服务来说，原生 IP 或住宅家宽 IP 的通过率通常远高于普通机房广播 IP。</p>
             <a class="btn btn-secondary btn-sm" href="../glossary/native-ip/index.html">阅读全文</a>
           </article>
         </div>
+      </div>
       </div>
     </section>
   </main>

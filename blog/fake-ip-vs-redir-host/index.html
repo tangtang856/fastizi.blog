@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DNS 设置选 Fake-IP 还是 Redir-Host？彻底讲清两者原理与利弊 - Fastizi.blog</title>
+  <meta name="description" content="深入浅出对比 Clash 与 OpenClash 中两大 DNS 处理模式在响应速度、内网穿透和游戏兼容性上的区别。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://fastizi.blog/blog/fake-ip-vs-redir-host/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="DNS 设置选 Fake-IP 还是 Redir-Host？彻底讲清两者原理与利弊 - Fastizi.blog">
+  <meta property="og:description" content="深入浅出对比 Clash 与 OpenClash 中两大 DNS 处理模式在响应速度、内网穿透和游戏兼容性上的区别。">
+  <meta property="og:url" content="https://fastizi.blog/blog/fake-ip-vs-redir-host/">
+  <meta property="og:site_name" content="Fastizi.blog">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="DNS 设置选 Fake-IP 还是 Redir-Host？彻底讲清两者原理与利弊 - Fastizi.blog">
+  <meta name="twitter:description" content="深入浅出对比 Clash 与 OpenClash 中两大 DNS 处理模式在响应速度、内网穿透和游戏兼容性上的区别。">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
+  <link rel="stylesheet" href="../../css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Fake-IP 和 Redir-Host 怎么选？原理差异与常见兼容问题","description":"深入浅出对比 Clash 与 OpenClash 中两大 DNS 处理模式在响应速度、内网穿透和游戏兼容性上的区别。","datePublished":"2026-12-04","dateModified":"2026-12-04","author":{"@type":"Organization","name":"Fastizi.blog"},"mainEntityOfPage":"https://fastizi.blog/blog/fake-ip-vs-redir-host/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://fastizi.blog/"},{"@type":"ListItem","position":2,"name":"博客文章","item":"https://fastizi.blog/blog/"},{"@type":"ListItem","position":3,"name":"Fake-IP 和 Redir-Host 怎么选？原理差异与常见兼容问题"}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../../index.html">
+        <span class="brand-badge" aria-hidden="true">F</span>
+        <span>Fastizi.blog</span>
+      </a>
+      <nav class="nav-wrap" id="primary-nav" data-nav-wrap aria-label="主导航">
+        <ul class="nav-links">
+          <li><a href="../../index.html">首页</a></li><li><a href="../../recommend/index.html">机场推荐</a></li><li><a href="../../ranking/overall/index.html">机场排行</a></li><li><a href="../../review/index.html">机场评测</a></li><li><a href="../../compare/index.html">机场对比</a></li><li><a href="../../guides/index.html">使用教程</a></li><li><a href="../../blog/index.html" aria-current="page">博客文章</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a class="search-btn" href="../../search/index.html" aria-label="站内搜索">搜索</a>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="primary-nav">菜单</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="breadcrumb" aria-label="面包屑导航"><div class="container"><ol><li><a href="../../index.html">首页</a></li><li><a href="../../blog/index.html">博客文章</a></li><li aria-current="page">Fake-IP 和 Redir-Host 怎么选？原理差异与常见兼容问题</li></ol></div></nav>
+
+  <main>
+    
+    <div class="container">
+      <div class="article-layout">
+        <article class="article-body">
+          <span class="badge badge-info" style="margin-bottom:0.65rem;">客户端与规则</span>
+          <h1>Fake-IP 和 Redir-Host 怎么选？原理差异与常见兼容问题</h1>
+          <div class="article-meta">
+            <span><strong>发布日期：</strong>2026-12-04</span>
+            <span><strong>更新日期：</strong>2026-12-04</span>
+            <span><strong>编辑：</strong>Fastizi.blog</span>
+          </div>
+
+          <div class="callout">
+            <strong>直接结论：</strong>Fake-IP 模式在你查询域名时立刻返回一个虚构的 `198.18.x.x` 内网保留 IP 给系统，随后客户端再把原始域名直接交由远程节点解析，从而做到极快网页响应且 0 DNS 泄露；Redir-Host 则在本地真实解析后再按 IP 转发，对某些需要真实 IP 的老式软件或 NAS 内网穿透更友好，但略慢一拍。
+          </div>
+
+          
+          <h2 id="fakeip-pros">一、普通浏览与手机首选 Fake-IP</h2>
+          <p>大幅减少本地等待远程 DNS 返回的时间，解决绝大多数跨国解析污染问题，是 Clash Verge Rev 与 OpenClash 默认推荐方案。</p>
+          
+
+          <h2 id="fakeip-fix">二、遇到少数内网服务或游戏冲突怎么办</h2>
+          <p>当某些公司 VPN 客户端或局域网 NAS 域名被错误分配成 `198.18.x.x` 时，只需将该域名写入 `fake-ip-filter` 跳过列表即可完美兼得速度与兼容。</p>
+          
+
+          
+
+          <h2>参考资料来源</h2>
+          <ul><li>Mihomo Fake-IP 机制文档</li><li>RFC 2544 198.18.0.0/15 保留网段</li></ul>
+
+          <div class="card card-muted" style="margin-top:1.5rem;">
+            <h3>相关延伸阅读</h3>
+            <ul>
+              <li><a href="../../guides/openwrt-openclash/index.html">OpenClash 基础配置教程</a></li><li><a href="../../blog/dns-pollution-fake-ip/index.html">DNS 污染科普</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <aside class="sidebar">
+          <div class="sidebar-box">
+            <h3>文章目录</h3>
+            <ul>
+              <li><a href="#fakeip-pros">一、普通浏览与手机首选 Fake-IP</a></li><li><a href="#fakeip-fix">二、遇到少数内网服务或游戏冲突怎么办</a></li>
+            </ul>
+          </div>
+          <div class="sidebar-box">
+            <h3>核心专题</h3>
+            <ul>
+              <li><a href="../../recommend/beginner/index.html">新手入门机场推荐</a></li>
+              <li><a href="../../ranking/value/index.html">性价比每 GB 排行榜</a></li>
+              <li><a href="../../compare/index.html">机场横向对比工具</a></li>
+              <li><a href="../../guides/index.html">全平台客户端教程</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-title">Fastizi.blog 中文机场资讯与核验导航</div>
+          <p>专注机场推荐、性价比机场核算、VPN 机场节点技术科普与全平台客户端教程。坚持公开参数与未核实标注原则，不虚构任何测速评分。</p>
+        </div>
+        <div>
+          <div class="footer-title">网站导航</div>
+          <ul class="footer-links">
+            <li><a href="../../index.html">首页</a></li>
+            <li><a href="../../recommend/index.html">机场推荐专题</a></li>
+            <li><a href="../../ranking/index.html">排行榜中心</a></li>
+            <li><a href="../../ranking/overall/index.html">综合排行榜</a></li>
+            <li><a href="../../compare/index.html">机场横向对比</a></li>
+            <li><a href="../../guides/index.html">使用教程中心</a></li>
+            <li><a href="../../glossary/index.html">知识百科</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-title">数据库与评测</div>
+          <ul class="footer-links">
+            <li><a href="../../airport/index.html">机场资料库</a></li>
+            <li><a href="../../review/index.html">独立品牌评测</a></li>
+            <li><a href="../../ranking/value/index.html">性价比排行榜</a></li>
+            <li><a href="../../blog/index.html">选型指南博客</a></li>
+            <li><a href="../../sitemap.xml">XML Sitemap</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-title">合规与站点说明</div>
+          <ul class="footer-links">
+            <li><a href="../../editorial-policy/index.html">编辑政策</a></li>
+            <li><a href="../../about/index.html">关于我们</a></li>
+            <li><a href="../../contact/index.html">联系方式</a></li>
+            <li><a href="../../privacy-policy/index.html">隐私政策</a></li>
+            <li><a href="../../disclaimer/index.html">免责声明</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Fastizi.blog · 内容仅供技术研究与公开信息核验参考</span>
+        <span>最近核验日期：2026-12-04</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../js/site.js" defer></script>
+  
+</body>
+</html>

@@ -41,8 +41,8 @@ interface GeneratedPage {
 }
 
 function main(): void {
-  // 清理旧品牌的机场档案与评测目录，确保仅保留当前 src/data/airports.ts 中的品牌
-  for (const dir of ["airport", "review"]) {
+  // 清理生成的动态栏目目录，确保全站与数据源 100% 同步
+  for (const dir of ["airport", "review", "guides", "blog", "glossary"]) {
     fs.rmSync(path.join(ROOT, dir), { recursive: true, force: true });
   }
 

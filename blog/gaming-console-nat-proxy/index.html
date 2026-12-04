@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PS5 / Switch / Xbox 怎么通过电脑或软路由共享机场节点？ - Fastizi.blog</title>
+  <meta name="description" content="区分游戏主机“联机加速”与“游戏下载/商店访问”，说明机场梯子适合什么主机场景与 NAT 类型影响。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://fastizi.blog/blog/gaming-console-nat-proxy/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="PS5 / Switch / Xbox 怎么通过电脑或软路由共享机场节点？ - Fastizi.blog">
+  <meta property="og:description" content="区分游戏主机“联机加速”与“游戏下载/商店访问”，说明机场梯子适合什么主机场景与 NAT 类型影响。">
+  <meta property="og:url" content="https://fastizi.blog/blog/gaming-console-nat-proxy/">
+  <meta property="og:site_name" content="Fastizi.blog">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="PS5 / Switch / Xbox 怎么通过电脑或软路由共享机场节点？ - Fastizi.blog">
+  <meta name="twitter:description" content="区分游戏主机“联机加速”与“游戏下载/商店访问”，说明机场梯子适合什么主机场景与 NAT 类型影响。">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
+  <link rel="stylesheet" href="../../css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"PS5 / Switch 能直接用机场梯子加速吗？局域网共享与限制说明","description":"区分游戏主机“联机加速”与“游戏下载/商店访问”，说明机场梯子适合什么主机场景与 NAT 类型影响。","datePublished":"2026-12-04","dateModified":"2026-12-04","author":{"@type":"Organization","name":"Fastizi.blog"},"mainEntityOfPage":"https://fastizi.blog/blog/gaming-console-nat-proxy/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://fastizi.blog/"},{"@type":"ListItem","position":2,"name":"博客文章","item":"https://fastizi.blog/blog/"},{"@type":"ListItem","position":3,"name":"PS5 / Switch 能直接用机场梯子加速吗？局域网共享与限制说明"}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../../index.html">
+        <span class="brand-badge" aria-hidden="true">F</span>
+        <span>Fastizi.blog</span>
+      </a>
+      <nav class="nav-wrap" id="primary-nav" data-nav-wrap aria-label="主导航">
+        <ul class="nav-links">
+          <li><a href="../../index.html">首页</a></li><li><a href="../../recommend/index.html">机场推荐</a></li><li><a href="../../ranking/overall/index.html">机场排行</a></li><li><a href="../../review/index.html">机场评测</a></li><li><a href="../../compare/index.html">机场对比</a></li><li><a href="../../guides/index.html">使用教程</a></li><li><a href="../../blog/index.html" aria-current="page">博客文章</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a class="search-btn" href="../../search/index.html" aria-label="站内搜索">搜索</a>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="primary-nav">菜单</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="breadcrumb" aria-label="面包屑导航"><div class="container"><ol><li><a href="../../index.html">首页</a></li><li><a href="../../blog/index.html">博客文章</a></li><li aria-current="page">PS5 / Switch 能直接用机场梯子加速吗？局域网共享与限制说明</li></ol></div></nav>
+
+  <main>
+    
+    <div class="container">
+      <div class="article-layout">
+        <article class="article-body">
+          <span class="badge badge-info" style="margin-bottom:0.65rem;">流媒体 · 游戏</span>
+          <h1>PS5 / Switch 能直接用机场梯子加速吗？局域网共享与限制说明</h1>
+          <div class="article-meta">
+            <span><strong>发布日期：</strong>2026-12-04</span>
+            <span><strong>更新日期：</strong>2026-12-04</span>
+            <span><strong>编辑：</strong>Fastizi.blog</span>
+          </div>
+
+          <div class="callout">
+            <strong>直接结论：</strong>机场主要解决的是 PS5/Switch 商店打开慢、系统更新与数字版游戏下载加速问题（可以通过电脑代理软件开启“允许局域网连接”或借助 OpenWrt 软路由转发实现）。但对于要求 NAT Type A/B 与严格低丢包的跨国联机竞技游戏，专线机场虽然延迟较低，专业游戏加速器或支持 Fullcone NAT 的协议仍更有针对性。
+          </div>
+
+          
+          <h2 id="lan-share">一、Windows/Mac 一键共享给主机</h2>
+          <p>在 Clash Verge Rev“设置”中打开“允许局域网连接（Allow LAN）”，查出电脑局域网 IP（如 192.168.1.5）与端口（7897），在 Switch 网络设置中把代理服务器填入该 IP 和端口，即可秒加速 eShop 商店与更新包下载。</p>
+          
+
+          <h2 id="nat-type">二、主机联机 NAT 限制提醒</h2>
+          <p>HTTP 代理共享无法代理游戏 UDP P2P 联机流量，若需改善联机 NAT 类型需要走软路由透明代理且节点需支持 UDP Fullcone 转发。</p>
+          
+
+          
+
+          <h2>参考资料来源</h2>
+          <ul><li>主机局域网 HTTP 代理共享机制</li><li>UDP NAT 类型科普</li></ul>
+
+          <div class="card card-muted" style="margin-top:1.5rem;">
+            <h3>相关延伸阅读</h3>
+            <ul>
+              <li><a href="../../guides/openwrt-passwall/index.html">OpenWrt PassWall 教程</a></li><li><a href="../../review/flashleap/index.html">闪跃 FlashLeap 独立评测</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <aside class="sidebar">
+          <div class="sidebar-box">
+            <h3>文章目录</h3>
+            <ul>
+              <li><a href="#lan-share">一、Windows/Mac 一键共享给主机</a></li><li><a href="#nat-type">二、主机联机 NAT 限制提醒</a></li>
+            </ul>
+          </div>
+          <div class="sidebar-box">
+            <h3>核心专题</h3>
+            <ul>
+              <li><a href="../../recommend/beginner/index.html">新手入门机场推荐</a></li>
+              <li><a href="../../ranking/value/index.html">性价比每 GB 排行榜</a></li>
+              <li><a href="../../compare/index.html">机场横向对比工具</a></li>
+              <li><a href="../../guides/index.html">全平台客户端教程</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-title">Fastizi.blog 中文机场资讯与核验导航</div>
+          <p>专注机场推荐、性价比机场核算、VPN 机场节点技术科普与全平台客户端教程。坚持公开参数与未核实标注原则，不虚构任何测速评分。</p>
+        </div>
+        <div>
+          <div class="footer-title">网站导航</div>
+          <ul class="footer-links">
+            <li><a href="../../index.html">首页</a></li>
+            <li><a href="../../recommend/index.html">机场推荐专题</a></li>
+            <li><a href="../../ranking/index.html">排行榜中心</a></li>
+            <li><a href="../../ranking/overall/index.html">综合排行榜</a></li>
+            <li><a href="../../compare/index.html">机场横向对比</a></li>
+            <li><a href="../../guides/index.html">使用教程中心</a></li>
+            <li><a href="../../glossary/index.html">知识百科</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-title">数据库与评测</div>
+          <ul class="footer-links">
+            <li><a href="../../airport/index.html">机场资料库</a></li>
+            <li><a href="../../review/index.html">独立品牌评测</a></li>
+            <li><a href="../../ranking/value/index.html">性价比排行榜</a></li>
+            <li><a href="../../blog/index.html">选型指南博客</a></li>
+            <li><a href="../../sitemap.xml">XML Sitemap</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-title">合规与站点说明</div>
+          <ul class="footer-links">
+            <li><a href="../../editorial-policy/index.html">编辑政策</a></li>
+            <li><a href="../../about/index.html">关于我们</a></li>
+            <li><a href="../../contact/index.html">联系方式</a></li>
+            <li><a href="../../privacy-policy/index.html">隐私政策</a></li>
+            <li><a href="../../disclaimer/index.html">免责声明</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Fastizi.blog · 内容仅供技术研究与公开信息核验参考</span>
+        <span>最近核验日期：2026-12-04</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../js/site.js" defer></script>
+  
+</body>
+</html>

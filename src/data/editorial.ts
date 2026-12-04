@@ -1,3 +1,7 @@
+import { BLOG_CLUSTERS_A } from "./blog-clusters-a";
+import { BLOG_CLUSTERS_B } from "./blog-clusters-b";
+import { EXTRA_GUIDES } from "./guides-extra";
+
 export interface RecommendTopic {
   slug: "budget" | "premium" | "beginner" | "stable" | "ai" | "streaming";
   name: string;
@@ -192,7 +196,7 @@ export const RECOMMEND_TOPICS: RecommendTopic[] = [
   }
 ];
 
-export const EDITORIAL_ARTICLES: EditorialArticle[] = [
+const CORE_EDITORIAL_ARTICLES: EditorialArticle[] = [
   // ================= GUIDES (5) =================
   {
     section: "guides",
@@ -758,4 +762,11 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
       { label: "隐形人独立评测", path: "review/yinxingren/index.html" }
     ]
   }
+];
+
+export const EDITORIAL_ARTICLES: EditorialArticle[] = [
+  ...CORE_EDITORIAL_ARTICLES,
+  ...EXTRA_GUIDES,
+  ...BLOG_CLUSTERS_A,
+  ...BLOG_CLUSTERS_B
 ];

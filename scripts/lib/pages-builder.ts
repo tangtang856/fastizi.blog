@@ -223,11 +223,12 @@ export function buildHomePage(): { relPath: string; html: string; title: string;
   <section class="section">
     <div class="container">
       <div class="section-header">
-        <h2>全平台使用教程中心</h2>
-        <a href="${prefix}guides/index.html">查看全部教程 →</a>
+        <h2>全平台使用教程中心（共 ${guides.length} 篇）</h2>
+        <a href="${prefix}guides/index.html">查看全部 ${guides.length} 篇教程 →</a>
       </div>
       <div class="grid grid-3">
         ${guides
+          .slice(0, 6)
           .map(
             (g) => `<article class="card">
           <span class="badge badge-neutral">${escapeHtml(g.categoryLabel)}</span>
@@ -265,11 +266,12 @@ export function buildHomePage(): { relPath: string; html: string; title: string;
   <section class="section">
     <div class="container">
       <div class="section-header">
-        <h2>最新选型指南与避坑文章</h2>
-        <a href="${prefix}blog/index.html">进入博客列表 →</a>
+        <h2>最新选型指南与专题文章（共 ${blogs.length} 篇）</h2>
+        <a href="${prefix}blog/index.html">浏览全部 ${blogs.length} 篇文章 →</a>
       </div>
       <div class="grid grid-3">
         ${blogs
+          .slice(0, 6)
           .map(
             (b) => `<article class="card">
           <span class="badge badge-info">${escapeHtml(b.categoryLabel)}</span>
@@ -1521,26 +1523,57 @@ export function buildEditorialPages() {
     const relPath = `${hub.section}/index.html`;
     const prefix = prefixForPath(relPath);
     const list = EDITORIAL_ARTICLES.filter((a) => a.section === hub.section);
-    const bodyHtml = `
-    <section class="section">
-      <div class="container">
-        <h1>${escapeHtml(hub.h1)}</h1>
-        <p class="hero-lead">${escapeHtml(hub.lead)}</p>
+
+    // 按一级分类聚合展示，确保数十至上百篇文章目录清晰有序
+    const groups = new Map<string, EditorialArticle[]>();
+    for (const item of list) {
+      const groupKey = item.categoryLabel.split("·")[0].trim();
+      if (!groups.has(groupKey)) groups.set(groupKey, []);
+      groups.get(groupKey)!.push(item);
+    }
+
+    const groupToc =
+      groups.size > 1
+        ? `<div class="control-bar" style="margin-bottom:1.5rem;">
+            <strong>快速跳转栏目（共 ${list.length} 篇）：</strong>
+            ${[...groups.entries()]
+              .map(([gName, gItems], idx) => `<a class="btn btn-secondary btn-sm" href="#group-${idx}">${escapeHtml(gName)}（${gItems.length}）</a>`)
+              .join("")}
+            <a class="btn btn-primary btn-sm" href="${prefix}search/index.html">站内关键词检索</a>
+          </div>`
+        : "";
+
+    const groupedHtml = [...groups.entries()]
+      .map(
+        ([gName, gItems], idx) => `
+      <div id="group-${idx}" style="margin-top:1.75rem;">
+        <h2 style="margin-bottom:1rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border);">${escapeHtml(gName)}（${gItems.length} 篇）</h2>
         <div class="grid grid-2">
-          ${list
+          ${gItems
             .map(
               (a) => `<article class="card">
             <div class="card-meta">
               <span class="badge badge-info">${escapeHtml(a.categoryLabel)}</span>
               <span>更新于 ${escapeHtml(a.updatedDate)}</span>
             </div>
-            <h2 class="card-title"><a href="${prefix}${a.section}/${a.slug}/index.html">${escapeHtml(a.h1)}</a></h2>
+            <h3 class="card-title"><a href="${prefix}${a.section}/${a.slug}/index.html">${escapeHtml(a.h1)}</a></h3>
             <p>${escapeHtml(a.directAnswer)}</p>
             <a class="btn btn-secondary btn-sm" href="${prefix}${a.section}/${a.slug}/index.html">阅读全文</a>
           </article>`
             )
             .join("\n")}
         </div>
+      </div>`
+      )
+      .join("\n");
+
+    const bodyHtml = `
+    <section class="section">
+      <div class="container">
+        <h1>${escapeHtml(hub.h1)}</h1>
+        <p class="hero-lead">${escapeHtml(hub.lead)}</p>
+        ${groupToc}
+        ${groupedHtml}
       </div>
     </section>`;
 

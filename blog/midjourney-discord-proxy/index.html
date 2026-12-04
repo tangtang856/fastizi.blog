@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>使用 Midjourney 与 Discord 提示连接断开或慢怎么设置规则？ - Fastizi.blog</title>
+  <meta name="description" content="针对 Discord WebSocket 语音/图片加载与 Midjourney 出图加载慢，优化节点协议与媒体域名分流。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://fastizi.blog/blog/midjourney-discord-proxy/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="使用 Midjourney 与 Discord 提示连接断开或慢怎么设置规则？ - Fastizi.blog">
+  <meta property="og:description" content="针对 Discord WebSocket 语音/图片加载与 Midjourney 出图加载慢，优化节点协议与媒体域名分流。">
+  <meta property="og:url" content="https://fastizi.blog/blog/midjourney-discord-proxy/">
+  <meta property="og:site_name" content="Fastizi.blog">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="使用 Midjourney 与 Discord 提示连接断开或慢怎么设置规则？ - Fastizi.blog">
+  <meta name="twitter:description" content="针对 Discord WebSocket 语音/图片加载与 Midjourney 出图加载慢，优化节点协议与媒体域名分流。">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
+  <link rel="stylesheet" href="../../css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Midjourney 与 Discord 图片加载慢/频繁断连？代理优化方案","description":"针对 Discord WebSocket 语音/图片加载与 Midjourney 出图加载慢，优化节点协议与媒体域名分流。","datePublished":"2026-12-04","dateModified":"2026-12-04","author":{"@type":"Organization","name":"Fastizi.blog"},"mainEntityOfPage":"https://fastizi.blog/blog/midjourney-discord-proxy/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://fastizi.blog/"},{"@type":"ListItem","position":2,"name":"博客文章","item":"https://fastizi.blog/blog/"},{"@type":"ListItem","position":3,"name":"Midjourney 与 Discord 图片加载慢/频繁断连？代理优化方案"}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../../index.html">
+        <span class="brand-badge" aria-hidden="true">F</span>
+        <span>Fastizi.blog</span>
+      </a>
+      <nav class="nav-wrap" id="primary-nav" data-nav-wrap aria-label="主导航">
+        <ul class="nav-links">
+          <li><a href="../../index.html">首页</a></li><li><a href="../../recommend/index.html">机场推荐</a></li><li><a href="../../ranking/overall/index.html">机场排行</a></li><li><a href="../../review/index.html">机场评测</a></li><li><a href="../../compare/index.html">机场对比</a></li><li><a href="../../guides/index.html">使用教程</a></li><li><a href="../../blog/index.html" aria-current="page">博客文章</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a class="search-btn" href="../../search/index.html" aria-label="站内搜索">搜索</a>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="primary-nav">菜单</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="breadcrumb" aria-label="面包屑导航"><div class="container"><ol><li><a href="../../index.html">首页</a></li><li><a href="../../blog/index.html">博客文章</a></li><li aria-current="page">Midjourney 与 Discord 图片加载慢/频繁断连？代理优化方案</li></ol></div></nav>
+
+  <main>
+    
+    <div class="container">
+      <div class="article-layout">
+        <article class="article-body">
+          <span class="badge badge-info" style="margin-bottom:0.65rem;">场景指南 · AI</span>
+          <h1>Midjourney 与 Discord 图片加载慢/频繁断连？代理优化方案</h1>
+          <div class="article-meta">
+            <span><strong>发布日期：</strong>2026-12-04</span>
+            <span><strong>更新日期：</strong>2026-12-04</span>
+            <span><strong>编辑：</strong>Fastizi.blog</span>
+          </div>
+
+          <div class="callout">
+            <strong>直接结论：</strong>Discord 同时使用 WebSocket 长连接、CDN 大图分发和语音 UDP 通道。如果代理节点不稳定或未开启客户端 UDP 转发，就会出现文字发得出去但图片转圈或语音连不上。选用支持完整 UDP 转发的专线节点（如隐形人、闪跃或微风网络）并关闭丢包严重的直连节点可明显改善。
+          </div>
+
+          
+          <h2 id="discord-cdn">一、检查 Discord CDN 域名分流</h2>
+          <p>确保 `discordapp.com`、`discord.gg` 与 `discordapp.net` 均归入同一代理策略组，不要把文字 API 和图片 CDN 拆到两个不同国家节点。</p>
+          
+
+          <h2 id="discord-app">二、桌面端 Discord 务必开 TUN</h2>
+          <p>Windows/Mac 版 Discord 客户端有时对系统代理支持不完整，配合 TUN 模式使用更加稳定。</p>
+          
+
+          
+
+          <h2>参考资料来源</h2>
+          <ul><li>Discord 网关与媒体域名架构说明</li></ul>
+
+          <div class="card card-muted" style="margin-top:1.5rem;">
+            <h3>相关延伸阅读</h3>
+            <ul>
+              <li><a href="../../guides/clash-verge-tun-mode/index.html">TUN 虚拟网卡教程</a></li><li><a href="../../review/yinxingren/index.html">隐形人独立评测</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <aside class="sidebar">
+          <div class="sidebar-box">
+            <h3>文章目录</h3>
+            <ul>
+              <li><a href="#discord-cdn">一、检查 Discord CDN 域名分流</a></li><li><a href="#discord-app">二、桌面端 Discord 务必开 TUN</a></li>
+            </ul>
+          </div>
+          <div class="sidebar-box">
+            <h3>核心专题</h3>
+            <ul>
+              <li><a href="../../recommend/beginner/index.html">新手入门机场推荐</a></li>
+              <li><a href="../../ranking/value/index.html">性价比每 GB 排行榜</a></li>
+              <li><a href="../../compare/index.html">机场横向对比工具</a></li>
+              <li><a href="../../guides/index.html">全平台客户端教程</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-title">Fastizi.blog 中文机场资讯与核验导航</div>
+          <p>专注机场推荐、性价比机场核算、VPN 机场节点技术科普与全平台客户端教程。坚持公开参数与未核实标注原则，不虚构任何测速评分。</p>
+        </div>
+        <div>
+          <div class="footer-title">网站导航</div>
+          <ul class="footer-links">
+            <li><a href="../../index.html">首页</a></li>
+            <li><a href="../../recommend/index.html">机场推荐专题</a></li>
+            <li><a href="../../ranking/index.html">排行榜中心</a></li>
+            <li><a href="../../ranking/overall/index.html">综合排行榜</a></li>
+            <li><a href="../../compare/index.html">机场横向对比</a></li>
+            <li><a href="../../guides/index.html">使用教程中心</a></li>
+            <li><a href="../../glossary/index.html">知识百科</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-title">数据库与评测</div>
+          <ul class="footer-links">
+            <li><a href="../../airport/index.html">机场资料库</a></li>
+            <li><a href="../../review/index.html">独立品牌评测</a></li>
+            <li><a href="../../ranking/value/index.html">性价比排行榜</a></li>
+            <li><a href="../../blog/index.html">选型指南博客</a></li>
+            <li><a href="../../sitemap.xml">XML Sitemap</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-title">合规与站点说明</div>
+          <ul class="footer-links">
+            <li><a href="../../editorial-policy/index.html">编辑政策</a></li>
+            <li><a href="../../about/index.html">关于我们</a></li>
+            <li><a href="../../contact/index.html">联系方式</a></li>
+            <li><a href="../../privacy-policy/index.html">隐私政策</a></li>
+            <li><a href="../../disclaimer/index.html">免责声明</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Fastizi.blog · 内容仅供技术研究与公开信息核验参考</span>
+        <span>最近核验日期：2026-12-04</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../js/site.js" defer></script>
+  
+</body>
+</html>

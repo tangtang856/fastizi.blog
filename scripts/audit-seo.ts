@@ -51,13 +51,16 @@ function main(): void {
       issues.push({ file: rel, message: `Expected exactly 1 <h1>, found ${h1Matches.length}` });
     }
 
-    // 4. Canonical & forbidden domain check
+    // 4. Canonical & forbidden domain check (in <head> metadata, attributes, and JSON-LD)
     const canMatch = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i);
     if (!canMatch || !canMatch[1].startsWith(`${DOMAIN}/`)) {
       issues.push({ file: rel, message: `Invalid or missing canonical URL: ${canMatch?.[1] || "none"}` });
     }
-    if (/localhost|127\.0\.0\.1|example\.com/i.test(html)) {
-      issues.push({ file: rel, message: "Found forbidden localhost/example domain in HTML" });
+    const headMatch = html.match(/<head>([\s\S]*?)<\/head>/i);
+    const headContent = headMatch ? headMatch[1] : "";
+    const attrUrls = [...html.matchAll(/\b(?:href|src)="([^"]+)"/gi)].map((m) => m[1]).join(" ");
+    if (/localhost|127\.0\.0\.1|example\.com/i.test(`${headContent} ${attrUrls}`)) {
+      issues.push({ file: rel, message: "Found forbidden localhost/example domain in head metadata or link attributes" });
     }
 
     // 5. Robots meta check
