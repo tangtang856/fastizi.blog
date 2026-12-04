@@ -22,6 +22,7 @@ import {
   getRepresentativeTraffic,
   prefixForPath,
   renderAirportCard,
+  renderAirportDirectoryRow,
   renderMonthlyPriceSummary,
   renderNodeBenchmarksTable,
   renderPage
@@ -57,79 +58,150 @@ export function buildHomePage(): { relPath: string; html: string; title: string;
     }
   ];
 
+  const topThree = AIRPORTS.slice(0, 3);
+  const restBrands = AIRPORTS.slice(3);
+  const feivBrand = AIRPORTS.find((a) => a.id === "feiv");
+  const yinxingrenBrand = AIRPORTS.find((a) => a.id === "yinxingren");
+
   const bodyHtml = `
-  <!-- Section 2: Hero -->
-  <section class="hero">
-    <div class="container">
-      <span class="hero-eyebrow">2026 中文独立核验导航 · 公开参数可追溯</span>
-      <h1>机场推荐与 VPN 机场节点选购指南：结构化核验、套餐对比与教程</h1>
-      <p class="hero-lead">
-        Fastizi.blog 面向需要稳定跨境网络访问的用户，围绕<strong>机场推荐</strong>、<strong>性价比机场</strong>、<strong>梯子推荐</strong>与 <strong>VPN 节点</strong>建立结构化资料库。我们拒绝虚构测速跑分，坚持按月付门槛、每 GB 成本、线路架构与协议兼容性给出清晰可查的选购参考。
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="${prefix}ranking/overall/index.html">查看综合排行榜</a>
-        <a class="btn btn-secondary" href="${prefix}ranking/value/index.html">性价比每 GB 核算榜</a>
-        <a class="btn btn-secondary" href="${prefix}compare/index.html">打开机场横向对比</a>
-        <a class="btn btn-secondary" href="${prefix}guides/index.html">新手使用教程</a>
+  <!-- Section 2: Hero (2-Column Editorial Bento + Quick Snapshot Panel) -->
+  <section class="hero-editorial">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-eyebrow">2026 中文节点研报库 · 14 品牌核验 · 100 篇指南 · 30 篇教程</span>
+        <h1>机场推荐与 VPN 机场节点选购指南：结构化核验、套餐对比与教程</h1>
+        <p class="hero-lead">
+          Fastizi.blog 围绕<strong>机场推荐</strong>、<strong>性价比机场</strong>、<strong>梯子推荐</strong>与 <strong>VPN 节点</strong>建立透明参数档案。我们拒绝虚构测速截图，坚持用统一公式核算每 GB 月付成本，并清晰区分纯月付、年付折算与不限时流量包。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="${prefix}ranking/overall/index.html">查看 #1–#14 综合排行</a>
+          <a class="btn btn-secondary" href="${prefix}ranking/value/index.html">性价比每 GB 核算</a>
+          <a class="btn btn-secondary" href="${prefix}compare/index.html">同屏横向对比</a>
+          <a class="btn btn-ghost" href="${prefix}guides/index.html">30 篇全平台教程</a>
+        </div>
+        <p class="hero-note">公开核验准则：外部抽测延迟与吞吐均标注原始来源（jiediantuijian.shop），未经本站实测的数据统一标注“尚未核实”。</p>
       </div>
-      <p class="hero-note">数据准则：仅展示公开可核验信息；凡未经过连续实测的晚高峰速率与实时促销价格，页面内均统一标注为“尚未核实”。</p>
+
+      <aside class="snapshot-panel" aria-label="今日精选速查">
+        <h2>今日精选方案速查（Snapshot）</h2>
+        <div class="snapshot-row">
+          <div>
+            <span class="snapshot-label">#1 综合参考首选 · IEPL/IPLC</span>
+            <a class="snapshot-name" href="${prefix}review/breezenet/index.html">微风网络 Breezenet</a>
+          </div>
+          <div class="snapshot-meta">¥8/月起 · 200GB<br>券 weifeng90</div>
+        </div>
+        <div class="snapshot-row">
+          <div>
+            <span class="snapshot-label">#2 均衡专线代表 · VLESS/SS</span>
+            <a class="snapshot-name" href="${prefix}review/muguang/index.html">暮光网络</a>
+          </div>
+          <div class="snapshot-meta">¥20/月起 · 120GB<br>含德国欧洲节点</div>
+        </div>
+        <div class="snapshot-row">
+          <div>
+            <span class="snapshot-label">#3 大流量月付代表 · 350GB</span>
+            <a class="snapshot-name" href="${prefix}review/feimaoyun/index.html">飞猫云</a>
+          </div>
+          <div class="snapshot-meta">¥16/月起 · 350GB<br>券 flycat888</div>
+        </div>
+        ${
+          feivBrand
+            ? `<div class="snapshot-row">
+          <div>
+            <span class="snapshot-label">极低试错 / 不限时备用</span>
+            <a class="snapshot-name" href="${prefix}review/feiv/index.html">飞V（含 ¥29/200GB 按量）</a>
+          </div>
+          <div class="snapshot-meta">¥4.9/月起 · 100GB<br>Trojan / V2Ray</div>
+        </div>`
+            : ""
+        }
+        ${
+          yinxingrenBrand
+            ? `<div class="snapshot-row">
+          <div>
+            <span class="snapshot-label">高并发纯专线 · 5–8 台</span>
+            <a class="snapshot-name" href="${prefix}review/yinxingren/index.html">隐形人（IEPL + Hysteria 2）</a>
+          </div>
+          <div class="snapshot-meta">¥24/月起 · 144GB<br>券 yxr888</div>
+        </div>`
+            : ""
+        }
+        <div style="margin-top:0.95rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <a class="btn btn-primary btn-sm" href="${prefix}compare/index.html" style="flex:1;">打开横向对比矩阵</a>
+          <a class="btn btn-secondary btn-sm" href="${prefix}ranking/value/index.html">每 GB 单价榜</a>
+        </div>
+      </aside>
     </div>
   </section>
 
-  <!-- Section 3: 快速答案 -->
+  <!-- Section 3: 快速答案（四段式序号条，告别重复卡片） -->
   <section class="section">
     <div class="container">
       <div class="section-header">
-        <h2>快速答案：下单前先看这 4 条结论</h2>
+        <h2>快速决策指南：下单前必看的 4 个关键判断</h2>
         <p class="section-subtitle">帮初次寻找 VPN 推荐与机场节点的用户在 1 分钟内建立筛选框架</p>
       </div>
-      <div class="grid grid-4">
-        <article class="card">
+      <div class="step-strip">
+        <div class="step-cell">
+          <span class="step-num">STEP 01 / 试错原则</span>
           <h3>新手应该如何选择？</h3>
-          <p>坚持“先月付 + 通用开源协议（SS/Trojan）+ 主流客户端”。首月只花 25–45 元测试本地宽带连通率，满意再续费。</p>
-          <a href="${prefix}recommend/beginner/index.html">查看新手专题 →</a>
-        </article>
-        <article class="card">
+          <p>坚持“先月付 + 通用开源协议 + 主流客户端”。首月选用 4.9–24 元月付验证本地宽带体验，满意再续费。</p>
+          <a href="${prefix}recommend/beginner/index.html">新手入门专题 →</a>
+        </div>
+        <div class="step-cell">
+          <span class="step-num">STEP 02 / 基础设施</span>
           <h3>哪些因素最值得关注？</h3>
-          <p>重点核验线路类型（直连 / BGP 中转 / IEPL 专线）、在线设备 IP 限制、节点地区覆盖以及是否支持无障碍月付。</p>
-          <a href="${prefix}blog/how-to-choose-airport/index.html">五个判断维度 →</a>
-        </article>
-        <article class="card">
+          <p>重点核验线路类型（IEPL/IPLC 专线 vs 中转）、并发设备上限（3–8 台）、欧韩节点覆盖及原生解锁声明。</p>
+          <a href="${prefix}blog/how-to-choose-airport/index.html">五个核验维度 →</a>
+        </div>
+        <div class="step-cell">
+          <span class="step-num">STEP 03 / 单价核算</span>
           <h3>如何判断套餐是否划算？</h3>
-          <p>不要只看标价，应折算月付每 GB 单价，并扣除 2x–10x 倍率节点消耗；同时切勿把年付包与月付直接混比。</p>
+          <p>用“月付价格 ÷ 实际可用流量”算每 GB 成本，严格区分纯月付、年付折算与不限时按量流量包。</p>
           <a href="${prefix}ranking/value/index.html">查看每 GB 核算 →</a>
-        </article>
-        <article class="card">
+        </div>
+        <div class="step-cell">
+          <span class="step-num">STEP 04 / 容灾备份</span>
           <h3>购买前应该检查什么？</h3>
-          <p>核对官方防仿冒域名、退款政策、AI（ChatGPT/Claude）地区限制说明，并尽量保留 1 套低成本备用订阅。</p>
+          <p>核对专属优惠码与退款条款、AI（ChatGPT/Claude）地区策略，并常备一套低成本不限时备用订阅。</p>
           <a href="${prefix}blog/backup-strategy/index.html">主备容灾策略 →</a>
-        </article>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Section 4: 精选推荐 -->
-  <section class="section section-alt">
+  <!-- Section 4: 精选推荐（Top 3 聚焦 Bento + #4-#14 紧凑型录行） -->
+  <section class="section section-surface">
     <div class="container">
       <div class="section-header">
-        <h2>精选推荐：已建档机场与服务参数</h2>
-        <a href="${prefix}airport/index.html">查看全部资料档案 →</a>
+        <h2>精选推荐：Top 3 核心品牌与全部 14 家核验目录</h2>
+        <a href="${prefix}airport/index.html">进入完整机场资料库 →</a>
       </div>
-      <div class="grid grid-2">
-        ${AIRPORTS.map((a) => renderAirportCard(a, prefix)).join("\n")}
+      <div class="grid grid-3" style="margin-bottom:1.5rem;">
+        ${topThree.map((a) => renderAirportCard(a, prefix, true)).join("\n")}
+      </div>
+      <h3 style="font-size:0.98rem;color:var(--text-muted);margin-bottom:0.75rem;">其余建档品牌快速索引（#4 – #14）</h3>
+      <div class="directory-list">
+        ${restBrands.map((a, idx) => renderAirportDirectoryRow(a, idx + 4, prefix)).join("\n")}
       </div>
     </div>
   </section>
 
-  <!-- Section 5: 综合排行榜 -->
+  <!-- Section 5: 综合排行榜（含多维度切换栏） -->
   <section class="section">
     <div class="container">
       <div class="section-header">
-        <h2>综合排行榜（公开可核验维度）</h2>
-        <a href="${prefix}ranking/overall/index.html">查看完整榜单与评分规则 →</a>
+        <h2>综合排行榜（#1–#14 完整对照表）</h2>
+        <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+          <a class="btn btn-primary btn-sm" href="${prefix}ranking/overall/index.html">综合榜</a>
+          <a class="btn btn-secondary btn-sm" href="${prefix}ranking/value/index.html">性价比榜</a>
+          <a class="btn btn-secondary btn-sm" href="${prefix}ranking/budget/index.html">低预算榜</a>
+          <a class="btn btn-secondary btn-sm" href="${prefix}ranking/stable/index.html">稳定性榜</a>
+        </div>
       </div>
       <p class="section-subtitle" style="margin-bottom:1rem;">
-        说明：以下排名依据计费透明度、线路架构与容灾机制、客户端兼容性与设备/解锁公开策略四项可核验维度汇总（满分 100 分），<strong>不包含任何虚构测速跑分</strong>。
+        以下排名按您指定的梯度顺序并结合计费透明度、线路架构、协议兼容与设备解锁四项公开维度呈现（满分 100 分），<strong>不包含任何虚构测速跑分</strong>。
       </p>
       <div class="table-wrap">
         <table>
@@ -137,12 +209,12 @@ export function buildHomePage(): { relPath: string; html: string; title: string;
             <tr>
               <th>排名</th>
               <th>品牌</th>
-              <th>套餐起步参考价</th>
+              <th>月付起步参考</th>
               <th>代表流量</th>
               <th>线路架构</th>
               <th>适合人群</th>
               <th>公开维度分</th>
-              <th>详情入口</th>
+              <th>直达与评测</th>
             </tr>
           </thead>
           <tbody>
@@ -157,7 +229,7 @@ export function buildHomePage(): { relPath: string; html: string; title: string;
               <td>${escapeHtml(a.lineType)}</td>
               <td>${escapeHtml(a.suitableFor[0] || "")}</td>
               <td><strong>${score}</strong> / 100</td>
-              <td><a href="${prefix}review/${a.slug}/index.html">深度评测</a> · <a href="${prefix}airport/${a.slug}/index.html">参数</a></td>
+              <td><a href="${escapeHtml(a.affiliateUrl)}" target="_blank" rel="nofollow sponsored noopener noreferrer">官网</a> · <a href="${prefix}review/${a.slug}/index.html">评测</a> · <a href="${prefix}airport/${a.slug}/index.html">参数</a></td>
             </tr>`;
               })
               .join("\n")}
@@ -167,131 +239,139 @@ export function buildHomePage(): { relPath: string; html: string; title: string;
     </div>
   </section>
 
-  <!-- Section 6: 按需求选择 -->
-  <section class="section section-alt">
+  <!-- Section 6: 按需求选择（6 格水平专题矩阵） -->
+  <section class="section section-surface">
     <div class="container">
       <div class="section-header">
-        <h2>按需求选择梯子与机场专题</h2>
-        <a href="${prefix}recommend/index.html">全部专题汇总 →</a>
+        <h2>按场景选择梯子与机场专题</h2>
+        <a href="${prefix}recommend/index.html">全部专题汇总结算 →</a>
       </div>
-      <div class="grid grid-3">
+      <div class="topic-tiles">
         ${RECOMMEND_TOPICS.map(
-          (t) => `<article class="card">
-          <span class="badge badge-info">${escapeHtml(t.shortLabel)}</span>
-          <h3 class="card-title"><a href="${prefix}recommend/${t.slug}/index.html">${escapeHtml(t.name)}</a></h3>
-          <p>${escapeHtml(t.description)}</p>
-          <a href="${prefix}recommend/${t.slug}/index.html">进入专题 →</a>
-        </article>`
+          (t) => `<a class="topic-tile" href="${prefix}recommend/${t.slug}/index.html">
+          <strong>${escapeHtml(t.shortLabel)}</strong>
+          <span>${escapeHtml(t.name)}</span>
+        </a>`
         ).join("\n")}
       </div>
     </div>
   </section>
 
-  <!-- Section 7: 机场比较 -->
+  <!-- Section 7: 机场比较（高对比度横幅） -->
   <section class="section">
     <div class="container">
-      <div class="card card-muted">
-        <div class="section-header" style="margin-bottom:0.5rem;">
-          <h2>机场横向比较工具</h2>
-          <a class="btn btn-primary" href="${prefix}compare/index.html">立即打开对比工具</a>
+      <div class="compare-banner">
+        <div>
+          <h2>机场横向比较矩阵工具（支持 2–4 家同屏 PK）</h2>
+          <p>自由勾选微风网络、暮光网络、飞猫云、隐形人、飞V 等任意品牌，一屏核对起步价、每 GB 成本、协议栈、并发设备数与优惠码。</p>
         </div>
-        <p>支持自由挑选 2–4 家机场同屏对比价格、月付流量、每 GB 成本、节点地区、支持协议、设备并发限制及 AI/流媒体公开声明，所有数据均与统一数据库实时同步。</p>
+        <a class="btn btn-primary" href="${prefix}compare/index.html">立即打开横向对比 →</a>
       </div>
     </div>
   </section>
 
-  <!-- Section 8: 最新深度评测 -->
-  <section class="section section-alt">
+  <!-- Section 8, 9 & 10: 三栏门户摘要（最新评测 | 30 篇教程 | 知识百科） -->
+  <section class="section section-surface">
     <div class="container">
-      <div class="section-header">
-        <h2>最新独立机场评测</h2>
-        <a href="${prefix}review/index.html">全部评测列表 →</a>
-      </div>
-      <div class="grid grid-3">
-        ${AIRPORTS.map(
-          (a) => `<article class="card">
-          <div class="card-meta">${formatStatusBadge(a.testStatus)}</div>
-          <h3 class="card-title"><a href="${prefix}review/${a.slug}/index.html">${escapeHtml(a.name)} 独立评测</a></h3>
-          <p>${escapeHtml(a.description)}</p>
-          <p class="section-subtitle">核验日期：${escapeHtml(a.lastVerified || TODAY)}</p>
-        </article>`
-        ).join("\n")}
+      <div class="digest-grid">
+        <div class="digest-col">
+          <div class="digest-col-head">
+            <h2>独立机场评测（14）</h2>
+            <a href="${prefix}review/index.html">全部 →</a>
+          </div>
+          <ul class="digest-list">
+            ${AIRPORTS.slice(0, 7)
+              .map(
+                (a) => `<li>
+              <a href="${prefix}review/${a.slug}/index.html">${escapeHtml(a.name)}如何？</a>
+              <span class="digest-tag">${escapeHtml(formatStartingPrice(a))}</span>
+            </li>`
+              )
+              .join("\n")}
+          </ul>
+        </div>
+
+        <div class="digest-col">
+          <div class="digest-col-head">
+            <h2>客户端教程（${guides.length}）</h2>
+            <a href="${prefix}guides/index.html">全部 →</a>
+          </div>
+          <ul class="digest-list">
+            ${guides
+              .slice(0, 7)
+              .map(
+                (g) => `<li>
+              <a href="${prefix}guides/${g.slug}/index.html">${escapeHtml(g.h1)}</a>
+              <span class="digest-tag">${escapeHtml(g.categoryLabel.split("·")[1]?.trim() || "教程")}</span>
+            </li>`
+              )
+              .join("\n")}
+          </ul>
+        </div>
+
+        <div class="digest-col">
+          <div class="digest-col-head">
+            <h2>技术知识百科</h2>
+            <a href="${prefix}glossary/index.html">全部 →</a>
+          </div>
+          <ul class="digest-list">
+            ${glossary
+              .map(
+                (g) => `<li>
+              <a href="${prefix}glossary/${g.slug}/index.html">${escapeHtml(g.h1)}</a>
+              <span class="digest-tag">${escapeHtml(g.categoryLabel.split("·")[1]?.trim() || "百科")}</span>
+            </li>`
+              )
+              .join("\n")}
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Section 9: 教程中心 -->
+  <!-- Section 11: 最新文章（左精读 + 右列表报刊排版） -->
   <section class="section">
     <div class="container">
       <div class="section-header">
-        <h2>全平台使用教程中心（共 ${guides.length} 篇）</h2>
-        <a href="${prefix}guides/index.html">查看全部 ${guides.length} 篇教程 →</a>
-      </div>
-      <div class="grid grid-3">
-        ${guides
-          .slice(0, 6)
-          .map(
-            (g) => `<article class="card">
-          <span class="badge badge-neutral">${escapeHtml(g.categoryLabel)}</span>
-          <h3 class="card-title"><a href="${prefix}guides/${g.slug}/index.html">${escapeHtml(g.h1)}</a></h3>
-          <p>${escapeHtml(g.description)}</p>
-        </article>`
-          )
-          .join("\n")}
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 10: 知识百科 -->
-  <section class="section section-alt">
-    <div class="container">
-      <div class="section-header">
-        <h2>知识百科与核心术语</h2>
-        <a href="${prefix}glossary/index.html">浏览词条库 →</a>
-      </div>
-      <div class="grid grid-3">
-        ${glossary
-          .map(
-            (g) => `<article class="card">
-          <span class="badge badge-neutral">${escapeHtml(g.categoryLabel)}</span>
-          <h3 class="card-title"><a href="${prefix}glossary/${g.slug}/index.html">${escapeHtml(g.h1)}</a></h3>
-          <p>${escapeHtml(g.description)}</p>
-        </article>`
-          )
-          .join("\n")}
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 11: 最新文章 -->
-  <section class="section">
-    <div class="container">
-      <div class="section-header">
-        <h2>最新选型指南与专题文章（共 ${blogs.length} 篇）</h2>
+        <h2>选型指南与深度专题文章（共 ${blogs.length} 篇）</h2>
         <a href="${prefix}blog/index.html">浏览全部 ${blogs.length} 篇文章 →</a>
       </div>
-      <div class="grid grid-3">
-        ${blogs
-          .slice(0, 6)
-          .map(
-            (b) => `<article class="card">
-          <span class="badge badge-info">${escapeHtml(b.categoryLabel)}</span>
-          <h3 class="card-title"><a href="${prefix}blog/${b.slug}/index.html">${escapeHtml(b.h1)}</a></h3>
-          <p>${escapeHtml(b.description)}</p>
-          <p class="section-subtitle">更新于 ${escapeHtml(b.updatedDate)}</p>
-        </article>`
-          )
-          .join("\n")}
+      <div class="grid grid-2">
+        <article class="card card-featured">
+          <div class="card-meta">
+            <span class="badge badge-info">${escapeHtml(blogs[0].categoryLabel)}</span>
+            <span>更新于 ${escapeHtml(blogs[0].updatedDate)}</span>
+          </div>
+          <h3 class="card-title"><a href="${prefix}blog/${blogs[0].slug}/index.html">${escapeHtml(blogs[0].h1)}</a></h3>
+          <p>${escapeHtml(blogs[0].directAnswer)}</p>
+          <div style="margin-top:auto;padding-top:0.5rem;">
+            <a class="btn btn-primary btn-sm" href="${prefix}blog/${blogs[0].slug}/index.html">阅读深度指南</a>
+          </div>
+        </article>
+        <div class="directory-list">
+          ${blogs
+            .slice(1, 7)
+            .map(
+              (b) => `<div style="padding:0.75rem 1rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:baseline;gap:0.75rem;">
+            <a href="${prefix}blog/${b.slug}/index.html" style="font-weight:600;color:var(--text-primary);">${escapeHtml(b.h1)}</a>
+            <span class="badge badge-neutral" style="white-space:nowrap;">${escapeHtml(b.categoryLabel.split("·")[0].trim())}</span>
+          </div>`
+            )
+            .join("\n")}
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Section 12: FAQ -->
-  <section class="section section-alt">
-    <div class="container">
-      <div class="section-header">
+  <!-- Section 12: FAQ（左导言 + 右折叠栏） -->
+  <section class="section section-surface">
+    <div class="container faq-split">
+      <div>
         <h2>常见问题（FAQ）</h2>
-        <p class="section-subtitle">解答关于机场推荐、VPN 节点与性价比核算的核心疑问</p>
+        <p class="section-subtitle">围绕机场推荐、VPN 机场节点与性价比每 GB 核算规则的核心问答整理。</p>
+        <div style="margin-top:1rem;">
+          <a class="btn btn-secondary btn-sm" href="${prefix}editorial-policy/index.html">查看完整编辑核验政策</a>
+        </div>
       </div>
       <div class="faq-list">
         ${homeFaq
@@ -1036,9 +1116,9 @@ export function buildAirportAndReviewPages() {
     <section class="section">
       <div class="container">
         <h1>机场结构化资料数据库</h1>
-        <p class="hero-lead">本资料库统一管理各机场品牌的公开套餐、每 GB 折算单价、协议支持与数据来源，为推荐专题、排行榜与横向比较工具提供唯一数据源。</p>
-        <div class="grid grid-2">
-          ${AIRPORTS.map((a) => renderAirportCard(a, prefix)).join("\n")}
+        <p class="hero-lead">本资料库统一管理 14 家建档机场的公开套餐、每 GB 折算单价、协议支持、节点机房与优惠码，为推荐专题、排行榜与横向比较工具提供唯一数据源。</p>
+        <div class="directory-list">
+          ${AIRPORTS.map((a, idx) => renderAirportDirectoryRow(a, idx + 1, prefix)).join("\n")}
         </div>
       </div>
     </section>`;
@@ -1569,41 +1649,42 @@ export function buildEditorialPages() {
     const prefix = prefixForPath(relPath);
     const list = EDITORIAL_ARTICLES.filter((a) => a.section === hub.section);
 
-    // 按一级分类聚合展示，确保数十至上百篇文章目录清晰有序
+    // 按栏目或平台聚合展示，配合左侧固定分类栏 + 紧凑列表流（彻底告别重复大卡片墙）
     const groups = new Map<string, EditorialArticle[]>();
     for (const item of list) {
-      const groupKey = item.categoryLabel.split("·")[0].trim();
+      const parts = item.categoryLabel.split("·").map((s) => s.trim());
+      const groupKey = hub.section === "guides" && parts[1] ? parts[1] : parts[0];
       if (!groups.has(groupKey)) groups.set(groupKey, []);
       groups.get(groupKey)!.push(item);
     }
 
-    const groupToc =
-      groups.size > 1
-        ? `<div class="control-bar" style="margin-bottom:1.5rem;">
-            <strong>快速跳转栏目（共 ${list.length} 篇）：</strong>
-            ${[...groups.entries()]
-              .map(([gName, gItems], idx) => `<a class="btn btn-secondary btn-sm" href="#group-${idx}">${escapeHtml(gName)}（${gItems.length}）</a>`)
-              .join("")}
-            <a class="btn btn-primary btn-sm" href="${prefix}search/index.html">站内关键词检索</a>
-          </div>`
-        : "";
+    const sidebarHtml = `<aside class="hub-sidebar">
+      <h2>分类导航（共 ${list.length} 篇）</h2>
+      <ul class="hub-cat-list">
+        ${[...groups.entries()]
+          .map(([gName, gItems], idx) => `<li><a href="#group-${idx}"><span>${escapeHtml(gName)}</span><span>${gItems.length}</span></a></li>`)
+          .join("\n")}
+      </ul>
+      <div style="margin-top:0.85rem;padding-top:0.75rem;border-top:1px solid var(--border);">
+        <a class="btn btn-primary btn-sm" href="${prefix}search/index.html" style="width:100%;">站内关键词检索</a>
+      </div>
+    </aside>`;
 
     const groupedHtml = [...groups.entries()]
       .map(
         ([gName, gItems], idx) => `
-      <div id="group-${idx}" style="margin-top:1.75rem;">
-        <h2 style="margin-bottom:1rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border);">${escapeHtml(gName)}（${gItems.length} 篇）</h2>
-        <div class="grid grid-2">
+      <div id="group-${idx}" style="margin-bottom:1.75rem;">
+        <h2 style="margin-bottom:0.75rem;font-size:1.2rem;">${escapeHtml(gName)}（${gItems.length} 篇）</h2>
+        <div class="article-feed">
           ${gItems
             .map(
-              (a) => `<article class="card">
+              (a) => `<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">${escapeHtml(a.categoryLabel)}</span>
               <span>更新于 ${escapeHtml(a.updatedDate)}</span>
             </div>
-            <h3 class="card-title"><a href="${prefix}${a.section}/${a.slug}/index.html">${escapeHtml(a.h1)}</a></h3>
+            <h3><a href="${prefix}${a.section}/${a.slug}/index.html">${escapeHtml(a.h1)}</a></h3>
             <p>${escapeHtml(a.directAnswer)}</p>
-            <a class="btn btn-secondary btn-sm" href="${prefix}${a.section}/${a.slug}/index.html">阅读全文</a>
           </article>`
             )
             .join("\n")}
@@ -1617,8 +1698,10 @@ export function buildEditorialPages() {
       <div class="container">
         <h1>${escapeHtml(hub.h1)}</h1>
         <p class="hero-lead">${escapeHtml(hub.lead)}</p>
-        ${groupToc}
-        ${groupedHtml}
+        <div class="hub-layout">
+          ${sidebarHtml}
+          <div>${groupedHtml}</div>
+        </div>
       </div>
     </section>`;
 

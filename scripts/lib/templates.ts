@@ -190,6 +190,12 @@ export function renderPage(meta: PageMeta): string {
   ${schemaScripts}
 </head>
 <body>
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <span>Fastizi.blog · 2026 中文机场节点数据库 · 14 家档案 · 100 篇指南 · 30 篇教程</span>
+      <span><a href="${prefix}editorial-policy/index.html">公开参数核验准则</a> · <a href="${prefix}compare/index.html">横向比较工具</a></span>
+    </div>
+  </div>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-logo" href="${prefix}index.html">
@@ -202,7 +208,12 @@ export function renderPage(meta: PageMeta): string {
         </ul>
       </nav>
       <div class="header-actions">
-        <a class="search-btn" href="${prefix}search/index.html" aria-label="站内搜索">搜索</a>
+        <form class="header-search-form" action="${prefix}search/index.html" method="get" role="search">
+          <label for="top-q" class="sr-only">搜索机场、教程或关键词</label>
+          <input id="top-q" name="q" type="search" placeholder="搜索机场 / 教程...">
+          <button type="submit">搜索</button>
+        </form>
+        <a class="search-btn-mobile" href="${prefix}search/index.html" aria-label="站内搜索">搜索</a>
         <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="primary-nav">菜单</button>
       </div>
     </div>
@@ -267,7 +278,7 @@ export function renderPage(meta: PageMeta): string {
 </html>`;
 }
 
-export function renderAirportCard(airport: Airport, prefix: string): string {
+export function renderAirportCard(airport: Airport, prefix: string, featured = false): string {
   const bestMonthly = getBestVerifiedMonthlyPlan(airport);
   const costText = bestMonthly ? `约 ¥${bestMonthly.costPerGB.toFixed(3)}/GB（${bestMonthly.plan.name}）` : "尚未核实";
   const trafficText = getRepresentativeTraffic(airport);
@@ -277,7 +288,7 @@ export function renderAirportCard(airport: Airport, prefix: string): string {
     ? `<span class="badge badge-success">优惠码：${escapeHtml(airport.promoCode)}</span>`
     : "";
 
-  return `<article class="card">
+  return `<article class="card${featured ? " card-featured" : ""}">
   <div class="card-meta">
     ${formatStatusBadge(airport.testStatus)}
     <span class="badge badge-neutral">公开维度分 ${score}/100</span>
@@ -302,6 +313,37 @@ export function renderAirportCard(airport: Airport, prefix: string): string {
     <a class="btn btn-secondary btn-sm" href="${prefix}airport/${airport.slug}/index.html">套餐资料</a>
   </div>
 </article>`;
+}
+
+export function renderAirportDirectoryRow(airport: Airport, rank: number, prefix: string): string {
+  const bestMonthly = getBestVerifiedMonthlyPlan(airport);
+  const costText = bestMonthly ? `约 ¥${bestMonthly.costPerGB.toFixed(3)}/GB` : "尚未核实";
+  const trafficText = getRepresentativeTraffic(airport);
+
+  return `<div class="directory-row">
+  <div>
+    <div class="card-meta" style="margin-bottom:0.2rem;">
+      <span class="badge badge-neutral">#${rank}</span>
+      <span class="badge badge-info">${escapeHtml(airport.lineType)}</span>
+      ${airport.promoCode ? `<span class="badge badge-success">券 ${escapeHtml(airport.promoCode)}</span>` : ""}
+    </div>
+    <strong><a href="${prefix}review/${airport.slug}/index.html">${escapeHtml(airport.name)}</a></strong>
+    <div class="section-subtitle">${escapeHtml(airport.suitableFor[0] || "")}</div>
+  </div>
+  <div>
+    <strong>${escapeHtml(formatStartingPrice(airport))}</strong>
+    <div class="section-subtitle">${escapeHtml(trafficText)}</div>
+  </div>
+  <div>
+    <span>${escapeHtml(costText)}</span>
+    <div class="section-subtitle">${escapeHtml(airport.protocols.slice(0, 3).join(" / "))}</div>
+  </div>
+  <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+    <a class="btn btn-primary btn-sm" href="${escapeHtml(airport.affiliateUrl)}" target="_blank" rel="nofollow sponsored noopener noreferrer">官网</a>
+    <a class="btn btn-secondary btn-sm" href="${prefix}review/${airport.slug}/index.html">评测</a>
+    <a class="btn btn-ghost btn-sm" href="${prefix}airport/${airport.slug}/index.html">参数</a>
+  </div>
+</div>`;
 }
 
 export function renderMonthlyPriceSummary(airport: Airport): string {

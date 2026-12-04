@@ -22,6 +22,12 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://fastizi.blog/"},{"@type":"ListItem","position":2,"name":"博客文章"}]}</script>
 </head>
 <body>
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <span>Fastizi.blog · 2026 中文机场节点数据库 · 14 家档案 · 100 篇指南 · 30 篇教程</span>
+      <span><a href="../editorial-policy/index.html">公开参数核验准则</a> · <a href="../compare/index.html">横向比较工具</a></span>
+    </div>
+  </div>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-logo" href="../index.html">
@@ -34,7 +40,12 @@
         </ul>
       </nav>
       <div class="header-actions">
-        <a class="search-btn" href="../search/index.html" aria-label="站内搜索">搜索</a>
+        <form class="header-search-form" action="../search/index.html" method="get" role="search">
+          <label for="top-q" class="sr-only">搜索机场、教程或关键词</label>
+          <input id="top-q" name="q" type="search" placeholder="搜索机场 / 教程...">
+          <button type="submit">搜索</button>
+        </form>
+        <a class="search-btn-mobile" href="../search/index.html" aria-label="站内搜索">搜索</a>
         <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="primary-nav">菜单</button>
       </div>
     </div>
@@ -48,1052 +59,978 @@
       <div class="container">
         <h1>机场选型指南与深度专题文章</h1>
         <p class="hero-lead">所有文章围绕用户真实搜索意图撰写，坚持先给结论、再拆解技术原理与可验证依据，拒绝拼凑洗稿。</p>
-        <div class="control-bar" style="margin-bottom:1.5rem;">
-            <strong>快速跳转栏目（共 101 篇）：</strong>
-            <a class="btn btn-secondary btn-sm" href="#group-0">选型指南（14）</a><a class="btn btn-secondary btn-sm" href="#group-1">概念与选型（1）</a><a class="btn btn-secondary btn-sm" href="#group-2">场景指南（14）</a><a class="btn btn-secondary btn-sm" href="#group-3">进阶技巧（1）</a><a class="btn btn-secondary btn-sm" href="#group-4">技术分析（1）</a><a class="btn btn-secondary btn-sm" href="#group-5">网络与运营商（6）</a><a class="btn btn-secondary btn-sm" href="#group-6">网络与排查（2）</a><a class="btn btn-secondary btn-sm" href="#group-7">网络与技术（1）</a><a class="btn btn-secondary btn-sm" href="#group-8">网络与选型（1）</a><a class="btn btn-secondary btn-sm" href="#group-9">网络科普（1）</a><a class="btn btn-secondary btn-sm" href="#group-10">网络与技巧（1）</a><a class="btn btn-secondary btn-sm" href="#group-11">流媒体（13）</a><a class="btn btn-secondary btn-sm" href="#group-12">技术原理（12）</a><a class="btn btn-secondary btn-sm" href="#group-13">技术排查（1）</a><a class="btn btn-secondary btn-sm" href="#group-14">客户端与规则（7）</a><a class="btn btn-secondary btn-sm" href="#group-15">安全与隐私（6）</a><a class="btn btn-secondary btn-sm" href="#group-16">品牌对比（7）</a><a class="btn btn-secondary btn-sm" href="#group-17">合集盘点（4）</a><a class="btn btn-secondary btn-sm" href="#group-18">技术选型（2）</a><a class="btn btn-secondary btn-sm" href="#group-19">区域筛选（2）</a><a class="btn btn-secondary btn-sm" href="#group-20">场景方案（3）</a><a class="btn btn-secondary btn-sm" href="#group-21">站点理念（1）</a>
-            <a class="btn btn-primary btn-sm" href="../search/index.html">站内关键词检索</a>
-          </div>
-        
-      <div id="group-0" style="margin-top:1.75rem;">
-        <h2 style="margin-bottom:1rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border);">选型指南（14 篇）</h2>
-        <div class="grid grid-2">
-          <article class="card">
+        <div class="hub-layout">
+          <aside class="hub-sidebar">
+      <h2>分类导航（共 101 篇）</h2>
+      <ul class="hub-cat-list">
+        <li><a href="#group-0"><span>选型指南</span><span>14</span></a></li>
+<li><a href="#group-1"><span>概念与选型</span><span>1</span></a></li>
+<li><a href="#group-2"><span>场景指南</span><span>14</span></a></li>
+<li><a href="#group-3"><span>进阶技巧</span><span>1</span></a></li>
+<li><a href="#group-4"><span>技术分析</span><span>1</span></a></li>
+<li><a href="#group-5"><span>网络与运营商</span><span>6</span></a></li>
+<li><a href="#group-6"><span>网络与排查</span><span>2</span></a></li>
+<li><a href="#group-7"><span>网络与技术</span><span>1</span></a></li>
+<li><a href="#group-8"><span>网络与选型</span><span>1</span></a></li>
+<li><a href="#group-9"><span>网络科普</span><span>1</span></a></li>
+<li><a href="#group-10"><span>网络与技巧</span><span>1</span></a></li>
+<li><a href="#group-11"><span>流媒体</span><span>13</span></a></li>
+<li><a href="#group-12"><span>技术原理</span><span>12</span></a></li>
+<li><a href="#group-13"><span>技术排查</span><span>1</span></a></li>
+<li><a href="#group-14"><span>客户端与规则</span><span>7</span></a></li>
+<li><a href="#group-15"><span>安全与隐私</span><span>6</span></a></li>
+<li><a href="#group-16"><span>品牌对比</span><span>7</span></a></li>
+<li><a href="#group-17"><span>合集盘点</span><span>4</span></a></li>
+<li><a href="#group-18"><span>技术选型</span><span>2</span></a></li>
+<li><a href="#group-19"><span>区域筛选</span><span>2</span></a></li>
+<li><a href="#group-20"><span>场景方案</span><span>3</span></a></li>
+<li><a href="#group-21"><span>站点理念</span><span>1</span></a></li>
+      </ul>
+      <div style="margin-top:0.85rem;padding-top:0.75rem;border-top:1px solid var(--border);">
+        <a class="btn btn-primary btn-sm" href="../search/index.html" style="width:100%;">站内关键词检索</a>
+      </div>
+    </aside>
+          <div>
+      <div id="group-0" style="margin-bottom:1.75rem;">
+        <h2 style="margin-bottom:0.75rem;font-size:1.2rem;">选型指南（14 篇）</h2>
+        <div class="article-feed">
+          <article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">选型指南</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/how-to-choose-airport/index.html">新手如何选择靠谱机场？五个核心判断维度</a></h3>
+            <h3><a href="../blog/how-to-choose-airport/index.html">新手如何选择靠谱机场？五个核心判断维度</a></h3>
             <p>挑选靠谱机场的核心原则只有三句话：先看是否支持低成本月付试错、再算清包含倍率在内的真实每 GB 单价、最后核对是否符合自己的主用途（普通浏览、AI 办公或流媒体）。切忌只听信群聊宣传就直接买大额年付。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/how-to-choose-airport/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">选型指南</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/cost-per-gb-guide/index.html">如何正确计算性价比机场的每 GB 流量成本</a></h3>
+            <h3><a href="../blog/cost-per-gb-guide/index.html">如何正确计算性价比机场的每 GB 流量成本</a></h3>
             <p>计算机场真实每 GB 成本的公式是：真实每 GB 单价 = 折算月付费用 ÷（月度标称流量 ÷ 常用节点流量倍率）。仅比较官网标出的“包月价格”或“总流量”很容易被高倍率节点和年付捆绑误导。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/cost-per-gb-guide/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">选型指南 · 避坑</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/monthly-vs-annual-plan/index.html">机场买月付还是年付？把资金风险与单价算明白</a></h3>
+            <h3><a href="../blog/monthly-vs-annual-plan/index.html">机场买月付还是年付？把资金风险与单价算明白</a></h3>
             <p>对于任何初次接触的机场服务，都建议首单选择月付。虽然年付折合月均单价通常便宜 20%–50%（如飞猫云畅享月付 ¥16 vs 年付折算约 ¥7/月），但在跨境代理行业一次性预付一年等同于把全部续存与本地宽带不适配风险提前买单。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/monthly-vs-annual-plan/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">选型指南 · 实操</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/airport-trial-checklist/index.html">新机场买回来前 48 小时应该测什么？实用核验清单</a></h3>
+            <h3><a href="../blog/airport-trial-checklist/index.html">新机场买回来前 48 小时应该测什么？实用核验清单</a></h3>
             <p>白天测速漂亮不代表晚上能用。新购机场后的前 48 小时，重点应在 20:30–23:00 晚高峰时段检验常用节点打开海外网页的首包响应、4K 视频起播缓冲时间，以及目标 AI/流媒体账号是否弹出拦截。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/airport-trial-checklist/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">选型指南 · 安全</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/phishing-domain-check/index.html">谨防山寨机场钓鱼站：购买前域名核对安全指南</a></h3>
+            <h3><a href="../blog/phishing-domain-check/index.html">谨防山寨机场钓鱼站：购买前域名核对安全指南</a></h3>
             <p>不少知名度高的机场常在搜索引擎结果中出现高仿山寨域名（仅差一个字母或后缀不同）。购买前应通过可信发布页、官方公告通道核对跳转地址，切勿在来路不明页面重复使用常用邮箱密码或支付。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/phishing-domain-check/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">选型指南 · 规则</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/device-limit-vs-ip-limit/index.html">机场限“设备数”还是限“在线 IP 数”？一文搞懂触发机制</a></h3>
+            <h3><a href="../blog/device-limit-vs-ip-limit/index.html">机场限“设备数”还是限“在线 IP 数”？一文搞懂触发机制</a></h3>
             <p>大多数机场后台无法识别你具体有几台物理设备，实际检测的是“同一时间有多少个不同的公网入口 IP 连接到服务端”。当你在家连 Wi-Fi（1 个 IP）同时外出开 5G（另 1 个 IP）且同事或家人也在共用时，极易瞬间超出 3–4 个的并发限制。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/device-limit-vs-ip-limit/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">选型指南 · 合规</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/shared-subscription-ban-risk/index.html">机场订阅能不能合租拼车？分享链接的三大隐藏风险</a></h3>
+            <h3><a href="../blog/shared-subscription-ban-risk/index.html">机场订阅能不能合租拼车？分享链接的三大隐藏风险</a></h3>
             <p>几乎所有专线机场的服务条款都明令禁止公开转售或多人恶意共用同一条订阅。一旦其中任何一位拼车成员触发了并发 IP 上限、违规 BT 审计或公开扩散订阅，账号会被系统自动永久封禁且不予退款。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/shared-subscription-ban-risk/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">选型指南 · 隐私</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/zero-log-vs-audit/index.html">如何理性看待机场的“无日志”宣传与服务端审计？</a></h3>
+            <h3><a href="../blog/zero-log-vs-audit/index.html">如何理性看待机场的“无日志”宣传与服务端审计？</a></h3>
             <p>任何按流量计费的机场在技术上都必须记录你的“已消耗字节数”、“实时在线 IP 数”和“触发审计规则的拦截日志”，因此不可能做到绝对的零记录。合理的隐私习惯是：只信任 HTTPS 端到端加密传输，不在代理下进行极高敏感操作，且不存储个人明文隐私。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/zero-log-vs-audit/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">选型指南 · 规则</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/refund-policy-reality/index.html">机场购买后能退款吗？行业规则与低成本避坑方案</a></h3>
+            <h3><a href="../blog/refund-policy-reality/index.html">机场购买后能退款吗？行业规则与低成本避坑方案</a></h3>
             <p>与常见电商实物不同，数字代理订阅一旦下发即可立刻获取全量节点 IP 与密码，因此绝大多数机场（无论高端 IEPL 专线还是入门中转）均实行“售出后原则上不退款”或仅支持退回账户余额。唯一可靠的自我保护方式是首月只买最低月付档。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/refund-policy-reality/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">选型指南 · 避坑</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/overselling-signals/index.html">机场严重超售的五个危险信号：遇到这些情况早做备份</a></h3>
+            <h3><a href="../blog/overselling-signals/index.html">机场严重超售的五个危险信号：遇到这些情况早做备份</a></h3>
             <p>机场是否超售并不只看官网吹得多响，如果一家服务长期以低于成本价无限量甩卖年付、晚高峰全线香港日本节点超时、工单长期无人回复且频繁下线维护不发公告，往往就是超售严重或资金链承压的信号。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/overselling-signals/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">选型指南 · 计费</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/renewal-price-check/index.html">首月便宜续费贵？下单前看清一次性券与循环优惠码</a></h3>
+            <h3><a href="../blog/renewal-price-check/index.html">首月便宜续费贵？下单前看清一次性券与循环优惠码</a></h3>
             <p>机场优惠码通常分为“首单一次性折扣”与“循环永久折扣”。如果你打算长期月付使用，一定要在结账前核对页面是否标注“循环优惠”或确认原价本身是否在自己的预算范围内。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/renewal-price-check/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">选型指南 · 对比</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/budget-tier-comparison/index.html">月付 5 元、20 元与 40 元档位的机场究竟差在哪里？</a></h3>
+            <h3><a href="../blog/budget-tier-comparison/index.html">月付 5 元、20 元与 40 元档位的机场究竟差在哪里？</a></h3>
             <p>5–10 元档位重在降低试错门槛，满足日常文字查阅与基础视频（如飞V ¥4.9/月、微风网络 ¥8/月）；20 元左右是当前性价比甜点区，多数已接入专线或优化中转（如飞猫云 ¥16、无忧 ¥19、暮光/跨界/全球云 ¥20）；24–48 元以上则侧重纯专线稳定性、更高并发设备数与 4K 宽带裕度。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/budget-tier-comparison/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">选型指南 · 套餐</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/onetime-traffic-pack-guide/index.html">不限时按量付费机场适合谁？备用容灾与极低频用户的省钱思路</a></h3>
+            <h3><a href="../blog/onetime-traffic-pack-guide/index.html">不限时按量付费机场适合谁？备用容灾与极低频用户的省钱思路</a></h3>
             <p>不限时按量流量包（例如建档品牌**飞V**提供的 ¥29 / 200GB 不限时海量版）买断后流量不清零、不按月作废。对于平时很少翻墙、每月仅查 2–5GB 资料的极低频用户，或已有主力机场想配第二套“应急备用订阅”的老手，性价比极高；但不适合每天看 4K 视频的重度月度消耗。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/onetime-traffic-pack-guide/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">选型指南 · 设备</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/device-concurrency-comparison/index.html">3台、4–6台还是5–8台并发？根据自己设备数选对机场档位</a></h3>
+            <h3><a href="../blog/device-concurrency-comparison/index.html">3台、4–6台还是5–8台并发？根据自己设备数选对机场档位</a></h3>
             <p>大多数个人用户主力有 1 台电脑 + 1 部手机（再加 1 台平板），若同时开启家庭 Wi-Fi 与手机 5G，入门 3 台限制（飞V入门、萤火虫年包）偶尔会显得紧张；**4–6 台**（微风、暮光、飞猫云、无忧、灵猫、闪跃、跨界、梯子云、灵动云、全球云）最适合单人全场景；若常借给直系家人或同时挂多台工作电脑，直接看 **5–8 台**（隐形人、浪网 WaveNet）。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/device-concurrency-comparison/index.html">阅读全文</a>
           </article>
         </div>
       </div>
 
-      <div id="group-1" style="margin-top:1.75rem;">
-        <h2 style="margin-bottom:1rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border);">概念与选型（1 篇）</h2>
-        <div class="grid grid-2">
-          <article class="card">
+      <div id="group-1" style="margin-bottom:1.75rem;">
+        <h2 style="margin-bottom:0.75rem;font-size:1.2rem;">概念与选型（1 篇）</h2>
+        <div class="article-feed">
+          <article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">概念与选型</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/vpn-vs-airport/index.html">VPN 机场与传统商业 VPN 核心差异解析</a></h3>
+            <h3><a href="../blog/vpn-vs-airport/index.html">VPN 机场与传统商业 VPN 核心差异解析</a></h3>
             <p>在中文语境中，“VPN 机场”通常指基于 Shadowsocks、Trojan、VLESS 等轻量加密代理协议、配合分流规则使用的代理订阅服务；而海外传统商业 VPN（基于 WireGuard/OpenVPN）虽注重商业合规与隐私审计，但在特定高压网络环境下往往更易被特征识别并断连。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/vpn-vs-airport/index.html">阅读全文</a>
           </article>
         </div>
       </div>
 
-      <div id="group-2" style="margin-top:1.75rem;">
-        <h2 style="margin-bottom:1rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border);">场景指南（14 篇）</h2>
-        <div class="grid grid-2">
-          <article class="card">
+      <div id="group-2" style="margin-bottom:1.75rem;">
+        <h2 style="margin-bottom:0.75rem;font-size:1.2rem;">场景指南（14 篇）</h2>
+        <div class="article-feed">
+          <article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">场景指南 · AI</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/ai-unlock-guide/index.html">使用 AI 服务时为什么总被风控？节点挑选指南</a></h3>
+            <h3><a href="../blog/ai-unlock-guide/index.html">使用 AI 服务时为什么总被风控？节点挑选指南</a></h3>
             <p>使用 ChatGPT、Claude 或 Gemini 遇到报错，通常由三大原因引起：一是误用了受地域限制的香港或俄罗斯节点；二是机场节点出口 IP 被大量共用导致触发 Cloudflare 拦截；三是开启了自动测速切换（url-test）导致同一账号在几分钟内横跨多个国家登录。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/ai-unlock-guide/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">场景指南 · AI</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/chatgpt-plus-ip-hygiene/index.html">ChatGPT Plus 支付总被拒？网络节点 IP 纯净度排查指南</a></h3>
+            <h3><a href="../blog/chatgpt-plus-ip-hygiene/index.html">ChatGPT Plus 支付总被拒？网络节点 IP 纯净度排查指南</a></h3>
             <p>Stripe 支付风控不仅校验信用卡发卡行地区，还会严查下单时的 IP 地址信誉与账单国家一致性。不要用香港节点或万人共用的高风控数据中心 IP 直接绑卡付款；尽量切换美国原生/双 ISP 落地节点，或通过美区 iOS App Store 礼品卡余额订阅。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/chatgpt-plus-ip-hygiene/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">场景指南 · AI</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/claude-account-ban-triggers/index.html">Claude 动不动就封号？千万别踩这三大机场节点雷区</a></h3>
+            <h3><a href="../blog/claude-account-ban-triggers/index.html">Claude 动不动就封号？千万别踩这三大机场节点雷区</a></h3>
             <p>Anthropic 对非支持地区 IP 与频繁跳区的检测比 OpenAI 严格得多。注册与日常使用 Claude 时，绝对要避开：1. 香港节点；2. 开启客户端自动测速导致几小时内日/新/美反复横跳；3. 高度污染的万人免费梯子 IP。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/claude-account-ban-triggers/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">场景指南 · AI</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/gemini-region-availability/index.html">挂了节点 Gemini 依然提示地区不受支持？完整排查指南</a></h3>
+            <h3><a href="../blog/gemini-region-availability/index.html">挂了节点 Gemini 依然提示地区不受支持？完整排查指南</a></h3>
             <p>Google Gemini 不仅看当前连接 IP 是否处于日本、新加坡或美国，还会核查你当前登录的 Google 账号关联国家以及浏览器是否缓存了香港 IP 的定位凭证。请先切到美国或日本节点，确认 `gemini.google.com` 命中了代理规则，再清理站点 Cookie 或无痕测试。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/gemini-region-availability/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">场景指南 · 开发</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/cursor-copilot-proxy-setup/index.html">Cursor / GitHub Copilot 补全转圈或报错？编程软件代理设置指南</a></h3>
+            <h3><a href="../blog/cursor-copilot-proxy-setup/index.html">Cursor / GitHub Copilot 补全转圈或报错？编程软件代理设置指南</a></h3>
             <p>Cursor 与 GitHub Copilot 底层重度依赖流式 HTTP/2 与 gRPC 长连接，部分软件不严格读取系统代理变量，或对代理端口校验严格。最省心的做法是在 Clash Verge Rev 中启用 TUN 模式统一接管，并在软件内关闭不兼容的 HTTP/2 降级选项。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/cursor-copilot-proxy-setup/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">场景指南 · AI</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/midjourney-discord-proxy/index.html">Midjourney 与 Discord 图片加载慢/频繁断连？代理优化方案</a></h3>
+            <h3><a href="../blog/midjourney-discord-proxy/index.html">Midjourney 与 Discord 图片加载慢/频繁断连？代理优化方案</a></h3>
             <p>Discord 同时使用 WebSocket 长连接、CDN 大图分发和语音 UDP 通道。如果代理节点不稳定或未开启客户端 UDP 转发，就会出现文字发得出去但图片转圈或语音连不上。选用支持完整 UDP 转发的专线节点（如隐形人、闪跃或微风网络）并关闭丢包严重的直连节点可明显改善。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/midjourney-discord-proxy/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">场景指南 · AI</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/perplexity-api-latency/index.html">Perplexity AI 实时搜索怎么选节点？低延迟与少验证码指南</a></h3>
+            <h3><a href="../blog/perplexity-api-latency/index.html">Perplexity AI 实时搜索怎么选节点？低延迟与少验证码指南</a></h3>
             <p>Perplexity 每次提问都会并发抓取海外多个网页并流式输出，因此对节点首包延迟和 IP 通过 Cloudflare 检验的能力要求较高。日本、新加坡与台湾节点通常在亚洲区内响应最快，且配合支持双 ISP/原生落地的线路能减少反复人机验证。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/perplexity-api-latency/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">场景指南 · 开发</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/terminal-git-npm-proxy/index.html">开发者必备：Git / npm / pip / Docker 走本地代理完整配置</a></h3>
+            <h3><a href="../blog/terminal-git-npm-proxy/index.html">开发者必备：Git / npm / pip / Docker 走本地代理完整配置</a></h3>
             <p>开发环境中只有浏览器走代理是不够的。最省事的做法是开启客户端 TUN 模式，或者针对不同工具配置明确的本地代理端口（例如 Git 设置 `http.proxy`、Docker Desktop 在图形界面 Settings -&gt; Resources -&gt; Proxies 填入本地端口）。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/terminal-git-npm-proxy/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">场景指南 · 开发</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/vscode-remote-ssh-proxy/index.html">VS Code Remote-SSH 连海外服务器卡死？双向网络排查指南</a></h3>
+            <h3><a href="../blog/vscode-remote-ssh-proxy/index.html">VS Code Remote-SSH 连海外服务器卡死？双向网络排查指南</a></h3>
             <p>Remote-SSH 卡顿分两种情况：如果是本地电脑连不上海外 VPS 的 22 端口，应在本地 `~/.ssh/config` 为该主机配置 SOCKS5 `ProxyCommand` 走机场加速；如果是连上后远程端卡在 Downloading VS Code Server，往往是远程机器自身网络或磁盘 I/O 问题。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/vscode-remote-ssh-proxy/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">场景指南 · AI</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/huggingface-model-download/index.html">拉取 HuggingFace 大模型怎么避免一晚上跑光机场月流量？</a></h3>
+            <h3><a href="../blog/huggingface-model-download/index.html">拉取 HuggingFace 大模型怎么避免一晚上跑光机场月流量？</a></h3>
             <p>一个开源 70B 大模型权重动辄 40–140GB，如果直接走主力 100GB 月付机场下载，半小时就会触发流量耗尽断网。建议对 HuggingFace 大文件选用国内合规镜像加速站，或准备大流量性价比月付档（如微风网络进阶版 500GB、飞猫云 350GB）。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/huggingface-model-download/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">场景指南 · 开发</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/openai-api-region-check/index.html">浏览器能用 ChatGPT，为什么代码调 API 却报 403 地区不支持？</a></h3>
+            <h3><a href="../blog/openai-api-region-check/index.html">浏览器能用 ChatGPT，为什么代码调 API 却报 403 地区不支持？</a></h3>
             <p>90% 的原因是：浏览器读取了系统代理走了日本或美国节点，但你运行 Python/Node 脚本的终端并没有走代理（直连出境或者走到了未开启 TUN 的直连出口）！此外部分 SDK 底层库（如 `httpx` / `undici`）需要显式读取 `HTTPS_PROXY` 环境变量。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/openai-api-region-check/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">场景指南 · 进阶</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/ai-multi-account-isolation/index.html">多账号防关联实操：如何让不同浏览器配置走不同机场节点？</a></h3>
+            <h3><a href="../blog/ai-multi-account-isolation/index.html">多账号防关联实操：如何让不同浏览器配置走不同机场节点？</a></h3>
             <p>如果在同一个浏览器窗口切换不同地区的海外账号，共享的 Cookie 与同一分钟内频繁更换的节点 IP 很容易触发风控关联。利用 Chrome 独立用户配置文件（Profile）搭配客户端多端口监听器（Listeners），可让 A 窗口固定走日本节点、B 窗口固定走美国节点。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/ai-multi-account-isolation/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">场景指南 · 规则</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/ai-dedicated-rule-group/index.html">防误连香港节点：为 AI 工具搭建专属 Clash 分流策略组指南</a></h3>
+            <h3><a href="../blog/ai-dedicated-rule-group/index.html">防误连香港节点：为 AI 工具搭建专属 Clash 分流策略组指南</a></h3>
             <p>Clash 规则采用“自上而下第一条命中即停止”的原则。把 OpenAI、Anthropic、Gemini 与 Perplexity 的专属域名规则放在常规“海外代理”与“香港自动”规则之前，并绑定一个只包含日本、新加坡、台湾和美国节点的手动策略组，就能永久杜绝误连受限节点。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/ai-dedicated-rule-group/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">场景指南 · 预算</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/ai-workflow-quota-planning/index.html">纯办公写代码 + 用 AI，每月到底需要多少 GB 机场流量？</a></h3>
+            <h3><a href="../blog/ai-workflow-quota-planning/index.html">纯办公写代码 + 用 AI，每月到底需要多少 GB 机场流量？</a></h3>
             <p>文字交互类 AI（ChatGPT、Claude、Cursor 补全与 GitHub 提交）的流量消耗远比大家想象得低：高强度全天使用通常每月也仅消耗 10–30GB。只要不看大量 4K 视频或用代理下载数十 GB 安装包，60–120GB/月的套餐已经绰绰有余。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/ai-workflow-quota-planning/index.html">阅读全文</a>
           </article>
         </div>
       </div>
 
-      <div id="group-3" style="margin-top:1.75rem;">
-        <h2 style="margin-bottom:1rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border);">进阶技巧（1 篇）</h2>
-        <div class="grid grid-2">
-          <article class="card">
+      <div id="group-3" style="margin-bottom:1.75rem;">
+        <h2 style="margin-bottom:0.75rem;font-size:1.2rem;">进阶技巧（1 篇）</h2>
+        <div class="article-feed">
+          <article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">进阶技巧</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/backup-strategy/index.html">为什么老用户习惯配置主备双机场？</a></h3>
+            <h3><a href="../blog/backup-strategy/index.html">为什么老用户习惯配置主备双机场？</a></h3>
             <p>没有任何一家机场能做到全年 365 天 0 分钟波动。通过“1 个主力稳定专线机场 + 1 个不同技术架构的低成本备用机场/按量包”组合，可以在主力机场临时维护或上游受阻时 5 秒内无缝切换，避免关键工作或会议中断。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/backup-strategy/index.html">阅读全文</a>
           </article>
         </div>
       </div>
 
-      <div id="group-4" style="margin-top:1.75rem;">
-        <h2 style="margin-bottom:1rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border);">技术分析（1 篇）</h2>
-        <div class="grid grid-2">
-          <article class="card">
+      <div id="group-4" style="margin-bottom:1.75rem;">
+        <h2 style="margin-bottom:0.75rem;font-size:1.2rem;">技术分析（1 篇）</h2>
+        <div class="article-feed">
+          <article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">技术分析</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/peak-hour-congestion/index.html">白天秒开晚上卡成 PPT？晚高峰机场卡顿的三大元凶</a></h3>
+            <h3><a href="../blog/peak-hour-congestion/index.html">白天秒开晚上卡成 PPT？晚高峰机场卡顿的三大元凶</a></h3>
             <p>晚上 20:00–23:00 是家庭宽带并发巅峰。如果机场走普通公网直连，会直接撞上运营商国际出口拥塞与 QoS 限速；即便走了中转，若商家过度超售导致入口服务器带宽被打满，同样会集体卡顿丢包。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/peak-hour-congestion/index.html">阅读全文</a>
           </article>
         </div>
       </div>
 
-      <div id="group-5" style="margin-top:1.75rem;">
-        <h2 style="margin-bottom:1rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border);">网络与运营商（6 篇）</h2>
-        <div class="grid grid-2">
-          <article class="card">
+      <div id="group-5" style="margin-bottom:1.75rem;">
+        <h2 style="margin-bottom:0.75rem;font-size:1.2rem;">网络与运营商（6 篇）</h2>
+        <div class="article-feed">
+          <article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">网络与运营商</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/china-telecom-routing/index.html">中国电信宽带用户选机场：为什么容易晚高峰卡顿及应对建议</a></h3>
+            <h3><a href="../blog/china-telecom-routing/index.html">中国电信宽带用户选机场：为什么容易晚高峰卡顿及应对建议</a></h3>
             <p>中国电信普通民用宽带国际出口走 163 骨干网，晚高峰直连海外普通 VPS 极易发生严重丢包。电信用户选机场时，应优先考虑国内 BGP 多线入口中转或 IEPL/IPLC 专线（过境不经过拥挤公网），尽量避开无优化的纯直连欧美普通节点。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/china-telecom-routing/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">网络与运营商</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/china-unicom-routing/index.html">中国联通宽带用户选机场：出口特征与节点搭配指南</a></h3>
+            <h3><a href="../blog/china-unicom-routing/index.html">中国联通宽带用户选机场：出口特征与节点搭配指南</a></h3>
             <p>在三大运营商中，中国联通普通家用宽带的国际出口负载通常相对温和，对香港、日本软银及欧美方向兼容性较好。联通用户配合 BGP 中转或 IEPL/IPLC 专线（如微风网络、隐形人、闪跃 FlashLeap 等）往往能获得极低抖动的日常体验。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/china-unicom-routing/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">网络与运营商</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/china-mobile-routing/index.html">中国移动宽带用户选机场：破解延迟波动与协议兼容问题</a></h3>
+            <h3><a href="../blog/china-mobile-routing/index.html">中国移动宽带用户选机场：破解延迟波动与协议兼容问题</a></h3>
             <p>中国移动宽带走 CMI 出口前往香港、新加坡通常直连延迟非常漂亮，但部分省份移动内网 NAT 较深且对非常用 UDP 端口与部分旧协议存在严格限速或阻断。移动用户建议选择多线 BGP 入口中转/专线机场，并优先使用支持 Trojan 或 VLESS TLS 伪装的节点。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/china-mobile-routing/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">网络与运营商</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/campus-network-proxy/index.html">高校校园网环境用机场教程：认证断网与协议防拦截技巧</a></h3>
+            <h3><a href="../blog/campus-network-proxy/index.html">高校校园网环境用机场教程：认证断网与协议防拦截技巧</a></h3>
             <p>大学校园网通常存在三类干扰：Web 登录认证页面在代理下打不开、教育网出口带宽限制以及部分学校屏蔽非 443 端口。解决方法是先将学校认证网关 IP/域名加入代理绕过列表，并优先选用使用 443 端口的 Trojan 或 VLESS 节点。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/campus-network-proxy/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">网络与运营商</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/company-firewall-443/index.html">公司办公网防火墙严格封锁端口时，代理节点怎么选？</a></h3>
+            <h3><a href="../blog/company-firewall-443/index.html">公司办公网防火墙严格封锁端口时，代理节点怎么选？</a></h3>
             <p>许多企业办公网会封锁除 80、443 以外的所有外网端口及所有 UDP 流量。在这种网络下，随机高位端口的 Shadowsocks 节点往往会全部超时；应优先挑选使用标准 TCP 443 端口的 Trojan 或 VLESS TLS 节点。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/company-firewall-443/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">网络与运营商</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/5g-hotspot-vs-wifi/index.html">为什么开手机 5G 连梯子顺滑，连家里 Wi-Fi 却转圈？</a></h3>
+            <h3><a href="../blog/5g-hotspot-vs-wifi/index.html">为什么开手机 5G 连梯子顺滑，连家里 Wi-Fi 却转圈？</a></h3>
             <p>这通常是因为你家里宽带（例如电信 163 出口）与手机卡所属运营商（例如联通/移动基站）完全不同，或者家用路由器存在 DNS 污染、老旧光猫性能瓶颈以及局域网信号干扰。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/5g-hotspot-vs-wifi/index.html">阅读全文</a>
           </article>
         </div>
       </div>
 
-      <div id="group-6" style="margin-top:1.75rem;">
-        <h2 style="margin-bottom:1rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border);">网络与排查（2 篇）</h2>
-        <div class="grid grid-2">
-          <article class="card">
+      <div id="group-6" style="margin-bottom:1.75rem;">
+        <h2 style="margin-bottom:0.75rem;font-size:1.2rem;">网络与排查（2 篇）</h2>
+        <div class="article-feed">
+          <article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">网络与排查</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/ipv6-dual-stack-pitfalls/index.html">宽带开启 IPv6 后代理分流异常或泄露？双栈环境排查指南</a></h3>
+            <h3><a href="../blog/ipv6-dual-stack-pitfalls/index.html">宽带开启 IPv6 后代理分流异常或泄露？双栈环境排查指南</a></h3>
             <p>当本地网络拥有公网 IPv6 地址但机场节点或客户端未正确接管 IPv6 流量时，浏览器可能直接通过本地 IPv6 访问支持双栈的海外站点（例如 Google/YouTube），导致直连超时或暴露真实 IPv6。在客户端开启 `ipv6: true` 接管或禁用本地 IPv6 透传即可排查。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/ipv6-dual-stack-pitfalls/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">网络与排查</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/mtu-udp-qos-throttling/index.html">Hysteria 2 速度断崖下跌？排查运营商 UDP QoS 限速指南</a></h3>
+            <h3><a href="../blog/mtu-udp-qos-throttling/index.html">Hysteria 2 速度断崖下跌？排查运营商 UDP QoS 限速指南</a></h3>
             <p>Hysteria 2 基于 UDP/QUIC 传输，在普通公网直连丢包严重时提速效果惊人；但部分省份运营商对持续高并发 UDP 流量会触发激进的 QoS 限速或阻断。如遇 UDP 断流，切换为基于 TCP/TLS 的 Trojan 或 VLESS 节点通常即可立刻恢复稳定。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/mtu-udp-qos-throttling/index.html">阅读全文</a>
           </article>
         </div>
       </div>
 
-      <div id="group-7" style="margin-top:1.75rem;">
-        <h2 style="margin-bottom:1rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border);">网络与技术（1 篇）</h2>
-        <div class="grid grid-2">
-          <article class="card">
+      <div id="group-7" style="margin-bottom:1.75rem;">
+        <h2 style="margin-bottom:0.75rem;font-size:1.2rem;">网络与技术（1 篇）</h2>
+        <div class="article-feed">
+          <article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">网络与技术</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/dns-pollution-fake-ip/index.html">DNS 污染是什么？彻底搞懂代理客户端如何防止解析错误</a></h3>
+            <h3><a href="../blog/dns-pollution-fake-ip/index.html">DNS 污染是什么？彻底搞懂代理客户端如何防止解析错误</a></h3>
             <p>DNS 就像互联网的电话簿。DNS 污染指你在本地查询海外域名时，被中间网络抢先返回一个错误的虚假 IP 地址，导致浏览器根本连不到真正的海外服务器。现代代理客户端通过把域名直接交给远端节点解析或使用 Fake-IP 机制绕开本地查询，彻底根治这一问题。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/dns-pollution-fake-ip/index.html">阅读全文</a>
           </article>
         </div>
       </div>
 
-      <div id="group-8" style="margin-top:1.75rem;">
-        <h2 style="margin-bottom:1rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border);">网络与选型（1 篇）</h2>
-        <div class="grid grid-2">
-          <article class="card">
+      <div id="group-8" style="margin-bottom:1.75rem;">
+        <h2 style="margin-bottom:0.75rem;font-size:1.2rem;">网络与选型（1 篇）</h2>
+        <div class="article-feed">
+          <article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">网络与选型</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/router-vs-client-proxy/index.html">软路由全屋代理 vs 终端独立装客户端：普通人该选哪种？</a></h3>
+            <h3><a href="../blog/router-vs-client-proxy/index.html">软路由全屋代理 vs 终端独立装客户端：普通人该选哪种？</a></h3>
             <p>对于单身独居、经常带笔记本/手机出门或不懂路由器排障的普通用户，直接在电脑和手机装独立客户端最省心且不限制出门使用；只有家里有 PS5、Switch、Apple TV 或多台电视盒子需要联网时，才值得部署软路由或旁路由。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/router-vs-client-proxy/index.html">阅读全文</a>
           </article>
         </div>
       </div>
 
-      <div id="group-9" style="margin-top:1.75rem;">
-        <h2 style="margin-bottom:1rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border);">网络科普（1 篇）</h2>
-        <div class="grid grid-2">
-          <article class="card">
+      <div id="group-9" style="margin-bottom:1.75rem;">
+        <h2 style="margin-bottom:0.75rem;font-size:1.2rem;">网络科普（1 篇）</h2>
+        <div class="article-feed">
+          <article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">网络科普</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/cross-province-exit-differences/index.html">同一款机场节点，不同城市用户测出的延迟为什么差很多？</a></h3>
+            <h3><a href="../blog/cross-province-exit-differences/index.html">同一款机场节点，不同城市用户测出的延迟为什么差很多？</a></h3>
             <p>光速在光纤中的传输速度是固定物理上限。广东用户距离香港仅数十至百余公里，走粤港入口往往只要 10–20ms；而北方用户数据需要先走国内骨干网南下到上海或深圳出口再跨境，基准延迟多出 25–40ms 属于正常物理规律，而非节点故障。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/cross-province-exit-differences/index.html">阅读全文</a>
           </article>
         </div>
       </div>
 
-      <div id="group-10" style="margin-top:1.75rem;">
-        <h2 style="margin-bottom:1rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border);">网络与技巧（1 篇）</h2>
-        <div class="grid grid-2">
-          <article class="card">
+      <div id="group-10" style="margin-bottom:1.75rem;">
+        <h2 style="margin-bottom:0.75rem;font-size:1.2rem;">网络与技巧（1 篇）</h2>
+        <div class="article-feed">
+          <article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">网络与技巧</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/peak-hour-20-23-routing/index.html">晚高峰 20:00–23:00 避开拥堵节点的实用切换技巧</a></h3>
+            <h3><a href="../blog/peak-hour-20-23-routing/index.html">晚高峰 20:00–23:00 避开拥堵节点的实用切换技巧</a></h3>
             <p>晚高峰 90% 的流量都挤在排名前几位的“香港 01”、“日本 01”等默认低延迟节点上。当你发现默认节点变慢时，手动切到编号靠后的负载分流节点（如香港 05、台湾或新加坡节点）往往能立刻避开拥挤人群。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/peak-hour-20-23-routing/index.html">阅读全文</a>
           </article>
         </div>
       </div>
 
-      <div id="group-11" style="margin-top:1.75rem;">
-        <h2 style="margin-bottom:1rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border);">流媒体（13 篇）</h2>
-        <div class="grid grid-2">
-          <article class="card">
+      <div id="group-11" style="margin-bottom:1.75rem;">
+        <h2 style="margin-bottom:0.75rem;font-size:1.2rem;">流媒体（13 篇）</h2>
+        <div class="article-feed">
+          <article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">流媒体 · 解锁</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/netflix-originals-vs-full/index.html">Netflix 只能搜到自制剧？非自制剧与全解锁状态鉴别指南</a></h3>
+            <h3><a href="../blog/netflix-originals-vs-full/index.html">Netflix 只能搜到自制剧？非自制剧与全解锁状态鉴别指南</a></h3>
             <p>Netflix 将代理 IP 识别分为三个等级：完全封禁（报错 M7111）、仅开放自制剧（搜不到热门日漫、绝命毒师或当地院线片）以及完整解锁。出现只能看自制剧时，说明节点出口被识别为普通数据中心 IP，需要切到带有原生或双 ISP 落地的节点。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/netflix-originals-vs-full/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">流媒体 · 解锁</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/disney-plus-4k-access/index.html">Disney+ 打不开或报错 83？节点区域与设备环境排查指南</a></h3>
+            <h3><a href="../blog/disney-plus-4k-access/index.html">Disney+ 打不开或报错 83？节点区域与设备环境排查指南</a></h3>
             <p>Disney+ 对代理 IP 的封控严格程度不亚于 Netflix，报错 83 或页面无限转圈常因当前节点未解锁 Disney+、本地 IPv6 泄漏或旧版客户端未接管媒体域名所致。优先切换标注支持 Disney+ 的香港/新加坡/美国节点并确认全部 `disneyplus.com` 相关域名走同一地区。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/disney-plus-4k-access/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">流媒体 · 速度</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/youtube-4k-buffering-fix/index.html">YouTube 4K 频繁降画质或转圈？节点带宽与协议排查教程</a></h3>
+            <h3><a href="../blog/youtube-4k-buffering-fix/index.html">YouTube 4K 频繁降画质或转圈？节点带宽与协议排查教程</a></h3>
             <p>流畅播放 YouTube 4K 60fps（VP9/AV1 编码）通常需要稳定的 35–60 Mbps 连续吞吐能力（而非瞬间峰值）。如果白天正常晚上降画质，优先从公网普通节点切至专线节点，或在浏览器/规则中暂时禁用对 YouTube 的 QUIC UDP443 拦截观察对比。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/youtube-4k-buffering-fix/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">流媒体 · 社交</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/tiktok-region-lock-guide/index.html">TikTok 刷不出视频或提示无网络？手机端地区限制深度解析</a></h3>
+            <h3><a href="../blog/tiktok-region-lock-guide/index.html">TikTok 刷不出视频或提示无网络？手机端地区限制深度解析</a></h3>
             <p>TikTok 手机 App 是所有海外社交应用里地区检测最严苛的：它会直接读取手机插入的中国大陆 SIM 卡 MCC（460）信息并直接拒绝连接！因此哪怕梯子本身正常，插着国内卡的手机往往必须拔卡（或关闭国内卡启用纯 Wi-Fi + 境外定位/系统语言），或通过网页版及专门解锁配置访问。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/tiktok-region-lock-guide/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">流媒体 · 娱乐</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/bilibili-hk-tw-anime/index.html">Bilibili 港澳台限定番剧怎么解锁？精准分流省流量配置</a></h3>
+            <h3><a href="../blog/bilibili-hk-tw-anime/index.html">Bilibili 港澳台限定番剧怎么解锁？精准分流省流量配置</a></h3>
             <p>想要在 B站观看“仅限港澳台地区”的番剧，不需要全站走代理！很多代理规则把 `bilibili.com` 整体直连导致无法解锁。只需把负责区域版权校验与番剧详情接口的相关规则指向台湾或香港节点即可（注：目前飞V等公开档案中已标注支持 Bilibili 港澳台方向）。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/bilibili-hk-tw-anime/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">流媒体 · 音乐</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/spotify-region-switch/index.html">Spotify 登录报错或 14 天地区过期？节点匹配与换区教程</a></h3>
+            <h3><a href="../blog/spotify-region-switch/index.html">Spotify 登录报错或 14 天地区过期？节点匹配与换区教程</a></h3>
             <p>Spotify 免费版账户在异地 IP 登录超过 14 天后会暂停播放，要求你切换至与账号注册国一致的节点 IP 登录一次（或在官网修改账户国家归属）；而开通了 Premium 付费会员的账号则不受 14 天漫游限制。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/spotify-region-switch/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">流媒体 · 解锁</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/hbo-max-hulu-access/index.html">HBO Max 与 Hulu 看不了？美区流媒体机场节点挑选要点</a></h3>
+            <h3><a href="../blog/hbo-max-hulu-access/index.html">HBO Max 与 Hulu 看不了？美区流媒体机场节点挑选要点</a></h3>
             <p>Hulu 与 Max（原 HBO Max）对非授权国家 IP 极其敏感，亚洲节点几乎全部无法观看其美区独占内容。观看这两大平台必须确保规则组指向支持流媒体解锁的美国节点（例如隐形人档案中明确标注支持 HBO Max 解锁）。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/hbo-max-hulu-access/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">流媒体 · 直播</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/twitch-low-latency-mode/index.html">看 Twitch 高清直播总卡顿？节点调度与播放器设置技巧</a></h3>
+            <h3><a href="../blog/twitch-low-latency-mode/index.html">看 Twitch 高清直播总卡顿？节点调度与播放器设置技巧</a></h3>
             <p>直播不像点播那样可以提前缓存几十秒，一旦网络有几百毫秒抖动就会立刻转圈。看 Twitch 时如果当前节点微卡，可以优先尝试日本或新加坡的专线节点，并在 Twitch 播放器齿轮设置中暂时关闭“低延迟（Low Latency）”增加一点缓冲区。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/twitch-low-latency-mode/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">流媒体 · 设备</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/apple-tv-tvos-proxy/index.html">Apple TV 4K 怎么连梯子看 4K？tvOS 客户端 vs 旁路由对比</a></h3>
+            <h3><a href="../blog/apple-tv-tvos-proxy/index.html">Apple TV 4K 怎么连梯子看 4K？tvOS 客户端 vs 旁路由对比</a></h3>
             <p>随着 tvOS 17 及以上系统开放网络扩展接口，现在 Apple TV 可以直接在外区 App Store 安装 Stash 或 Shadowrocket 原生 tvOS 客户端扫码导入机场订阅，无需非得折腾软路由！当然，如果家里本来就有 OpenWrt 旁路由，直接把 Apple TV 网关指向旁路由同样稳定。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/apple-tv-tvos-proxy/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">流媒体 · 游戏</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/gaming-console-nat-proxy/index.html">PS5 / Switch 能直接用机场梯子加速吗？局域网共享与限制说明</a></h3>
+            <h3><a href="../blog/gaming-console-nat-proxy/index.html">PS5 / Switch 能直接用机场梯子加速吗？局域网共享与限制说明</a></h3>
             <p>机场主要解决的是 PS5/Switch 商店打开慢、系统更新与数字版游戏下载加速问题（可以通过电脑代理软件开启“允许局域网连接”或借助 OpenWrt 软路由转发实现）。但对于要求 NAT Type A/B 与严格低丢包的跨国联机竞技游戏，专线机场虽然延迟较低，专业游戏加速器或支持 Fullcone NAT 的协议仍更有针对性。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/gaming-console-nat-proxy/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">流媒体 · 预算</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/streaming-bandwidth-calculator/index.html">100GB 月流量够看多久 4K？各大画质真实流量消耗对照</a></h3>
+            <h3><a href="../blog/streaming-bandwidth-calculator/index.html">100GB 月流量够看多久 4K？各大画质真实流量消耗对照</a></h3>
             <p>普通 1080P 在线视频每小时约消耗 1.5–3GB 流量，而 4K 60fps（含 HDR）每小时可消耗 7–15GB。这意味着 100GB 套餐每天看 1 小时 1080P 可以撑满整月，但如果天天用大屏看 4K，一周左右就可能把 100GB 用完。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/streaming-bandwidth-calculator/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">流媒体 · 规划</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/family-streaming-quota/index.html">家庭多设备共用机场：如何兼顾设备并发限制与 4K 流量配额？</a></h3>
+            <h3><a href="../blog/family-streaming-quota/index.html">家庭多设备共用机场：如何兼顾设备并发限制与 4K 流量配额？</a></h3>
             <p>家庭共用时，家里所有设备连同一个 Wi-Fi 出口公网 IP 只占 1 个外网 IP，但只要有人带手机出门开 5G，就会立即增加独立并发 IP 计数。建议家庭场景优先选择并发上限 5–8 台的进阶方案，并把国内爱奇艺/腾讯视频彻底排除在代理规则之外。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/family-streaming-quota/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">流媒体 · 技巧</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/podcast-audio-proxy/index.html">只听海外播客与音乐？极简低流量、低功耗梯子配置建议</a></h3>
+            <h3><a href="../blog/podcast-audio-proxy/index.html">只听海外播客与音乐？极简低流量、低功耗梯子配置建议</a></h3>
             <p>纯音频流（Spotify、Apple Podcasts 外区播客、YouTube Music 后台音频）每小时消耗流量通常只有 50–150MB。这类用户完全不需要高价大流量专线，用轻量协议（Shadowsocks / Trojan）配合入门月付或按量不限时流量包就能用半年以上。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/podcast-audio-proxy/index.html">阅读全文</a>
           </article>
         </div>
       </div>
 
-      <div id="group-12" style="margin-top:1.75rem;">
-        <h2 style="margin-bottom:1rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border);">技术原理（12 篇）</h2>
-        <div class="grid grid-2">
-          <article class="card">
+      <div id="group-12" style="margin-bottom:1.75rem;">
+        <h2 style="margin-bottom:0.75rem;font-size:1.2rem;">技术原理（12 篇）</h2>
+        <div class="article-feed">
+          <article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">技术原理 · 协议</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/shadowsocks-aead-2022/index.html">都有新协议了，为什么专线机场还在主力用 Shadowsocks？</a></h3>
+            <h3><a href="../blog/shadowsocks-aead-2022/index.html">都有新协议了，为什么专线机场还在主力用 Shadowsocks？</a></h3>
             <p>在公网直连环境下，早期 Shadowsocks 因缺乏标准 TLS 握手伪装较易被特征识别；但在 IEPL/IPLC 内网专线或 BGP 加密隧道内部，跨境过境本身不经过公共防火墙检测，此时 Shadowsocks 极轻量的加解密开销、免 TLS 多次往返握手反而能带来更低首包延迟与更高手机续航。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/shadowsocks-aead-2022/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">技术原理 · 协议</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/trojan-tls-handshake/index.html">Trojan 协议工作原理解析：为什么它能像普通网页一样传输？</a></h3>
+            <h3><a href="../blog/trojan-tls-handshake/index.html">Trojan 协议工作原理解析：为什么它能像普通网页一样传输？</a></h3>
             <p>Trojan 的核心思路是不发明怪异的自定义加密特征，而是让所有流量完全运行在标准 TLS 1.3（443 端口）之内；一旦遇到未授权的探测请求，服务端直接当作普通 Nginx 网站返回正常网页，令审查设备难以与正常 HTTPS 访问区分。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/trojan-tls-handshake/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">技术原理 · 协议</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/vless-reality-explained/index.html">VLESS 与 Reality 是什么？下一代抗封锁代理技术解读</a></h3>
+            <h3><a href="../blog/vless-reality-explained/index.html">VLESS 与 Reality 是什么？下一代抗封锁代理技术解读</a></h3>
             <p>VLESS 去掉了早期 VMess 冗余的自带加密封装，专注于轻量高速传输；而 Reality 进一步突破了传统伪装需要自购域名与证书的局限，允许节点在握手阶段动态借用高信誉大型站点的真实 TLS 证书特征，大幅降低了被动与主动探测暴露的概率。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/vless-reality-explained/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">技术原理 · 协议</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/hysteria2-quic-tuning/index.html">Hysteria 2 为什么能跑出超高带宽？QUIC 传输机制与注意事项</a></h3>
+            <h3><a href="../blog/hysteria2-quic-tuning/index.html">Hysteria 2 为什么能跑出超高带宽？QUIC 传输机制与注意事项</a></h3>
             <p>传统 TCP 在跨境丢包率达到 3% 时吞吐就会断崖下跌；而 Hysteria 2 基于 UDP/QUIC 改写了拥塞控制算法（Brutal），能在一定丢包率下强行按设定带宽发送数据包，因此在高延迟直连宽带上提速明显。但若本地运营商限速 UDP，则需要切回 TCP 协议。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/hysteria2-quic-tuning/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">技术原理 · 协议</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/tuic-v5-overview/index.html">TUIC v5 与 Hysteria 2 有何不同？两大新兴 QUIC 协议对比</a></h3>
+            <h3><a href="../blog/tuic-v5-overview/index.html">TUIC v5 与 Hysteria 2 有何不同？两大新兴 QUIC 协议对比</a></h3>
             <p>TUIC 与 Hysteria 2 均建立在 UDP/QUIC 之上，核心区别在于拥塞控制哲学：Hysteria 2 主打高丢包弱网暴力发包保速率，而 TUIC v5 默认使用相对温和标准的 BBR 拥塞控制并专注于 0-RTT 极速握手与多流并发复用，在本来丢包不高但需要频繁并发请求小资源的场景下表现很顺滑。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/tuic-v5-overview/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">技术原理 · 线路</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/iepl-vs-iplc-deep-dive/index.html">IEPL 和 IPLC 到底选哪个？普通用户选专线机场的务实视角</a></h3>
+            <h3><a href="../blog/iepl-vs-iplc-deep-dive/index.html">IEPL 和 IPLC 到底选哪个？普通用户选专线机场的务实视角</a></h3>
             <p>在电信企业级业务里，IPLC 偏传统电路租用，IEPL 则是基于以太网的升级国际专线；但在消费级代理市场，两者几乎都代表“国内入口机房走运营商内网专线直通境外机房，跨境不过公网拥堵网关”。普通用户只需关心它是不是真实专线及晚高峰稳定度，不必纠结字面谁更高级。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/iepl-vs-iplc-deep-dive/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">技术原理 · 线路</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/bgp-anycast-entry/index.html">多线 BGP 入口是什么意思？为什么能解决三网跨网卡顿？</a></h3>
+            <h3><a href="../blog/bgp-anycast-entry/index.html">多线 BGP 入口是什么意思？为什么能解决三网跨网卡顿？</a></h3>
             <p>早年单线中转机房如果只接了中国电信线路，联通和移动用户连上去就要跨运营商绕远路。而多线 BGP（边界网关协议）入口机房同时接入电信、联通、移动三条主流线路并动态宣布最优路由，让全国三大宽带用户都能就近高速连上机场入口。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/bgp-anycast-entry/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">技术原理 · IP</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/datacenter-vs-isp-ip/index.html">双 ISP 与原生住宅落地 IP 是什么？为什么对解锁如此重要</a></h3>
+            <h3><a href="../blog/datacenter-vs-isp-ip/index.html">双 ISP 与原生住宅落地 IP 是什么？为什么对解锁如此重要</a></h3>
             <p>Netflix、TikTok 与 ChatGPT 后台都接入了第三方 IP 画像库，只要查到你的出口 IP 属于 AWS、DigitalOcean 或常见服务器机房（Hosting/IDC ASN），就会立刻限流或弹验证码；而归属当地居民宽带或商宽运营商（ISP ASN）的“双 ISP”落地 IP 看起来就像正常家庭上网用户，解锁与风控通过率极高。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/datacenter-vs-isp-ip/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">技术原理 · 选型</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/residential-ip-use-cases/index.html">日常查资料和用 ChatGPT，有必要花高价买独享静态住宅 IP 吗？</a></h3>
+            <h3><a href="../blog/residential-ip-use-cases/index.html">日常查资料和用 ChatGPT，有必要花高价买独享静态住宅 IP 吗？</a></h3>
             <p>完全没必要。独享静态住宅 IP 单条月费往往在 50–150 元以上且带宽通常只有几十 Mbps，它是给 Amazon 店铺、TikTok 直播或高风控金融号防关联使用的。普通人日常查文献、看 4K 视频与用 AI 工具，选用带良好解锁落地的常规机场（8–30 元档）性价比高出数倍。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/residential-ip-use-cases/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">技术原理 · 线路</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/cdn-relay-vs-direct/index.html">为什么自己套 Cloudflare CDN 搭建免费节点晚上依然慢？对比中转机场</a></h3>
+            <h3><a href="../blog/cdn-relay-vs-direct/index.html">为什么自己套 Cloudflare CDN 搭建免费节点晚上依然慢？对比中转机场</a></h3>
             <p>不少教程教人自建节点套一层 Cloudflare CDN 救活被墙 IP，但由于 Cloudflare 免费节点并没有针对中国大陆三网做优化直连，国内访问 CDN 边缘节点本身在晚高峰丢包就高达 10%–20%，因此仅适合作为应急兜底，远远比不上国内多线入口中转或专线机场的速度。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/cdn-relay-vs-direct/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">技术原理 · 协议</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/websocket-tls-fallback/index.html">代理节点参数里的 WS + TLS 是什么意思？稳定伪装机制科普</a></h3>
+            <h3><a href="../blog/websocket-tls-fallback/index.html">代理节点参数里的 WS + TLS 是什么意思？稳定伪装机制科普</a></h3>
             <p>WebSocket + TLS（简称 WS+TLS）指代理数据封装在标准浏览器 WebSocket 长连接与 HTTPS TLS 加密隧道之中，外观与实时网页聊天或行情推送页面完全一致；配合服务端 Fallback（回落）机制，未经认证的探测包会被直接转给真实静态网站页面应对审查。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/websocket-tls-fallback/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">技术原理 · 线路</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/multi-hop-relay-latency/index.html">中转机场明明多经过了一台服务器，为什么打开网页反而更快？</a></h3>
+            <h3><a href="../blog/multi-hop-relay-latency/index.html">中转机场明明多经过了一台服务器，为什么打开网页反而更快？</a></h3>
             <p>虽然中转架构物理上多走了一个国内入口服务器，但“你家 -&gt; 国内入口（10ms，0 丢包） + 国内专线 -&gt; 海外落地（15ms，0 丢包）”总延迟仅 25ms 且一次握手成功；而普通公网直连即使理论直线距离短，遇到 15% 丢包反复 TCP 重传时，网页打开耗时反而会飙升到数秒。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/multi-hop-relay-latency/index.html">阅读全文</a>
           </article>
         </div>
       </div>
 
-      <div id="group-13" style="margin-top:1.75rem;">
-        <h2 style="margin-bottom:1rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border);">技术排查（1 篇）</h2>
-        <div class="grid grid-2">
-          <article class="card">
+      <div id="group-13" style="margin-bottom:1.75rem;">
+        <h2 style="margin-bottom:0.75rem;font-size:1.2rem;">技术排查（1 篇）</h2>
+        <div class="article-feed">
+          <article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">技术排查 · 协议</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/vmess-timestamp-sync/index.html">节点测速有延迟却完全无法上网？检查电脑手机系统时间误差</a></h3>
+            <h3><a href="../blog/vmess-timestamp-sync/index.html">节点测速有延迟却完全无法上网？检查电脑手机系统时间误差</a></h3>
             <p>VMess 协议为了防止重放攻击，要求客户端和服务端 UTC 时间偏差不能超过 90 秒。由于 Ping/TCPing 测试只测端口连通性不校验时间戳，所以会出现“测速一片绿但网页打不开”的怪象。将 Windows/Mac/手机开启自动网络同步时间即可瞬间解决。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/vmess-timestamp-sync/index.html">阅读全文</a>
           </article>
         </div>
       </div>
 
-      <div id="group-14" style="margin-top:1.75rem;">
-        <h2 style="margin-bottom:1rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border);">客户端与规则（7 篇）</h2>
-        <div class="grid grid-2">
-          <article class="card">
+      <div id="group-14" style="margin-bottom:1.75rem;">
+        <h2 style="margin-bottom:0.75rem;font-size:1.2rem;">客户端与规则（7 篇）</h2>
+        <div class="article-feed">
+          <article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">客户端与规则</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/clash-rule-vs-global/index.html">新手必懂：代理客户端 Rule 规则、Global 全局与 Direct 直连区别</a></h3>
+            <h3><a href="../blog/clash-rule-vs-global/index.html">新手必懂：代理客户端 Rule 规则、Global 全局与 Direct 直连区别</a></h3>
             <p>99% 的日常时间请务必选择 **Rule（规则分流）** 模式：国内网站自动直连不耗流量且极快，海外网站自动走节点。**Global（全局）** 会把微信、淘宝、百度全绕道海外走一圈再回来，不仅国内极慢还白白浪费机场流量；只有极少数怀疑分流规则漏判某个冷门海外域名时，才临时用 Global 排查测试。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/clash-rule-vs-global/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">客户端与规则</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/geosite-geoip-updates/index.html">为什么半年没更新规则，有些国内新网站也开始跑代理流量了？</a></h3>
+            <h3><a href="../blog/geosite-geoip-updates/index.html">为什么半年没更新规则，有些国内新网站也开始跑代理流量了？</a></h3>
             <p>代理客户端判断一个网站是国内还是海外，依赖定期更新的 `GeoIP`（IP 段库）与 `Geosite`（域名库）。新注册的国内云服务 IP 或新域名若不在旧库中，就会落入兜底规则（MATCH）走了海外代理。在客户端开启每周自动更新 Geo 数据可避免误分流。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/geosite-geoip-updates/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">客户端与规则</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/fake-ip-vs-redir-host/index.html">Fake-IP 和 Redir-Host 怎么选？原理差异与常见兼容问题</a></h3>
+            <h3><a href="../blog/fake-ip-vs-redir-host/index.html">Fake-IP 和 Redir-Host 怎么选？原理差异与常见兼容问题</a></h3>
             <p>Fake-IP 模式在你查询域名时立刻返回一个虚构的 `198.18.x.x` 内网保留 IP 给系统，随后客户端再把原始域名直接交由远程节点解析，从而做到极快网页响应且 0 DNS 泄露；Redir-Host 则在本地真实解析后再按 IP 转发，对某些需要真实 IP 的老式软件或 NAS 内网穿透更友好，但略慢一拍。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/fake-ip-vs-redir-host/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">客户端与规则</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/domestic-bank-direct-rules/index.html">开梯子进不去网银或 12306？把国内高风控域名强制直连教程</a></h3>
+            <h3><a href="../blog/domestic-bank-direct-rules/index.html">开梯子进不去网银或 12306？把国内高风控域名强制直连教程</a></h3>
             <p>国内各大银行、证券交易、12306 与税务政务系统对非大陆 IP 或代理环境风控极严。虽然常规规则通常已直连它们，但若因规则库更新滞后或域名漏判导致报错，可把相关后缀作为 `DIRECT` 规则置于配置文件最顶部，或在安卓端直接用分应用代理将其移出列表。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/domestic-bank-direct-rules/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">客户端与规则</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/ad-blocking-rule-pitfalls/index.html">代理配置开启去广告规则后网站登录失败？常见误杀排查</a></h3>
+            <h3><a href="../blog/ad-blocking-rule-pitfalls/index.html">代理配置开启去广告规则后网站登录失败？常见误杀排查</a></h3>
             <p>不少第三方分流模板内置了上万条 `REJECT` 广告拦截规则。一旦某条规则过于宽泛，就可能误杀网页的谷歌人机验证码（reCAPTCHA）、支付回调脚本或 App 登录统计接口，导致点击登录毫无反应。遇到莫名其妙页面功能坏掉时，可去客户端“连接/日志”中筛选红色 REJECT 记录精准放行。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/ad-blocking-rule-pitfalls/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">客户端与规则</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/split-tunneling-zoom-teams/index.html">视频开会怕卡顿掉线？腾讯会议 / Zoom / Teams 代理分流建议</a></h3>
+            <h3><a href="../blog/split-tunneling-zoom-teams/index.html">视频开会怕卡顿掉线？腾讯会议 / Zoom / Teams 代理分流建议</a></h3>
             <p>参加腾讯会议、飞书、钉钉等国内视频会议时，必须确认它们走 `DIRECT` 直连（否则音频和画面绕道海外一圈延迟暴涨）；而参加跨国团队的 Zoom 或 Google Meet 会议时，如果本地直连跨海丢包严重，则切到稳定的专线节点并锁定手动选择（select），可避免中途断会。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/split-tunneling-zoom-teams/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">客户端与规则</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/clash-rule-providers-guide/index.html">一文读懂 Clash 规则集（Rule Providers）：高效分流的背后机制</a></h3>
+            <h3><a href="../blog/clash-rule-providers-guide/index.html">一文读懂 Clash 规则集（Rule Providers）：高效分流的背后机制</a></h3>
             <p>早期配置把几万条域名全硬编码塞进一个 YAML 文件，动辄数 MB 且难以更新。现代 Mihomo 引入了 `rule-providers`，将“国内域名集合”、“AI 集合”、“流媒体集合”拆分成独立小型规则集按周期后台增量拉取，不仅配置清晰可维护，还能大幅减少客户端启动解析内存。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/clash-rule-providers-guide/index.html">阅读全文</a>
           </article>
         </div>
       </div>
 
-      <div id="group-15" style="margin-top:1.75rem;">
-        <h2 style="margin-bottom:1rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border);">安全与隐私（6 篇）</h2>
-        <div class="grid grid-2">
-          <article class="card">
+      <div id="group-15" style="margin-bottom:1.75rem;">
+        <h2 style="margin-bottom:0.75rem;font-size:1.2rem;">安全与隐私（6 篇）</h2>
+        <div class="article-feed">
+          <article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">安全与隐私</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/dns-doh-dot-leak-prevention/index.html">如何自查 DNS 是否泄露？DoH 与 DoT 加密解析配置科普</a></h3>
+            <h3><a href="../blog/dns-doh-dot-leak-prevention/index.html">如何自查 DNS 是否泄露？DoH 与 DoT 加密解析配置科普</a></h3>
             <p>传统 DNS 请求以明文通过 UDP 53 端口传输，本地网络设备能一览无余地看到你正在请求哪个域名。在代理客户端中将国内域名配置为加密 DoH/DoT（如阿里/腾讯加密地址），海外域名统一交由远程代理节点解析，即可通过 `dnsleaktest.com` 等标准工具验证无本地运营商 DNS 出境泄露。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/dns-doh-dot-leak-prevention/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">安全与隐私</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/webrtc-ip-leak-check/index.html">挂了梯子还是暴露真实 IP？浏览器 WebRTC 泄露原理与关闭方法</a></h3>
+            <h3><a href="../blog/webrtc-ip-leak-check/index.html">挂了梯子还是暴露真实 IP？浏览器 WebRTC 泄露原理与关闭方法</a></h3>
             <p>WebRTC（网页实时音视频技术）在建立点对点连接时可能会直接通过 UDP 向 STUN 服务器发起直连探测，从而绕开浏览器的常规 HTTP 代理设置暴露你的真实 IP。普通用户使用 TUN 模式接管全局 UDP，或在浏览器内限制 WebRTC 仅使用代理接口即可避免。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/webrtc-ip-leak-check/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">安全与隐私</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/browser-fingerprint-vs-ip/index.html">换了纯净美国节点还被风控？你忽略了时区、语言与浏览器指纹</a></h3>
+            <h3><a href="../blog/browser-fingerprint-vs-ip/index.html">换了纯净美国节点还被风控？你忽略了时区、语言与浏览器指纹</a></h3>
             <p>许多高安全级别海外站点会同时比对你的“IP 归属地”和“浏览器环境特征”。如果你的 IP 显示在纽约（UTC-5），浏览器系统时区却显示北京（UTC+8）且语言为纯简体中文，风控模型会瞬间识别出跨区代理特征。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/browser-fingerprint-vs-ip/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">安全与隐私</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/public-wifi-proxy-safety/index.html">出差住酒店连公共 Wi-Fi 时开启机场代理能防窃听吗？</a></h3>
+            <h3><a href="../blog/public-wifi-proxy-safety/index.html">出差住酒店连公共 Wi-Fi 时开启机场代理能防窃听吗？</a></h3>
             <p>可以起到非常有效的本地防护作用。机场客户端与节点之间建立的是加密传输通道（Shadowsocks AEAD / TLS / Reality），处于同一酒店或咖啡厅公共 Wi-Fi 下的旁观者无法窥探你在加密隧道内传输的域名和内容，不过前提依然是访问 `https://` 网站并核验设备本身安全。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/public-wifi-proxy-safety/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">安全与隐私</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/opensource-client-checksum/index.html">警惕山寨 Clash 捆绑木马！开源代理客户端认准官方源与校验方法</a></h3>
+            <h3><a href="../blog/opensource-client-checksum/index.html">警惕山寨 Clash 捆绑木马！开源代理客户端认准官方源与校验方法</a></h3>
             <p>近年来大量假冒“Clash 中文网”通过搜索引擎竞价广告诱导新手下载被植入木马的安装包，专门窃取浏览器密码、微信记录或加密资产。下载任何开源代理软件（Clash Verge Rev、v2rayN、NekoBox）只认准 GitHub 官方仓库 Release 页面，并在安装前核对 SHA256 哈希。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/opensource-client-checksum/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">安全与隐私</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/subscription-link-security/index.html">机场流量一夜清空？警惕订阅链接泄露并立即重置订阅地址</a></h3>
+            <h3><a href="../blog/subscription-link-security/index.html">机场流量一夜清空？警惕订阅链接泄露并立即重置订阅地址</a></h3>
             <p>机场订阅链接本质上相当于“免密登录令牌”。如果你曾把订阅链接发到微信聊天、传给过不信任的在线订阅转换网站，或者在公用电脑上留存过客户端配置，对方就能直接拉走你的全部节点并跑光流量。一旦发现异常，应立即登录机场官网点击“重置订阅链接/Reset Subscription”并重新导入。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/subscription-link-security/index.html">阅读全文</a>
           </article>
         </div>
       </div>
 
-      <div id="group-16" style="margin-top:1.75rem;">
-        <h2 style="margin-bottom:1rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border);">品牌对比（7 篇）</h2>
-        <div class="grid grid-2">
-          <article class="card">
+      <div id="group-16" style="margin-bottom:1.75rem;">
+        <h2 style="margin-bottom:0.75rem;font-size:1.2rem;">品牌对比（7 篇）</h2>
+        <div class="article-feed">
+          <article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">品牌对比</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/breezenet-vs-feiv-budget/index.html">微风网络 Breezenet vs 飞V：10 元以内低预算梯子深度对比</a></h3>
+            <h3><a href="../blog/breezenet-vs-feiv-budget/index.html">微风网络 Breezenet vs 飞V：10 元以内低预算梯子深度对比</a></h3>
             <p>如果追求极致的低月付试错或需要“不限时买断流量包做第二备用”，选**飞V**（¥4.9/月 100GB 或 ¥29 不限时 200GB）；如果作为主力使用、看重 IEPL/IPLC 专线架构、200GB 大流量与 VLESS 协议支持，**微风网络 Breezenet**（¥8/月，支持优惠码 `weifeng90`）整体实用度更高。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/breezenet-vs-feiv-budget/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">品牌对比</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/yinxingren-vs-flashleap-premium/index.html">隐形人 vs 闪跃 FlashLeap：24 元档纯专线机场横向对比</a></h3>
+            <h3><a href="../blog/yinxingren-vs-flashleap-premium/index.html">隐形人 vs 闪跃 FlashLeap：24 元档纯专线机场横向对比</a></h3>
             <p>两家同处于 ¥24/月纯净专线区间：如果你设备多（需 5–8 台并发）、想要 Hysteria 2 协议以及英国/韩国节点，选**隐形人**（入门 144GB，优惠码 `yxr888`）；如果常规 4–6 台设备足够且更看重进阶档性价比（¥46 给 360GB）与 Trojan/V2Ray 支持，选**闪跃 FlashLeap**（入门 150GB，优惠码 `shanyue`）。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/yinxingren-vs-flashleap-premium/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">品牌对比</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/feimaoyun-vs-firefly-compare/index.html">飞猫云 vs 萤火虫（Firefly）：16 元月付档位实算对比</a></h3>
+            <h3><a href="../blog/feimaoyun-vs-firefly-compare/index.html">飞猫云 vs 萤火虫（Firefly）：16 元月付档位实算对比</a></h3>
             <p>两家均同时提供“纯月付 ¥16”与“年付折算低价”两套体系，但纯月付性价比差异明显：**飞猫云** ¥16 月付直接提供 350GB 流量（约 ¥0.046/GB）及 6 台并发、含韩国节点；**萤火虫（Firefly）** ¥16 月付为 160GB 流量（¥0.10/GB）及 5 台并发，优势在于原生支持 VLESS 协议。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/feimaoyun-vs-firefly-compare/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">品牌对比</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/wuyou-vs-lingmao-iplc/index.html">无忧 vs 灵猫：IPLC 专线机场入门预算与规格对比</a></h3>
+            <h3><a href="../blog/wuyou-vs-lingmao-iplc/index.html">无忧 vs 灵猫：IPLC 专线机场入门预算与规格对比</a></h3>
             <p>两家均主打 IPLC 专线并采用 Shadowsocks + V2Ray 协议。**无忧**起步更亲民（¥19/月 100GB，优惠码 `wuyou666`），适合日常办公与轻中度影音；**灵猫**起步 ¥25/月提供更大的 150GB 流量与英国欧洲节点，公开档案明确标注支持 Netflix/YouTube 4K。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/wuyou-vs-lingmao-iplc/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">品牌对比</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/muguang-vs-kuajiecloud/index.html">暮光网络 vs 跨界：同样 20 元 120GB，核心细节差在哪里？</a></h3>
+            <h3><a href="../blog/muguang-vs-kuajiecloud/index.html">暮光网络 vs 跨界：同样 20 元 120GB，核心细节差在哪里？</a></h3>
             <p>暮光网络与跨界起步完全一致（¥20/月 120GB、4–6 台设备），差异集中在协议偏好、欧洲节点与高阶流量：需要 **VLESS 协议**与**德国节点**，或进阶看中 ¥38/300GB，选**暮光网络**；看重 **Trojan + Shadowsocks** 轻量低功耗组合以及**英国节点**（进阶 ¥42/320GB），选**跨界**。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/muguang-vs-kuajiecloud/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">品牌对比</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/laddercloud-vs-wavenet/index.html">梯子云 LadderCloud vs 浪网 WaveNet：中高阶大流量与多设备对比</a></h3>
+            <h3><a href="../blog/laddercloud-vs-wavenet/index.html">梯子云 LadderCloud vs 浪网 WaveNet：中高阶大流量与多设备对比</a></h3>
             <p>看重极高大流量弹性（最高可扩展至 500GB）与 Shadowsocks/Trojan/V2Ray 通用兼容、¥25 起步预算的，选**梯子云 LadderCloud**；如果拥有 5–8 台设备并发刚需、偏好 VLESS 协议、需要德国+英国双欧洲覆盖或自研客户端优化体验，选**浪网 WaveNet**（¥30/月 150GB 起）。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/laddercloud-vs-wavenet/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">品牌对比</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/lingdongcloud-vs-quanqiuyun/index.html">灵动云 vs 全球云：20 元均衡档位流量配额与协议对比</a></h3>
+            <h3><a href="../blog/lingdongcloud-vs-quanqiuyun/index.html">灵动云 vs 全球云：20 元均衡档位流量配额与协议对比</a></h3>
             <p>在同样 ¥20/月起步档下，**全球云**提供 120GB（比灵动云多 20GB），支持 VLESS 与 Trojan 双协议并带有优惠码 `tt88`；**灵动云**起步为 ¥20/100GB（进阶 ¥36/260GB），优势在于同时保留了轻量化 Shadowsocks 与 Trojan 协议支持且配置直观无套路。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/lingdongcloud-vs-quanqiuyun/index.html">阅读全文</a>
           </article>
         </div>
       </div>
 
-      <div id="group-17" style="margin-top:1.75rem;">
-        <h2 style="margin-bottom:1rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border);">合集盘点（4 篇）</h2>
-        <div class="grid grid-2">
-          <article class="card">
+      <div id="group-17" style="margin-bottom:1.75rem;">
+        <h2 style="margin-bottom:0.75rem;font-size:1.2rem;">合集盘点（4 篇）</h2>
+        <div class="article-feed">
+          <article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">合集盘点</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/under-10-rmb-airports/index.html">10 元以内能用的梯子有哪些？纯月付 vs 年付折算实盘整理</a></h3>
+            <h3><a href="../blog/under-10-rmb-airports/index.html">10 元以内能用的梯子有哪些？纯月付 vs 年付折算实盘整理</a></h3>
             <p>在目前建档的 14 个品牌中，真正**纯月付低于 10 元**的只有两款：**飞V 轻量入门版（¥4.9/月，100GB）**与**微风网络 Breezenet 微风入门版（¥8/月，200GB）**。此外飞猫云与萤火虫虽有 ¥7–¥8/月宣传口径，但属于年付折算方案，切勿与纯月付混为一谈。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/under-10-rmb-airports/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">合集盘点</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/tier-15-20-rmb-airports/index.html">15–20 元档黄金价位机场全盘点：7 款月付主力怎么挑？</a></h3>
+            <h3><a href="../blog/tier-15-20-rmb-airports/index.html">15–20 元档黄金价位机场全盘点：7 款月付主力怎么挑？</a></h3>
             <p>16–20 元是目前大多数日常用户最均衡的月付区间：追求**最大月流量**看飞猫云（¥16 / 350GB）；追求**IPLC 专线**看无忧（¥19 / 100GB，优惠码 `wuyou666`）；追求**欧洲德国/英国节点**看暮光网络（¥20 / 120GB）与跨界（¥20 / 120GB）；追求**Vless/Trojan 平衡中转**看全球云（¥20 / 120GB，优惠码 `tt88`）、萤火虫（¥16 / 160GB）与灵动云（¥20 / 100GB）。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/tier-15-20-rmb-airports/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">合集盘点</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/tier-24-30-rmb-iplc-airports/index.html">24–30 元中高阶专线机场对比：5 大主力品牌适用人群划分</a></h3>
+            <h3><a href="../blog/tier-24-30-rmb-iplc-airports/index.html">24–30 元中高阶专线机场对比：5 大主力品牌适用人群划分</a></h3>
             <p>24–30 元是追求高稳定性和多终端并发用户的主力价位：要 **IEPL 纯专线 + Hysteria 2 + 5–8 台设备 + 韩国/英国节点**，选隐形人（¥24 / 144GB）；要 **IPLC 纯专线 + 150GB**，看闪跃 FlashLeap（¥24）或灵猫（¥25，含英国）；要 **弹性大流量升级**，看梯子云（¥25 / 125GB）；要 **自研优化 + 英德双区 + 8 台上限**，看浪网 WaveNet（¥30 / 150GB）。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/tier-24-30-rmb-iplc-airports/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">合集盘点</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/promo-code-brands-summary/index.html">有优惠券的机场合集：7 家支持参考优惠码的品牌清单</a></h3>
+            <h3><a href="../blog/promo-code-brands-summary/index.html">有优惠券的机场合集：7 家支持参考优惠码的品牌清单</a></h3>
             <p>在 14 家建档品牌中，目前共有 7 家在公开档案中记录了参考优惠码：微风网络（`weifeng90`）、飞猫云（`flycat888`）、无忧（`wuyou666`）、闪跃 FlashLeap（`shanyue`）、萤火虫（`firefly`）、隐形人（`yxr888`）与全球云（`tt88`）。请在结账页输入验证实时折后价格。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/promo-code-brands-summary/index.html">阅读全文</a>
           </article>
         </div>
       </div>
 
-      <div id="group-18" style="margin-top:1.75rem;">
-        <h2 style="margin-bottom:1rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border);">技术选型（2 篇）</h2>
-        <div class="grid grid-2">
-          <article class="card">
+      <div id="group-18" style="margin-bottom:1.75rem;">
+        <h2 style="margin-bottom:0.75rem;font-size:1.2rem;">技术选型（2 篇）</h2>
+        <div class="article-feed">
+          <article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">技术选型</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/vless-protocol-airports/index.html">哪些机场支持 VLESS 协议？建档品牌协议支持合集</a></h3>
+            <h3><a href="../blog/vless-protocol-airports/index.html">哪些机场支持 VLESS 协议？建档品牌协议支持合集</a></h3>
             <p>在当前建档的 14 家机场中，明确在公开参数中标注支持 **VLESS** 协议的有 5 家：**微风网络 Breezenet**（¥8 起）、**暮光网络**（¥20 起）、**萤火虫（Firefly）**（¥16 纯月付起）、**浪网 WaveNet**（¥30 起）与**全球云**（¥20 起）。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/vless-protocol-airports/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">技术选型</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/hysteria2-high-concurrency-airports/index.html">需要 Hysteria 2 协议或 8 台设备并发？专项机场筛选指南</a></h3>
+            <h3><a href="../blog/hysteria2-high-concurrency-airports/index.html">需要 Hysteria 2 协议或 8 台设备并发？专项机场筛选指南</a></h3>
             <p>在建档品牌中，同时提供 **5–8 台高并发设备**的有**隐形人**与**浪网 WaveNet**，其中**隐形人**更是明确同时支持 Shadowsocks、Trojan 与 **Hysteria 2** 三大协议，非常适合多终端且希望体验 QUIC 弱网加速的用户。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/hysteria2-high-concurrency-airports/index.html">阅读全文</a>
           </article>
         </div>
       </div>
 
-      <div id="group-19" style="margin-top:1.75rem;">
-        <h2 style="margin-bottom:1rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border);">区域筛选（2 篇）</h2>
-        <div class="grid grid-2">
-          <article class="card">
+      <div id="group-19" style="margin-bottom:1.75rem;">
+        <h2 style="margin-bottom:0.75rem;font-size:1.2rem;">区域筛选（2 篇）</h2>
+        <div class="article-feed">
+          <article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">区域筛选</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/europe-uk-de-node-airports/index.html">需要英国或德国节点？覆盖欧洲区的建档机场全整理</a></h3>
+            <h3><a href="../blog/europe-uk-de-node-airports/index.html">需要英国或德国节点？覆盖欧洲区的建档机场全整理</a></h3>
             <p>不少机场只覆盖港台日新美五区。如果你有欧洲业务或海外学术访问需求，在建档品牌中：**浪网 WaveNet** 同时覆盖英国与德国；**暮光网络**覆盖德国；**微风网络 Breezenet**、**灵猫**、**跨界**、**隐形人**与**梯子云 LadderCloud** 均覆盖英国地区。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/europe-uk-de-node-airports/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">区域筛选</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/korea-node-airports/index.html">含韩国节点的机场推荐：飞猫云与隐形人对比整理</a></h3>
+            <h3><a href="../blog/korea-node-airports/index.html">含韩国节点的机场推荐：飞猫云与隐形人对比整理</a></h3>
             <p>韩国节点在普通平价机场中并不算标配。目前在 14 个建档品牌中，公开档案明确列出覆盖**韩国**地区的有两家：**飞猫云**（纯月付 ¥16 起 350GB）与**隐形人**（IEPL 纯专线 ¥24 起 144GB）。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/korea-node-airports/index.html">阅读全文</a>
           </article>
         </div>
       </div>
 
-      <div id="group-20" style="margin-top:1.75rem;">
-        <h2 style="margin-bottom:1rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border);">场景方案（3 篇）</h2>
-        <div class="grid grid-2">
-          <article class="card">
+      <div id="group-20" style="margin-bottom:1.75rem;">
+        <h2 style="margin-bottom:0.75rem;font-size:1.2rem;">场景方案（3 篇）</h2>
+        <div class="article-feed">
+          <article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">场景方案 · 预算</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/student-budget-combo-2026/index.html">学生党低预算怎么配梯子？一年控制在百元左右的务实思路</a></h3>
+            <h3><a href="../blog/student-budget-combo-2026/index.html">学生党低预算怎么配梯子？一年控制在百元左右的务实思路</a></h3>
             <p>学生党既想省钱又怕年付跑路踩坑，可以通过“按需月付 + 低价不限时”灵活组合：考试季或赶论文月开一个月微风网络（¥8 / 200GB）或飞V入门版（¥4.9 / 100GB）；平时寒暑假少用时期靠飞V ¥29/200GB 不限时流量包兜底，全年总支出轻松可控在百元内且无长周期被套风险。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/student-budget-combo-2026/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">场景方案 · 开发</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/remote-dev-ai-combo/index.html">写代码与用 AI 不能断网：开发者主备双机场高可用配置方案</a></h3>
+            <h3><a href="../blog/remote-dev-ai-combo/index.html">写代码与用 AI 不能断网：开发者主备双机场高可用配置方案</a></h3>
             <p>对靠 AI 编程与境外仓库吃饭的开发者而言，断网半天的机会成本远超几十元月费。推荐组合：**主力选隐形人（¥24/144GB IEPL 纯专线，支持 Hysteria 2 与 5–8 台设备）或闪跃 FlashLeap（¥24/150GB IPLC）** 保障晚高峰稳定；**备用搭配微风网络（¥8/200GB VLESS）或飞V不限时包**，主力维护时一键切换无阻断。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/remote-dev-ai-combo/index.html">阅读全文</a>
           </article>
-<article class="card">
+<article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">场景方案 · 流媒体</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/4k-streaming-family-combo/index.html">天天看 4K 流媒体太费流量？两款高性价比大流量月付方案对比</a></h3>
+            <h3><a href="../blog/4k-streaming-family-combo/index.html">天天看 4K 流媒体太费流量？两款高性价比大流量月付方案对比</a></h3>
             <p>4K 流媒体用户最怕月底提前断流。在纯月付大流量产品中，**微风网络进阶版（¥18 / 500GB，折合 ¥0.036/GB）**与**飞猫云畅享月付版（¥16 / 350GB，折合 ¥0.046/GB）**单位成本最低，均标注支持 Netflix 与 Disney+，且均支持 6 台并发设备足够客厅加随身端使用。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/4k-streaming-family-combo/index.html">阅读全文</a>
           </article>
         </div>
       </div>
 
-      <div id="group-21" style="margin-top:1.75rem;">
-        <h2 style="margin-bottom:1rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border);">站点理念（1 篇）</h2>
-        <div class="grid grid-2">
-          <article class="card">
+      <div id="group-21" style="margin-bottom:1.75rem;">
+        <h2 style="margin-bottom:0.75rem;font-size:1.2rem;">站点理念（1 篇）</h2>
+        <div class="article-feed">
+          <article class="feed-item">
             <div class="card-meta">
               <span class="badge badge-info">站点理念</span>
               <span>更新于 2026-12-04</span>
             </div>
-            <h3 class="card-title"><a href="../blog/how-fastizi-audits-data/index.html">为什么我们不贴假测速截图？Fastizi.blog 机场数据库核验准则</a></h3>
+            <h3><a href="../blog/how-fastizi-audits-data/index.html">为什么我们不贴假测速截图？Fastizi.blog 机场数据库核验准则</a></h3>
             <p>网络上有大量网站随便生成几张“1000Mbps 零丢包”假测速图来诱导下单。Fastizi.blog 坚持只展示可追溯的公开套餐价格、流量配额、协议与优惠码，用统一数学公式透明折算每 GB 单价，并在没有执行本地连续实测前把速率数据统一标注为“尚未核实”。</p>
-            <a class="btn btn-secondary btn-sm" href="../blog/how-fastizi-audits-data/index.html">阅读全文</a>
           </article>
         </div>
-      </div>
+      </div></div>
+        </div>
       </div>
     </section>
   </main>

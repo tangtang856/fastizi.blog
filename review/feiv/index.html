@@ -23,6 +23,12 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://fastizi.blog/"},{"@type":"ListItem","position":2,"name":"机场评测","item":"https://fastizi.blog/review/"},{"@type":"ListItem","position":3,"name":"飞V如何？"}]}</script>
 </head>
 <body>
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <span>Fastizi.blog · 2026 中文机场节点数据库 · 14 家档案 · 100 篇指南 · 30 篇教程</span>
+      <span><a href="../../editorial-policy/index.html">公开参数核验准则</a> · <a href="../../compare/index.html">横向比较工具</a></span>
+    </div>
+  </div>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-logo" href="../../index.html">
@@ -35,7 +41,12 @@
         </ul>
       </nav>
       <div class="header-actions">
-        <a class="search-btn" href="../../search/index.html" aria-label="站内搜索">搜索</a>
+        <form class="header-search-form" action="../../search/index.html" method="get" role="search">
+          <label for="top-q" class="sr-only">搜索机场、教程或关键词</label>
+          <input id="top-q" name="q" type="search" placeholder="搜索机场 / 教程...">
+          <button type="submit">搜索</button>
+        </form>
+        <a class="search-btn-mobile" href="../../search/index.html" aria-label="站内搜索">搜索</a>
         <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="primary-nav">菜单</button>
       </div>
     </div>
