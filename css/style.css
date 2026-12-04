@@ -381,6 +381,99 @@ pre code { background: transparent; border: none; color: inherit; padding: 0; }
 }
 
 .spotlight-dock h2 { color: #ffffff; font-size: 1.05rem; margin: 0; }
+
+/* Interactive Global Node SVG Map inside Hero Dock */
+.node-map-box {
+  background: radial-gradient(circle at 55% 45%, rgba(14, 165, 233, 0.14), rgba(15, 23, 42, 0.92));
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: var(--radius-md);
+  padding: 0.55rem;
+  margin-bottom: 0.75rem;
+}
+
+.node-map-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.map-land {
+  fill: #1e293b;
+  stroke: #334155;
+  stroke-width: 0.9;
+}
+
+.map-grid-line {
+  stroke: rgba(148, 163, 184, 0.1);
+  stroke-width: 0.6;
+  stroke-dasharray: 3 3;
+}
+
+.map-arc {
+  fill: none;
+  stroke: url(#arcGrad);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  opacity: 0.78;
+}
+
+.map-node { cursor: pointer; }
+.map-node circle.dot { fill: #38bdf8; stroke: #ffffff; stroke-width: 1.2; transition: r 0.15s ease, fill 0.15s ease; }
+.map-node.is-origin circle.dot { fill: #34d399; }
+.map-node.is-active circle.dot { fill: #f59e0b; }
+.map-node text { fill: #e2e8f0; font-size: 9px; font-weight: 700; pointer-events: none; }
+
+@keyframes pulseRing {
+  0% { transform: scale(1); opacity: 0.75; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+.map-pulse {
+  fill: none;
+  stroke: #38bdf8;
+  stroke-width: 1;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulseRing 2.4s ease-out infinite;
+}
+
+.map-region-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.7rem;
+}
+
+.map-pill {
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+  border-radius: 999px;
+  padding: 0.2rem 0.58rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.map-pill:hover,
+.map-pill.is-active {
+  background: #4f46e5;
+  border-color: #818cf8;
+  color: #ffffff;
+}
+
+.map-readout {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(165, 180, 252, 0.22);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.8rem;
+  font-size: 0.82rem;
+  color: #e2e8f0;
+}
+
+.map-readout strong { color: #38bdf8; display: block; font-size: 0.88rem; margin-bottom: 0.15rem; }
+.map-readout a { color: #a5b4fc; font-weight: 600; }
+
 .spotlight-item {
   display: flex;
   justify-content: space-between;

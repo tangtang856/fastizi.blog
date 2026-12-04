@@ -56,7 +56,7 @@
 
   <main>
     
-  <!-- Section 2: Hero (高质感深邃科技渐变门户 + 悬浮精选速查看板) -->
+  <!-- Section 2: Hero (高质感深邃科技渐变门户 + 全球节点分布路由地图) -->
   <section class="hero-portal">
     <div class="container hero-grid">
       <div>
@@ -80,46 +80,118 @@
         <p class="hero-note">透明核验声明：外部节点抽测参考提取自公开档案（jiediantuijian.shop），未由本站独立实测的数据均明确标注来源与“尚未核实”。</p>
       </div>
 
-      <aside class="spotlight-dock" aria-label="今日精选速查">
+      <aside class="spotlight-dock" data-node-map aria-label="全球节点分布与专线路由地图">
         <div class="spotlight-dock-head">
-          <h2>今日热门方案速览</h2>
-          <span class="badge badge-info">2026-12 更新</span>
+          <h2>全球机场节点分布图</h2>
+          <span class="badge badge-info">7 大区域 · 专线互联</span>
         </div>
-        <div class="spotlight-item">
-          <div>
-            <span class="spotlight-tag">#1 综合首选 · IEPL/IPLC</span>
-            <a class="spotlight-name" href="review/breezenet/index.html">微风网络 Breezenet</a>
+
+        <div class="node-map-box">
+          <svg class="node-map-svg" viewBox="0 0 420 215" role="img" aria-label="中国大陆 BGP 入口至香港、台湾、日本、韩国、新加坡、美国与欧洲节点路由示意地图">
+            <defs>
+              <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#34d399"/>
+                <stop offset="100%" stop-color="#38bdf8"/>
+              </linearGradient>
+            </defs>
+            <!-- Subtle Grid -->
+            <line class="map-grid-line" x1="0" y1="54" x2="420" y2="54"/>
+            <line class="map-grid-line" x1="0" y1="108" x2="420" y2="108"/>
+            <line class="map-grid-line" x1="0" y1="162" x2="420" y2="162"/>
+            <line class="map-grid-line" x1="105" y1="0" x2="105" y2="215"/>
+            <line class="map-grid-line" x1="210" y1="0" x2="210" y2="215"/>
+            <line class="map-grid-line" x1="315" y1="0" x2="315" y2="215"/>
+
+            <!-- Stylized Continents -->
+            <!-- North America -->
+            <path class="map-land" d="M22,38 L66,28 L108,36 L118,58 L98,84 L82,98 L68,108 L54,96 L38,76 L24,56 Z"/>
+            <!-- South America -->
+            <path class="map-land" d="M84,116 L108,124 L120,152 L104,192 L88,186 L78,148 Z"/>
+            <!-- Europe -->
+            <path class="map-land" d="M180,36 L224,28 L236,52 L218,74 L186,72 L176,54 Z"/>
+            <!-- Africa -->
+            <path class="map-land" d="M182,82 L222,82 L238,118 L220,166 L196,162 L178,118 Z"/>
+            <!-- Asia / China / East Asia -->
+            <path class="map-land" d="M236,36 L332,32 L352,58 L338,94 L308,116 L282,118 L254,98 L234,74 Z"/>
+            <!-- Oceania -->
+            <path class="map-land" d="M318,144 L362,140 L372,174 L334,180 L316,162 Z"/>
+
+            <!-- IEPL / BGP Routing Arcs from CN Entry (296, 86) -->
+            <path class="map-arc" d="M296,86 Q298,100 299,105"/> <!-- HK -->
+            <path class="map-arc" d="M296,86 Q312,92 316,98"/>  <!-- TW -->
+            <path class="map-arc" d="M296,86 Q320,76 326,78"/>  <!-- KR -->
+            <path class="map-arc" d="M296,86 Q334,68 346,78"/>  <!-- JP -->
+            <path class="map-arc" d="M296,86 Q290,118 294,132"/> <!-- SG -->
+            <path class="map-arc" d="M296,86 Q360,34 405,64"/>  <!-- Pacific to US West -->
+            <path class="map-arc" d="M4,66 Q30,70 52,72"/>     <!-- US West Entry -->
+            <path class="map-arc" d="M296,86 Q248,44 202,52"/>  <!-- EU -->
+
+            <!-- Origin: CN BGP -->
+            <g class="map-node is-origin">
+              <circle class="map-pulse" cx="296" cy="86" r="5" style="stroke:#34d399;"/>
+              <circle class="dot" cx="296" cy="86" r="4"/>
+              <text x="260" y="82">CN 入口</text>
+            </g>
+
+            <!-- HK -->
+            <g class="map-node is-active" data-region="hk">
+              <circle class="map-pulse" cx="299" cy="105" r="4"/>
+              <circle class="dot" cx="299" cy="105" r="4.2"/>
+              <text x="275" y="116">HK</text>
+            </g>
+            <!-- TW -->
+            <g class="map-node" data-region="tw">
+              <circle class="dot" cx="316" cy="98" r="3.6"/>
+              <text x="322" y="101">TW</text>
+            </g>
+            <!-- KR -->
+            <g class="map-node" data-region="kr">
+              <circle class="dot" cx="326" cy="78" r="3.6"/>
+              <text x="321" y="70">KR</text>
+            </g>
+            <!-- JP -->
+            <g class="map-node" data-region="jp">
+              <circle class="map-pulse" cx="346" cy="78" r="4"/>
+              <circle class="dot" cx="346" cy="78" r="4"/>
+              <text x="353" y="81">JP</text>
+            </g>
+            <!-- SG -->
+            <g class="map-node" data-region="sg">
+              <circle class="dot" cx="294" cy="132" r="3.8"/>
+              <text x="274" y="144">SG</text>
+            </g>
+            <!-- US -->
+            <g class="map-node" data-region="us">
+              <circle class="map-pulse" cx="52" cy="72" r="4"/>
+              <circle class="dot" cx="52" cy="72" r="4.2"/>
+              <text x="59" y="75">US</text>
+            </g>
+            <!-- EU -->
+            <g class="map-node" data-region="eu">
+              <circle class="dot" cx="202" cy="52" r="4"/>
+              <text x="172" y="45">EU 英/德</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="map-region-pills" role="group" aria-label="切换节点区域详情">
+          <button type="button" class="map-pill is-active" data-region="hk">香港 HK</button>
+          <button type="button" class="map-pill" data-region="jp">日本 JP</button>
+          <button type="button" class="map-pill" data-region="sg">新加坡 SG</button>
+          <button type="button" class="map-pill" data-region="tw">台湾 TW</button>
+          <button type="button" class="map-pill" data-region="kr">韩国 KR</button>
+          <button type="button" class="map-pill" data-region="us">美国 US</button>
+          <button type="button" class="map-pill" data-region="eu">欧洲 EU</button>
+        </div>
+
+        <div class="map-readout">
+          <strong data-map-title>香港 HK · 14/14 品牌全覆盖（参考延迟 10–22 ms）</strong>
+          <span data-map-desc>IEPL/IPLC 主力低延迟入口，适合日常高速浏览与涉外办公。</span>
+          <div style="margin-top:0.35rem;">
+            <a data-map-link href="recommend/stable/index.html">查看稳定节点推荐 →</a>
           </div>
-          <div class="spotlight-price"><strong>¥8/月起</strong><span>200GB · 券 weifeng90</span></div>
         </div>
-        <div class="spotlight-item">
-          <div>
-            <span class="spotlight-tag">#2 均衡专线 · VLESS/SS</span>
-            <a class="spotlight-name" href="review/muguang/index.html">暮光网络</a>
-          </div>
-          <div class="spotlight-price"><strong>¥20/月起</strong><span>120GB · 含德国节点</span></div>
-        </div>
-        <div class="spotlight-item">
-          <div>
-            <span class="spotlight-tag">#3 大流量月付 · 6 台并发</span>
-            <a class="spotlight-name" href="review/feimaoyun/index.html">飞猫云</a>
-          </div>
-          <div class="spotlight-price"><strong>¥16/月起</strong><span>350GB · 券 flycat888</span></div>
-        </div>
-        <div class="spotlight-item">
-          <div>
-            <span class="spotlight-tag">超低试错 / 按量备用</span>
-            <a class="spotlight-name" href="review/feiv/index.html">飞V（含 ¥29/200GB 按量）</a>
-          </div>
-          <div class="spotlight-price"><strong>¥4.9/月起</strong><span>100GB · 不限时可选</span></div>
-        </div>
-        <div class="spotlight-item">
-          <div>
-            <span class="spotlight-tag">8 台高并发 · IEPL + Hy2</span>
-            <a class="spotlight-name" href="review/yinxingren/index.html">隐形人</a>
-          </div>
-          <div class="spotlight-price"><strong>¥24/月起</strong><span>144GB · 券 yxr888</span></div>
-        </div>
+
         <div style="margin-top:0.85rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
           <a class="btn btn-primary btn-sm" href="compare/index.html" style="flex:1;">同屏横向对比</a>
           <a class="btn btn-hero-outline btn-sm" href="airport/index.html">全部 14 家档案</a>
