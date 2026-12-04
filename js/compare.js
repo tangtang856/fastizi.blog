@@ -8,7 +8,7 @@
   var statusEl = document.getElementById("compare-status");
   if (!container || !selectEl || !addBtn || !data.length) return;
 
-  var selectedIds = ["just-my-socks", "qingyunti", "wgetcloud"];
+  var selectedIds = ["breezenet", "yinxingren", "feiv"];
 
   function getAirport(id) {
     for (var i = 0; i < data.length; i++) {
@@ -70,12 +70,14 @@
       { label: "流媒体支持", fn: function (a) { return escapeHtml(a.streamingSupport.join("；")); } },
       { label: "主要优点", fn: function (a) { return "<ul><li>" + a.advantages.map(escapeHtml).join("</li><li>") + "</li></ul>"; } },
       { label: "缺点与注意", fn: function (a) { return "<ul><li>" + a.disadvantages.map(escapeHtml).join("</li><li>") + "</li></ul>"; } },
+      { label: "优惠码", fn: function (a) { return a.promoCode ? "<code>" + escapeHtml(a.promoCode) + "</code>" : "暂无"; } },
       { label: "资料核验状态", fn: function (a) { return escapeHtml(a.statusLabel) + "<br><small>核验日期：" + escapeHtml(a.lastVerified) + "</small>"; } },
       {
         label: "详细页面",
         fn: function (a) {
-          return '<a class="btn btn-primary btn-sm" href="../review/' + encodeURIComponent(a.slug) + '/index.html">查看评测</a> ' +
-            '<a class="btn btn-secondary btn-sm" href="../airport/' + encodeURIComponent(a.slug) + '/index.html">参数档案</a>';
+          return '<a class="btn btn-primary btn-sm" href="' + escapeHtml(a.affiliateUrl) + '" target="_blank" rel="nofollow sponsored noopener noreferrer">前往官网</a> ' +
+            '<a class="btn btn-secondary btn-sm" href="../review/' + encodeURIComponent(a.slug) + '/index.html">评测</a> ' +
+            '<a class="btn btn-secondary btn-sm" href="../airport/' + encodeURIComponent(a.slug) + '/index.html">参数</a>';
         }
       }
     ];
@@ -127,7 +129,7 @@
 
   if (resetBtn) {
     resetBtn.addEventListener("click", function () {
-      selectedIds = ["just-my-socks", "qingyunti", "wgetcloud"];
+      selectedIds = ["breezenet", "yinxingren", "feiv"];
       render();
     });
   }

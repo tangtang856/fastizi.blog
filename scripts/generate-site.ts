@@ -41,6 +41,11 @@ interface GeneratedPage {
 }
 
 function main(): void {
+  // 清理旧品牌的机场档案与评测目录，确保仅保留当前 src/data/airports.ts 中的品牌
+  for (const dir of ["airport", "review"]) {
+    fs.rmSync(path.join(ROOT, dir), { recursive: true, force: true });
+  }
+
   const allPages: GeneratedPage[] = [
     buildHomePage(),
     ...buildRecommendPages(),
@@ -63,6 +68,8 @@ function main(): void {
       id: a.id,
       name: a.name,
       slug: a.slug,
+      affiliateUrl: a.affiliateUrl,
+      promoCode: a.promoCode || "",
       lineType: a.lineType,
       startingPriceText: formatStartingPrice(a),
       representativeTraffic: getRepresentativeTraffic(a),

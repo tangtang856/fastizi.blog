@@ -32,7 +32,7 @@
 
     if (!matches.length) {
       resultsEl.innerHTML =
-        '<div class="empty-state"><p><strong>未找到匹配内容</strong></p><p class="section-subtitle">请尝试更换关键词，例如“机场推荐”、“性价比”、“IPLC”、“Clash”或“Just My Socks”。</p></div>';
+        '<div class="empty-state"><p><strong>未找到匹配内容</strong></p><p class="section-subtitle">请尝试更换关键词，例如“机场推荐”、“性价比”、“IPLC”、“Clash”、“微风网络”或“隐形人”。</p></div>';
       return;
     }
 

@@ -121,84 +121,228 @@ window.FASTIZI_SEARCH_INDEX = [
     "relPath": "review/index.html"
   },
   {
-    "title": "Just My Socks资料库：全系套餐价格、流量与线路参数",
-    "description": "Just My Socks 结构化参数档案：包含各套餐周期、每 GB 成本核算、协议列表、支付方式与公开来源记录。",
-    "keywords": "Just My Socks套餐,Just My Socks价格,Just My Socks参数",
+    "title": "微风网络 Breezenet资料库：全系套餐价格、流量与线路参数",
+    "description": "微风网络 Breezenet 结构化参数档案：包含各套餐周期、每 GB 成本核算、协议列表、支付方式与公开来源记录。",
+    "keywords": "微风网络 Breezenet套餐,微风网络 Breezenet价格,微风网络 Breezenet参数",
     "category": "airport",
     "categoryLabel": "机场档案",
-    "relPath": "airport/just-my-socks/index.html"
+    "relPath": "airport/breezenet/index.html"
   },
   {
-    "title": "Just My Socks深度评测：套餐价格、线路解析与优缺点核验",
-    "description": "Just My Socks 独立评测报告：梳理官方公开套餐、每 GB 成本、协议客户端支持、AI 与流媒体解锁声明及购买前注意事项。",
-    "keywords": "Just My Socks评测,Just My Socks怎么样,Just My Socks机场",
+    "title": "微风网络 Breezenet深度评测：套餐价格、线路解析与优缺点核验",
+    "description": "微风网络 Breezenet 独立评测报告：梳理官方公开套餐、每 GB 成本、协议客户端支持、AI 与流媒体解锁声明及购买前注意事项。",
+    "keywords": "微风网络 Breezenet评测,微风网络 Breezenet怎么样,微风网络 Breezenet机场",
     "category": "review",
     "categoryLabel": "独立评测",
-    "relPath": "review/just-my-socks/index.html"
+    "relPath": "review/breezenet/index.html"
   },
   {
-    "title": "WgetCloud资料库：全系套餐价格、流量与线路参数",
-    "description": "WgetCloud 结构化参数档案：包含各套餐周期、每 GB 成本核算、协议列表、支付方式与公开来源记录。",
-    "keywords": "WgetCloud套餐,WgetCloud价格,WgetCloud参数",
+    "title": "隐形人资料库：全系套餐价格、流量与线路参数",
+    "description": "隐形人 结构化参数档案：包含各套餐周期、每 GB 成本核算、协议列表、支付方式与公开来源记录。",
+    "keywords": "隐形人套餐,隐形人价格,隐形人参数",
     "category": "airport",
     "categoryLabel": "机场档案",
-    "relPath": "airport/wgetcloud/index.html"
+    "relPath": "airport/yinxingren/index.html"
   },
   {
-    "title": "WgetCloud深度评测：套餐价格、线路解析与优缺点核验",
-    "description": "WgetCloud 独立评测报告：梳理官方公开套餐、每 GB 成本、协议客户端支持、AI 与流媒体解锁声明及购买前注意事项。",
-    "keywords": "WgetCloud评测,WgetCloud怎么样,WgetCloud机场",
+    "title": "隐形人深度评测：套餐价格、线路解析与优缺点核验",
+    "description": "隐形人 独立评测报告：梳理官方公开套餐、每 GB 成本、协议客户端支持、AI 与流媒体解锁声明及购买前注意事项。",
+    "keywords": "隐形人评测,隐形人怎么样,隐形人机场",
     "category": "review",
     "categoryLabel": "独立评测",
-    "relPath": "review/wgetcloud/index.html"
+    "relPath": "review/yinxingren/index.html"
   },
   {
-    "title": "TAG 机场资料库：全系套餐价格、流量与线路参数",
-    "description": "TAG 机场 结构化参数档案：包含各套餐周期、每 GB 成本核算、协议列表、支付方式与公开来源记录。",
-    "keywords": "TAG 机场套餐,TAG 机场价格,TAG 机场参数",
+    "title": "闪跃 FlashLeap资料库：全系套餐价格、流量与线路参数",
+    "description": "闪跃 FlashLeap 结构化参数档案：包含各套餐周期、每 GB 成本核算、协议列表、支付方式与公开来源记录。",
+    "keywords": "闪跃 FlashLeap套餐,闪跃 FlashLeap价格,闪跃 FlashLeap参数",
     "category": "airport",
     "categoryLabel": "机场档案",
-    "relPath": "airport/tag-internet/index.html"
+    "relPath": "airport/flashleap/index.html"
   },
   {
-    "title": "TAG 机场深度评测：套餐价格、线路解析与优缺点核验",
-    "description": "TAG 机场 独立评测报告：梳理官方公开套餐、每 GB 成本、协议客户端支持、AI 与流媒体解锁声明及购买前注意事项。",
-    "keywords": "TAG 机场评测,TAG 机场怎么样,TAG 机场机场",
+    "title": "闪跃 FlashLeap深度评测：套餐价格、线路解析与优缺点核验",
+    "description": "闪跃 FlashLeap 独立评测报告：梳理官方公开套餐、每 GB 成本、协议客户端支持、AI 与流媒体解锁声明及购买前注意事项。",
+    "keywords": "闪跃 FlashLeap评测,闪跃 FlashLeap怎么样,闪跃 FlashLeap机场",
     "category": "review",
     "categoryLabel": "独立评测",
-    "relPath": "review/tag-internet/index.html"
+    "relPath": "review/flashleap/index.html"
   },
   {
-    "title": "青云梯资料库：全系套餐价格、流量与线路参数",
-    "description": "青云梯 结构化参数档案：包含各套餐周期、每 GB 成本核算、协议列表、支付方式与公开来源记录。",
-    "keywords": "青云梯套餐,青云梯价格,青云梯参数",
+    "title": "飞猫云资料库：全系套餐价格、流量与线路参数",
+    "description": "飞猫云 结构化参数档案：包含各套餐周期、每 GB 成本核算、协议列表、支付方式与公开来源记录。",
+    "keywords": "飞猫云套餐,飞猫云价格,飞猫云参数",
     "category": "airport",
     "categoryLabel": "机场档案",
-    "relPath": "airport/qingyunti/index.html"
+    "relPath": "airport/feimaoyun/index.html"
   },
   {
-    "title": "青云梯深度评测：套餐价格、线路解析与优缺点核验",
-    "description": "青云梯 独立评测报告：梳理官方公开套餐、每 GB 成本、协议客户端支持、AI 与流媒体解锁声明及购买前注意事项。",
-    "keywords": "青云梯评测,青云梯怎么样,青云梯机场",
+    "title": "飞猫云深度评测：套餐价格、线路解析与优缺点核验",
+    "description": "飞猫云 独立评测报告：梳理官方公开套餐、每 GB 成本、协议客户端支持、AI 与流媒体解锁声明及购买前注意事项。",
+    "keywords": "飞猫云评测,飞猫云怎么样,飞猫云机场",
     "category": "review",
     "categoryLabel": "独立评测",
-    "relPath": "review/qingyunti/index.html"
+    "relPath": "review/feimaoyun/index.html"
   },
   {
-    "title": "Gatern资料库：全系套餐价格、流量与线路参数",
-    "description": "Gatern 结构化参数档案：包含各套餐周期、每 GB 成本核算、协议列表、支付方式与公开来源记录。",
-    "keywords": "Gatern套餐,Gatern价格,Gatern参数",
+    "title": "暮光网络资料库：全系套餐价格、流量与线路参数",
+    "description": "暮光网络 结构化参数档案：包含各套餐周期、每 GB 成本核算、协议列表、支付方式与公开来源记录。",
+    "keywords": "暮光网络套餐,暮光网络价格,暮光网络参数",
     "category": "airport",
     "categoryLabel": "机场档案",
-    "relPath": "airport/gatern/index.html"
+    "relPath": "airport/muguang/index.html"
   },
   {
-    "title": "Gatern深度评测：套餐价格、线路解析与优缺点核验",
-    "description": "Gatern 独立评测报告：梳理官方公开套餐、每 GB 成本、协议客户端支持、AI 与流媒体解锁声明及购买前注意事项。",
-    "keywords": "Gatern评测,Gatern怎么样,Gatern机场",
+    "title": "暮光网络深度评测：套餐价格、线路解析与优缺点核验",
+    "description": "暮光网络 独立评测报告：梳理官方公开套餐、每 GB 成本、协议客户端支持、AI 与流媒体解锁声明及购买前注意事项。",
+    "keywords": "暮光网络评测,暮光网络怎么样,暮光网络机场",
     "category": "review",
     "categoryLabel": "独立评测",
-    "relPath": "review/gatern/index.html"
+    "relPath": "review/muguang/index.html"
+  },
+  {
+    "title": "无忧资料库：全系套餐价格、流量与线路参数",
+    "description": "无忧 结构化参数档案：包含各套餐周期、每 GB 成本核算、协议列表、支付方式与公开来源记录。",
+    "keywords": "无忧套餐,无忧价格,无忧参数",
+    "category": "airport",
+    "categoryLabel": "机场档案",
+    "relPath": "airport/wuyou/index.html"
+  },
+  {
+    "title": "无忧深度评测：套餐价格、线路解析与优缺点核验",
+    "description": "无忧 独立评测报告：梳理官方公开套餐、每 GB 成本、协议客户端支持、AI 与流媒体解锁声明及购买前注意事项。",
+    "keywords": "无忧评测,无忧怎么样,无忧机场",
+    "category": "review",
+    "categoryLabel": "独立评测",
+    "relPath": "review/wuyou/index.html"
+  },
+  {
+    "title": "灵猫资料库：全系套餐价格、流量与线路参数",
+    "description": "灵猫 结构化参数档案：包含各套餐周期、每 GB 成本核算、协议列表、支付方式与公开来源记录。",
+    "keywords": "灵猫套餐,灵猫价格,灵猫参数",
+    "category": "airport",
+    "categoryLabel": "机场档案",
+    "relPath": "airport/lingmao/index.html"
+  },
+  {
+    "title": "灵猫深度评测：套餐价格、线路解析与优缺点核验",
+    "description": "灵猫 独立评测报告：梳理官方公开套餐、每 GB 成本、协议客户端支持、AI 与流媒体解锁声明及购买前注意事项。",
+    "keywords": "灵猫评测,灵猫怎么样,灵猫机场",
+    "category": "review",
+    "categoryLabel": "独立评测",
+    "relPath": "review/lingmao/index.html"
+  },
+  {
+    "title": "跨界资料库：全系套餐价格、流量与线路参数",
+    "description": "跨界 结构化参数档案：包含各套餐周期、每 GB 成本核算、协议列表、支付方式与公开来源记录。",
+    "keywords": "跨界套餐,跨界价格,跨界参数",
+    "category": "airport",
+    "categoryLabel": "机场档案",
+    "relPath": "airport/kuajiecloud/index.html"
+  },
+  {
+    "title": "跨界深度评测：套餐价格、线路解析与优缺点核验",
+    "description": "跨界 独立评测报告：梳理官方公开套餐、每 GB 成本、协议客户端支持、AI 与流媒体解锁声明及购买前注意事项。",
+    "keywords": "跨界评测,跨界怎么样,跨界机场",
+    "category": "review",
+    "categoryLabel": "独立评测",
+    "relPath": "review/kuajiecloud/index.html"
+  },
+  {
+    "title": "飞V资料库：全系套餐价格、流量与线路参数",
+    "description": "飞V 结构化参数档案：包含各套餐周期、每 GB 成本核算、协议列表、支付方式与公开来源记录。",
+    "keywords": "飞V套餐,飞V价格,飞V参数",
+    "category": "airport",
+    "categoryLabel": "机场档案",
+    "relPath": "airport/feiv/index.html"
+  },
+  {
+    "title": "飞V深度评测：套餐价格、线路解析与优缺点核验",
+    "description": "飞V 独立评测报告：梳理官方公开套餐、每 GB 成本、协议客户端支持、AI 与流媒体解锁声明及购买前注意事项。",
+    "keywords": "飞V评测,飞V怎么样,飞V机场",
+    "category": "review",
+    "categoryLabel": "独立评测",
+    "relPath": "review/feiv/index.html"
+  },
+  {
+    "title": "萤火虫（Firefly）资料库：全系套餐价格、流量与线路参数",
+    "description": "萤火虫（Firefly） 结构化参数档案：包含各套餐周期、每 GB 成本核算、协议列表、支付方式与公开来源记录。",
+    "keywords": "萤火虫（Firefly）套餐,萤火虫（Firefly）价格,萤火虫（Firefly）参数",
+    "category": "airport",
+    "categoryLabel": "机场档案",
+    "relPath": "airport/firefly/index.html"
+  },
+  {
+    "title": "萤火虫（Firefly）深度评测：套餐价格、线路解析与优缺点核验",
+    "description": "萤火虫（Firefly） 独立评测报告：梳理官方公开套餐、每 GB 成本、协议客户端支持、AI 与流媒体解锁声明及购买前注意事项。",
+    "keywords": "萤火虫（Firefly）评测,萤火虫（Firefly）怎么样,萤火虫（Firefly）机场",
+    "category": "review",
+    "categoryLabel": "独立评测",
+    "relPath": "review/firefly/index.html"
+  },
+  {
+    "title": "梯子云 LadderCloud资料库：全系套餐价格、流量与线路参数",
+    "description": "梯子云 LadderCloud 结构化参数档案：包含各套餐周期、每 GB 成本核算、协议列表、支付方式与公开来源记录。",
+    "keywords": "梯子云 LadderCloud套餐,梯子云 LadderCloud价格,梯子云 LadderCloud参数",
+    "category": "airport",
+    "categoryLabel": "机场档案",
+    "relPath": "airport/laddercloud/index.html"
+  },
+  {
+    "title": "梯子云 LadderCloud深度评测：套餐价格、线路解析与优缺点核验",
+    "description": "梯子云 LadderCloud 独立评测报告：梳理官方公开套餐、每 GB 成本、协议客户端支持、AI 与流媒体解锁声明及购买前注意事项。",
+    "keywords": "梯子云 LadderCloud评测,梯子云 LadderCloud怎么样,梯子云 LadderCloud机场",
+    "category": "review",
+    "categoryLabel": "独立评测",
+    "relPath": "review/laddercloud/index.html"
+  },
+  {
+    "title": "浪网 WaveNet资料库：全系套餐价格、流量与线路参数",
+    "description": "浪网 WaveNet 结构化参数档案：包含各套餐周期、每 GB 成本核算、协议列表、支付方式与公开来源记录。",
+    "keywords": "浪网 WaveNet套餐,浪网 WaveNet价格,浪网 WaveNet参数",
+    "category": "airport",
+    "categoryLabel": "机场档案",
+    "relPath": "airport/wavenet/index.html"
+  },
+  {
+    "title": "浪网 WaveNet深度评测：套餐价格、线路解析与优缺点核验",
+    "description": "浪网 WaveNet 独立评测报告：梳理官方公开套餐、每 GB 成本、协议客户端支持、AI 与流媒体解锁声明及购买前注意事项。",
+    "keywords": "浪网 WaveNet评测,浪网 WaveNet怎么样,浪网 WaveNet机场",
+    "category": "review",
+    "categoryLabel": "独立评测",
+    "relPath": "review/wavenet/index.html"
+  },
+  {
+    "title": "灵动云资料库：全系套餐价格、流量与线路参数",
+    "description": "灵动云 结构化参数档案：包含各套餐周期、每 GB 成本核算、协议列表、支付方式与公开来源记录。",
+    "keywords": "灵动云套餐,灵动云价格,灵动云参数",
+    "category": "airport",
+    "categoryLabel": "机场档案",
+    "relPath": "airport/lingdongcloud/index.html"
+  },
+  {
+    "title": "灵动云深度评测：套餐价格、线路解析与优缺点核验",
+    "description": "灵动云 独立评测报告：梳理官方公开套餐、每 GB 成本、协议客户端支持、AI 与流媒体解锁声明及购买前注意事项。",
+    "keywords": "灵动云评测,灵动云怎么样,灵动云机场",
+    "category": "review",
+    "categoryLabel": "独立评测",
+    "relPath": "review/lingdongcloud/index.html"
+  },
+  {
+    "title": "全球云资料库：全系套餐价格、流量与线路参数",
+    "description": "全球云 结构化参数档案：包含各套餐周期、每 GB 成本核算、协议列表、支付方式与公开来源记录。",
+    "keywords": "全球云套餐,全球云价格,全球云参数",
+    "category": "airport",
+    "categoryLabel": "机场档案",
+    "relPath": "airport/quanqiuyun/index.html"
+  },
+  {
+    "title": "全球云深度评测：套餐价格、线路解析与优缺点核验",
+    "description": "全球云 独立评测报告：梳理官方公开套餐、每 GB 成本、协议客户端支持、AI 与流媒体解锁声明及购买前注意事项。",
+    "keywords": "全球云评测,全球云怎么样,全球云机场",
+    "category": "review",
+    "categoryLabel": "独立评测",
+    "relPath": "review/quanqiuyun/index.html"
   },
   {
     "title": "机场横向对比工具：价格、每GB成本、协议与解锁一屏比较",

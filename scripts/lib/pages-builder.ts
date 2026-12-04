@@ -560,7 +560,7 @@ export function buildRankingPages() {
         <h1>机场综合排行榜（基于公开可核验维度）</h1>
         <p class="section-subtitle">更新时间：${TODAY} · 数据来源：各品牌公开套餐资料与编辑核对记录</p>
         <div class="callout" style="margin-top:1rem;">
-          <strong>快速结论：</strong>在当前建档的 5 家品牌中，<strong>青云梯（88 分）</strong>以月付门槛友好、IPLC 专线与不限设备策略位居综合参考前列；<strong>Just My Socks（86 分）</strong>凭借搬瓦工官方运营与自动换 IP 机制成为长期保底优选；<strong>TAG 机场（87 分）</strong>在多国冷门节点与原生 IP 覆盖上表现突出。
+          <strong>快速结论：</strong>在当前建档的 14 家品牌中，<strong>隐形人（${getOverallScore(AIRPORTS.find(x => x.id === "yinxingren")!)} 分）</strong>以 IEPL 纯专线、5–8 台并发与多协议覆盖居前；<strong>微风网络 Breezenet（${getOverallScore(AIRPORTS.find(x => x.id === "breezenet")!)} 分）</strong>以 ¥8/月起 200GB 在性价比与综合公开维度表现亮眼；<strong>闪跃 FlashLeap</strong> 与 <strong>飞猫云</strong> 并列主流优选。
         </div>
 
         <h2>公开排名依据（满分 100 分，不含测速分）</h2>
@@ -698,20 +698,26 @@ export function buildRankingPages() {
         }))
     );
 
+    const excludedOneTime = AIRPORTS.flatMap((a) =>
+      a.plans
+        .filter((p) => p.cycle === "one-time")
+        .map((p) => ({ airport: a, plan: p }))
+    );
+
     const bodyHtml = `
     <section class="section">
       <div class="container">
         <h1>性价比机场排行榜：每 GB 成本透明核算</h1>
-        <p class="section-subtitle">更新时间：${TODAY} · 汇率参考换算：1 USD ≈ ${USD_TO_CNY_REF} CNY</p>
+        <p class="section-subtitle">更新时间：${TODAY} · 全部建档品牌均以人民币计费</p>
         <div class="callout" style="margin-top:1rem;">
-          <strong>快速结论：</strong>仅对比已核实公开参数的<strong>月付套餐</strong>时，<strong>Just My Socks LA 1000（约 ¥0.072/GB）</strong>与 <strong>LA 500（约 ¥0.085/GB）</strong>因大流量配额在单位流量成本上最低；人民币直付的 IPLC 专线中，<strong>青云梯 VIP 3/VIP 4（¥0.142–¥0.150/GB）</strong>与 <strong>VIP 1（¥0.167/GB）</strong>月付门槛更友好。
+          <strong>快速结论：</strong>仅对比已核实的<strong>纯月付套餐</strong>时，<strong>微风网络 Breezenet 微风进阶版（¥0.036/GB）</strong>、<strong>微风入门版（¥0.040/GB）</strong>、<strong>飞猫云 畅享月付版（¥0.046/GB）</strong>与 <strong>飞V 轻量入门版（¥0.049/GB）</strong>单位流量成本最低；年付折算与不限时流量包已分别单列。
         </div>
 
         <h2>排名依据与核算规则</h2>
         <ul>
-          <li><strong>计算公式：</strong>每 GB 单价 = 月付金额（人民币折算） ÷（套餐流量 ÷ 节点流量倍率）。</li>
-          <li><strong>月付与年付严格区分：</strong>主榜仅纳入<strong>已核实的纯月付套餐</strong>，避免年付折价掩盖资金沉淀风险。</li>
-          <li><strong>不限时套餐不参与月付排序：</strong>按量不限时流量包与待核实品牌（如 Gatern 当前部分档位尚未完全核实）均单列说明，不进入自动排名。</li>
+          <li><strong>计算公式：</strong>每 GB 单价 = 月付金额 ÷（套餐流量 ÷ 节点流量倍率）。</li>
+          <li><strong>月付与年付严格区分：</strong>主榜仅纳入<strong>已核实的纯月付套餐</strong>（飞猫云与萤火虫的“特惠年付折算”单列于下方长周期参考表），避免年付折价掩盖资金沉淀风险。</li>
+          <li><strong>不限时套餐不参与月付排序：</strong>按量不限时流量包（如飞V不限时海量版）单列展示，不进入自动月付排名。</li>
         </ul>
 
         <h2 style="margin-top:1.5rem;">月付性价比排行榜（按每 GB 单价由低到高）</h2>
@@ -778,8 +784,38 @@ export function buildRankingPages() {
           </table>
         </div>
 
+        <h2 style="margin-top:1.75rem;">不限时按量流量包（独立单列，不参与月付排名）</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>品牌与套餐</th>
+                <th>计费类型</th>
+                <th>买断价格</th>
+                <th>总流量配额</th>
+                <th>设备并发</th>
+                <th>适用说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${excludedOneTime
+                .map(
+                  (item) => `<tr>
+                <td><a href="${prefix}review/${item.airport.slug}/index.html">${escapeHtml(item.airport.name)}</a> · ${escapeHtml(item.plan.name)}</td>
+                <td>不限时按量</td>
+                <td>${escapeHtml(formatPrice(item.plan))}</td>
+                <td>${item.plan.trafficGB} GB（永久不清零）</td>
+                <td>${escapeHtml(item.plan.deviceLimit)}</td>
+                <td>${escapeHtml(item.plan.note || item.plan.bandwidthNote)}</td>
+              </tr>`
+                )
+                .join("\n")}
+            </tbody>
+          </table>
+        </div>
+
         <div class="callout callout-warn" style="margin-top:1.5rem;">
-          <strong>未参与自动排序说明：</strong>Gatern 的“Nano 纳米版”及“按量不限时流量包”目前标注为 <code>unverified</code>（尚未核实实时定价与细则），依据本站编辑规范不纳入自动性价比排行；如需了解详情可访问 <a href="${prefix}airport/gatern/index.html">Gatern 资料档案</a>。
+          <strong>周期区分提示：</strong>飞猫云（特惠年付折算 ¥84/年）与萤火虫（特惠年付折算 ¥96/年）均为年付口径，飞V 不限时海量版为一次性流量包，均不与纯月付主榜混排；且所有站外测速指标在未经本站独立实测前仍统一标注为<code>尚未核实</code>。
         </div>
       </div>
     </section>`;
@@ -840,7 +876,7 @@ export function buildRankingPages() {
         <h1>低预算机场起步价格排行榜</h1>
         <p class="section-subtitle">更新时间：${TODAY} · 仅比较已核实的月付入门门槛</p>
         <div class="callout" style="margin-top:1rem;">
-          <strong>快速结论：</strong>青云梯 VIP 1 以 <strong>¥25/月</strong>提供 150GB IPLC 专线与不限设备策略，是目前建档品牌中人民币月付门槛最低的已核实选项；Just My Socks LA 500 折合人民币约 <strong>¥42.6/月</strong>但含 500GB 大流量。
+          <strong>快速结论：</strong><strong>飞V 轻量入门版（¥4.9/月，100GB）</strong>与 <strong>微风网络 Breezenet 微风入门版（¥8/月，200GB）</strong>是当前纯月付门槛最低的两款产品；16–20 元区间还有飞猫云、萤火虫（Firefly）、无忧、暮光网络、跨界、灵动云与全球云可选。
         </div>
         <h2>低预算月付门槛对比表</h2>
         <div class="table-wrap">
@@ -915,7 +951,7 @@ export function buildRankingPages() {
         <h1>稳定性导向机场参考排行榜</h1>
         <p class="section-subtitle">更新时间：${TODAY} · 声明：不包含未经验证的晚高峰实时测速数值</p>
         <div class="callout" style="margin-top:1rem;">
-          <strong>快速结论：</strong>稳定性取决于“服务商续存概率 + 跨境链路抗干扰能力”。搬瓦工官方背书的 Just My Socks、采用单组限员管理的 WgetCloud 与多国 IEPL 专线的 TAG 机场在架构设计分项中并列靠前。
+          <strong>快速结论：</strong>稳定性取决于“线路冗余架构 + 跨境过境机制”。<strong>隐形人（IEPL 纯专线）</strong>、<strong>闪跃 FlashLeap（IPLC 纯专线）</strong>、<strong>灵猫（IPLC）</strong>与 <strong>跨界（全专线架构）</strong>在公开线路架构分项中表现突出。
         </div>
         <h2>稳定性维度对比表</h2>
         <div class="table-wrap">
@@ -1062,10 +1098,16 @@ export function buildAirportAndReviewPages() {
           <div class="card-meta" style="margin-bottom:0.5rem;">
             ${formatStatusBadge(airport.testStatus)}
             <span class="badge badge-neutral">最近核验：${escapeHtml(airport.lastVerified || TODAY)}</span>
+            ${airport.promoCode ? `<span class="badge badge-success">专属优惠码：${escapeHtml(airport.promoCode)}</span>` : ""}
           </div>
           <h1>${escapeHtml(airport.name)} 资料档案与套餐参数</h1>
           <p class="hero-lead">${escapeHtml(airport.description)}</p>
-          <p>如需阅读优缺点深度分析与购买前建议，请前往 <a href="${prefix}review/${airport.slug}/index.html"><strong>${escapeHtml(airport.name)} 独立评测页</strong></a>；如需与其他品牌同屏对比，请打开 <a href="${prefix}compare/index.html">机场横向对比工具</a>。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="${escapeHtml(airport.affiliateUrl)}" target="_blank" rel="nofollow sponsored noopener noreferrer">前往 ${escapeHtml(airport.name)} 官网</a>
+            <a class="btn btn-secondary" href="${prefix}review/${airport.slug}/index.html">阅读独立评测页</a>
+            <a class="btn btn-secondary" href="${prefix}compare/index.html">加入横向对比</a>
+          </div>
+          <p class="section-subtitle" style="margin-bottom:1.25rem;">推广披露：上述官网直达链接包含推广标识，不会改变本站定价核算或负面注意事项展示。</p>
 
           <h2>核心基础规格</h2>
           <div class="table-wrap">
@@ -1168,11 +1210,12 @@ export function buildAirportAndReviewPages() {
             <div class="card-meta" style="margin-bottom:0.65rem;">
               ${formatStatusBadge(airport.testStatus)}
               <span class="badge badge-neutral">公开结构分 ${getOverallScore(airport)}/100</span>
+              ${airport.promoCode ? `<span class="badge badge-success">优惠码：${escapeHtml(airport.promoCode)}</span>` : ""}
             </div>
             <h1>${escapeHtml(airport.name)} 独立评测与资料核验</h1>
 
             <div class="article-meta">
-              <span><strong>资料性质：</strong>官方公开资料 + 编辑结构化整理</span>
+              <span><strong>资料性质：</strong>公开档案整理</span>
               <span><strong>实测状况：</strong>${escapeHtml(airport.speedBenchmarkStatus)}</span>
               <span><strong>最后核验日期：</strong>${escapeHtml(airport.lastVerified || TODAY)}</span>
             </div>
@@ -1181,12 +1224,18 @@ export function buildAirportAndReviewPages() {
               <strong>一句话结论：</strong>${escapeHtml(oneLineVerdict)}
             </div>
 
+            <div class="hero-actions" style="margin-bottom:1.25rem;">
+              <a class="btn btn-primary" href="${escapeHtml(airport.affiliateUrl)}" target="_blank" rel="nofollow sponsored noopener noreferrer">前往 ${escapeHtml(airport.name)} 官网注册/购买</a>
+              <a class="btn btn-secondary" href="${prefix}airport/${airport.slug}/index.html">查看结构化参数表</a>
+            </div>
+
             <h2 id="intro">一、机场基本介绍</h2>
             <p>${escapeHtml(airport.description)}</p>
             <ul>
-              <li><strong>运营历史参考：</strong>${escapeHtml(airport.foundedYear)}</li>
+              <li><strong>资料来源记录：</strong>${escapeHtml(airport.foundedYear)}</li>
               <li><strong>支付方式：</strong>${escapeHtml(airport.paymentMethods.join("、"))}</li>
-              <li><strong>官方参考入口：</strong>${airport.officialUrl ? `<code>${escapeHtml(airport.officialUrl)}</code>（注意核验防钓鱼镜像）` : "尚未核实"}</li>
+              ${airport.promoCode ? `<li><strong>参考优惠码：</strong><code>${escapeHtml(airport.promoCode)}</code>（请在官方结算页面核验是否可用）</li>` : ""}
+              <li><strong>官网注册入口（含推广链接）：</strong><a href="${escapeHtml(airport.affiliateUrl)}" target="_blank" rel="nofollow sponsored noopener noreferrer">${escapeHtml(airport.affiliateUrl)}</a></li>
             </ul>
 
             <h2 id="plans">二、套餐价格表（含核验区分）</h2>
@@ -1821,7 +1870,7 @@ export function buildTrustAndUtilityPages() {
         <p class="hero-lead">输入关键词即时检索机场评测、选型文章、使用教程与百科词条（本地零延迟运行）。</p>
         <div class="control-bar">
           <label for="search-input" class="sr-only">搜索关键词</label>
-          <input id="search-input" class="input" type="search" placeholder="输入关键词，例如：Just My Socks、性价比、Clash、IPLC、ChatGPT...">
+          <input id="search-input" class="input" type="search" placeholder="输入关键词，例如：微风网络、隐形人、飞V、性价比、Clash、IPLC...">
           <label for="search-category" class="sr-only">按栏目筛选</label>
           <select id="search-category" class="select">
             <option value="all">全部栏目</option>

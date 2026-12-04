@@ -271,10 +271,15 @@ export function renderAirportCard(airport: Airport, prefix: string): string {
   const trafficText = getRepresentativeTraffic(airport);
   const score = getOverallScore(airport);
 
+  const promoBadge = airport.promoCode
+    ? `<span class="badge badge-success">优惠码：${escapeHtml(airport.promoCode)}</span>`
+    : "";
+
   return `<article class="card">
   <div class="card-meta">
     ${formatStatusBadge(airport.testStatus)}
     <span class="badge badge-neutral">公开维度分 ${score}/100</span>
+    ${promoBadge}
   </div>
   <h3 class="card-title"><a href="${prefix}review/${airport.slug}/index.html">${escapeHtml(airport.name)}</a></h3>
   <p>${escapeHtml(airport.description)}</p>
@@ -290,8 +295,9 @@ export function renderAirportCard(airport: Airport, prefix: string): string {
     <div class="cons-box"><strong>注意事项</strong><ul>${airport.cautions.slice(0, 2).map((c) => `<li>${escapeHtml(c)}</li>`).join("")}</ul></div>
   </div>
   <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:auto;padding-top:0.35rem;">
-    <a class="btn btn-primary btn-sm" href="${prefix}review/${airport.slug}/index.html">查看详情评测</a>
-    <a class="btn btn-secondary btn-sm" href="${prefix}airport/${airport.slug}/index.html">套餐资料库</a>
+    <a class="btn btn-primary btn-sm" href="${escapeHtml(airport.affiliateUrl)}" target="_blank" rel="nofollow sponsored noopener noreferrer">前往官网</a>
+    <a class="btn btn-secondary btn-sm" href="${prefix}review/${airport.slug}/index.html">查看评测</a>
+    <a class="btn btn-secondary btn-sm" href="${prefix}airport/${airport.slug}/index.html">套餐资料</a>
   </div>
 </article>`;
 }

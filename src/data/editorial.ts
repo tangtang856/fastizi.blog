@@ -47,7 +47,7 @@ export const RECOMMEND_TOPICS: RecommendTopic[] = [
     intro:
       "低预算选择梯子或 VPN 机场的核心不是只看最低标价，而是同时核对“是否支持月付”、“流量倍率是否为 1x”以及“突发跑路风险”。本专题筛选目前公开资料较透明、适合学生党或轻量日常使用的入门方案。",
     quickConclusion:
-      "结论：低预算用户若希望兼顾 IPLC 专线与月付灵活性，可关注青云梯 VIP 1（¥25/月，150GB）；若流量需求较大且能接受美元结算，Just My Socks LA 500（$5.88/月，500GB）与 LA 1000（$9.88/月，1TB）每 GB 折算单价较低。",
+      "结论：低预算月付用户可优先关注飞V轻量入门版（¥4.9/月，100GB）、微风网络 Breezenet（¥8/月，200GB）与飞猫云畅享月付版（¥16/月，350GB）；预算约 20 元可考虑无忧（¥19/月，100GB IPLC）或萤火虫（Firefly）标准月付版（¥16/月，160GB）。",
     selectionCriteria: [
       "优先选择支持按月购买的套餐，拒绝不经测试直接购入超低价年付套餐。",
       "核对节点是否存在 2x、5x 或 10x 流量倍率，避免实际可用流量缩水。",
@@ -76,7 +76,7 @@ export const RECOMMEND_TOPICS: RecommendTopic[] = [
     intro:
       "对于依赖稳定跨国访问、远程开发、视频会议或敏感时期抗波动能力的用户，公网直连或普通中转往往难以满足要求。IEPL 与 IPLC 内网专线由于过境阶段不走公网拥堵路由，是高端主力机场的核心基础设施。",
     quickConclusion:
-      "结论：看重冷门国家、商宽/家宽原生 IP 可选 TAG 机场；看重单组人数控制与动态防拥挤机制可评估 WgetCloud；看重老牌主机商背书与香港 IPLC 可查看 Just My Socks IPLC 档位。",
+      "结论：看重 IEPL 纯专线与多设备并发可关注隐形人（5–8 台，支持 Hysteria 2）；看重 IPLC 纯专线架构可评估闪跃 FlashLeap 与灵猫；需要高并发或英德欧洲专线节点可考虑浪网 WaveNet 与梯子云 LadderCloud。",
     selectionCriteria: [
       "核实线路是否明确标注 IEPL / IPLC 内网过境或专线加速架构。",
       "关注单组人数管控、在线 IP 并发限制与突发带宽限制策略。",
@@ -126,7 +126,7 @@ export const RECOMMEND_TOPICS: RecommendTopic[] = [
     intro:
       "“稳定”在机场领域包含两层含义：一是服务商自身运营连续性（不易跑路或长期失联），二是网络链路在晚高峰与骨干网波动下的连通率。任何单一机场都无法承诺 100% 永不波动，但合理筛选架构能显著降低断网概率。",
     quickConclusion:
-      "结论：Just My Socks 背靠搬瓦工官方且支持被封自动换 IP，适合作为长期保底选项；WgetCloud 的分组成员上限与 TAG 的多专线架构则侧重高峰期负载控制。建议搭配“1 个主力专线 + 1 个备用机场”。",
+      "结论：隐形人（IEPL 纯专线）、闪跃 FlashLeap（IPLC 纯专线）、灵猫与跨界在专线架构层面完整度较高；入门容灾可搭配飞V提供的 ¥29/200GB 不限时流量包。建议采用“1 个主力专线 + 1 个备用按量/低价月付机场”。",
     selectionCriteria: [
       "优先考察服务商公开运营年限（建议 3 年以上可查记录）及基础设施背景。",
       "确认是否具备多入口 BGP 负载、自动换 IP 或多线热备机制。",
@@ -151,7 +151,7 @@ export const RECOMMEND_TOPICS: RecommendTopic[] = [
     intro:
       "使用 ChatGPT、Claude 或海外 AI 编程工具时，最常见的问题并不是速度慢，而是频繁遭遇 Access Denied、人机验证或账号风控。核心原因在于出口 IP 是否位于支持地区以及 IP 历史污染度。",
     quickConclusion:
-      "结论：使用 AI 服务务必避开受 OpenAI/Anthropic 地域限制的香港节点（除非明确标注 AI 专用中转落地），优先选择日本、新加坡、台湾或美国原生节点。TAG 机场、青云梯与 WgetCloud 的非港节点均在公开资料中声明支持主流 AI 平台。",
+      "结论：使用 AI 服务务必避开受 OpenAI/Anthropic 地域限制的香港节点，优先选择日本、新加坡、台湾或美国节点。微风网络 Breezenet、隐形人、浪网 WaveNet 与暮光网络等在公开档案中均声明支持 ChatGPT 与 Claude 访问。",
     selectionCriteria: [
       "确认机场提供新加坡、日本、美国或台湾等非受限地区节点，切勿长期使用默认香港节点直连 AI。",
       "关注机场是否声明落地 IP 干净度或提供专供 AI 的落地路由。",
@@ -176,7 +176,7 @@ export const RECOMMEND_TOPICS: RecommendTopic[] = [
     intro:
       "流媒体观影对节点的要求集中在两点：一是落地 IP 能否正常解锁目标平台非自制剧（如 Netflix 原生地区库、Disney+、HBO），二是套餐月流量是否足够支撑高清/4K 视频播放消耗。",
     quickConclusion:
-      "结论：重度 4K 追剧用户请重点对比每月流量额度与每 GB 成本；青云梯（150GB–1000GB）与 TAG（250GB–999GB）及 WgetCloud 均在公开资料中声明支持 Netflix 与 Disney+ 解锁，具体单节点实时解锁状态建议结合客户端分流验证。",
+      "结论：重度 4K 追剧用户请重点对比每月流量额度与每 GB 成本；微风网络 Breezenet（200GB–500GB）、飞猫云（350GB）、闪跃 FlashLeap（150GB–360GB）与隐形人（144GB–350GB）均在公开档案中声明支持 Netflix 4K 与 Disney+，具体单节点实时解锁状态建议结合客户端验证。",
     selectionCriteria: [
       "按观影分辨率估算流量：1080P 视频约消耗 1.5–3 GB/小时，4K 视频可达 7–15 GB/小时。",
       "确认服务商是否将高消耗流媒体节点设为多倍倍率（如 2x），以免流量快速耗尽。",
@@ -477,7 +477,7 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
         heading: "一、警惕“高流量低价 + 高倍率节点”",
         paragraphs: [
           "如果某套餐标称每月 500GB、价格 20 元，表面看似每 GB 仅 0.04 元；但如果其主力稳定专线全部设定为 2x 或 5x 倍率，那么实际可用专线流量分别只有 250GB 和 100GB，真实单价立刻翻倍甚至翻五倍。",
-          "例如 Just My Socks LA 套餐中的 10 倍下载专线，如果误用来刷高码率视频，会按实际消耗的 10 倍扣除套餐额度。"
+          "例如部分机场将特殊高速节点或冷门专线设定为 2x 或 5x 倍率，若误用来长期刷 4K 高码率视频，后台会按实际消费的数倍扣除套餐流量。"
         ]
       },
       {
@@ -485,7 +485,7 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
         heading: "二、月付、年付、不限时不能混为一谈",
         paragraphs: [
           "年付套餐通常看起来折合月费便宜 20%–30%，但它将长达 12 个月的运营风险一次性转嫁给了消费者。",
-          "而不限时按量流量包（例如 Gatern 提供的按量包）本质是按 GB 买断长期备用的流量池，不能当作“月付 100GB”参与常规月费性价比排名。"
+          "而不限时按量流量包（例如飞V提供的 ¥29/200GB 不限时流量包）本质是买断长期备用的流量池，不能当作“月付 200GB”参与常规月费性价比排名。"
         ]
       }
     ],
@@ -564,7 +564,7 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
     relatedLinks: [
       { label: "AI 服务专用机场推荐", path: "recommend/ai/index.html" },
       { label: "原生 IP 与广播 IP 区别", path: "glossary/native-ip/index.html" },
-      { label: "TAG 机场独立评测", path: "review/tag-internet/index.html" }
+      { label: "隐形人独立评测", path: "review/yinxingren/index.html" }
     ]
   },
   {
@@ -583,7 +583,7 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
         id: "different-infra",
         heading: "一、主备机场尽量避免同质化架构",
         paragraphs: [
-          "如果主力机场是常见国内某地入口的 IEPL 专线，备用机场最好选择不同入口城市、不同协议（如 Hysteria 2 / Reality 优化直连）或不同上游背景的服务（如搬瓦工直连线路的 Just My Socks），防止同一地域运营商路由故障同时影响两套订阅。"
+          "如果主力机场是 IEPL/IPLC 专线（如隐形人或闪跃 FlashLeap），备用机场最好选择不同架构或提供不限时流量包的服务（如飞V不限时按量包或微风网络 Breezenet 月付），防止同一路由故障同时影响两套订阅。"
         ]
       },
       {
@@ -597,7 +597,7 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
     sources: ["高可用网络冗余设计原则", "社区主流主备方案经验总结"],
     relatedLinks: [
       { label: "稳定优先型机场推荐", path: "recommend/stable/index.html" },
-      { label: "Just My Socks 独立评测", path: "review/just-my-socks/index.html" },
+      { label: "飞V独立评测（含不限时方案）", path: "review/feiv/index.html" },
       { label: "机场横向比较工具", path: "compare/index.html" }
     ]
   },
@@ -653,7 +653,7 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
         id: "cn2-details",
         heading: "一、电信 CN2 GT 与 CN2 GIA 的区别",
         paragraphs: [
-          "CN2 分为普通版 GT（Global Transit）和高端版 GIA（Global Internet Access）。其中 GIA 在国内与国际段均走独立的 59.43 路由节点，负载更轻、晚高峰丢包率显著更低，代表品牌如 Just My Socks 的 LA CN2 GIA 套餐。"
+          "CN2 分为普通版 GT（Global Transit）和高端版 GIA（Global Internet Access）。其中 GIA 在国内与国际段均走独立的 59.43 路由节点，负载更轻、晚高峰丢包率显著更低，常用于跨境直连优化方案。"
         ]
       },
       {
@@ -666,7 +666,7 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
     ],
     sources: ["AS 号段与运营商骨干路由公开技术资料"],
     relatedLinks: [
-      { label: "Just My Socks 套餐与参数", path: "airport/just-my-socks/index.html" },
+      { label: "微风网络 Breezenet 资料档案", path: "airport/breezenet/index.html" },
       { label: "IEPL 与 IPLC 专线百科", path: "glossary/iepl-iplc/index.html" },
       { label: "机场综合排行榜", path: "ranking/overall/index.html" }
     ]
@@ -688,7 +688,7 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
         heading: "主流协议核心特点对比",
         paragraphs: [
           "Shadowsocks (SS)：轻量化加密代理，专线场景下性能极佳；但在公网直连场景若无额外混淆，早期版本较易被特征识别。",
-          "Trojan：模拟标准 HTTPS (TLS 443) 流量特征，兼容几乎所有现代客户端（代表品牌如 WgetCloud）。",
+          "Trojan：模拟标准 HTTPS (TLS 443) 流量特征，兼容几乎所有现代客户端（如飞V、萤火虫、跨界、灵动云均支持该协议）。",
           "VLESS + Reality：Xray 内核引入的去指纹伪装技术，无需自备域名证书即可借用高信誉目标站 TLS 特征，适合公网直连。",
           "Hysteria 2：基于 UDP/QUIC 协议并自带激进拥塞控制算法，适合高延迟高丢包宽带直连提速，但部分地区运营商对 UDP 存在 QoS 限速。"
         ]
@@ -698,7 +698,7 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
     relatedLinks: [
       { label: "Windows Clash Verge Rev 教程", path: "guides/windows/index.html" },
       { label: "Android Clash Meta 教程", path: "guides/android/index.html" },
-      { label: "WgetCloud 独立评测", path: "review/wgetcloud/index.html" }
+      { label: "微风网络 Breezenet 独立评测", path: "review/breezenet/index.html" }
     ]
   },
   {
@@ -755,7 +755,7 @@ export const EDITORIAL_ARTICLES: EditorialArticle[] = [
     relatedLinks: [
       { label: "AI 服务专用机场推荐", path: "recommend/ai/index.html" },
       { label: "流媒体解锁机场推荐", path: "recommend/streaming/index.html" },
-      { label: "TAG 机场独立评测", path: "review/tag-internet/index.html" }
+      { label: "隐形人独立评测", path: "review/yinxingren/index.html" }
     ]
   }
 ];
