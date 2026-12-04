@@ -1,0 +1,37 @@
+Keyword,Intent,Target URL,Page Type,Priority,Title,H1
+机场推荐,Commercial Investigation,https://fastizi.blog/,Home,P0,2026机场推荐与性价比梯子导航｜VPN机场节点评测与对比 - Fastizi.blog,机场推荐与 VPN 机场节点选购指南：结构化核验、套餐对比与教程
+vpn推荐,Commercial Investigation,https://fastizi.blog/,Home,P0,2026机场推荐与性价比梯子导航｜VPN机场节点评测与对比 - Fastizi.blog,机场推荐与 VPN 机场节点选购指南：结构化核验、套餐对比与教程
+梯子推荐,Commercial Investigation,https://fastizi.blog/recommend/,Recommend Hub,P0,梯子推荐与按需求机场专题汇总 - Fastizi.blog,按使用场景选择梯子与机场推荐专题
+性价比机场,Commercial Investigation,https://fastizi.blog/ranking/value/,Ranking Value,P0,性价比机场排行榜：按每GB单价与周期实算对比 - Fastizi.blog,性价比机场排行榜：每 GB 成本透明核算
+机场节点,Informational / Commercial,https://fastizi.blog/recommend/stable/,Recommend Stable,P0,稳定机场节点推荐：BGP中转与IEPL专线线路对比 - Fastizi.blog,稳定优先型机场节点推荐与线路核验
+vpn机场,Informational / Commercial,https://fastizi.blog/blog/vpn-vs-airport/,Blog Guide,P0,VPN机场与传统商业VPN有什么区别？怎么选更实用 - Fastizi.blog,VPN 机场与传统商业 VPN 核心差异解析
+vpn节点,Informational / Commercial,https://fastizi.blog/glossary/iepl-iplc/,Glossary,P1,IEPL与IPLC专线节点是什么？VPN节点线路原理详解 - Fastizi.blog,IEPL 与 IPLC 专线：机场节点底层线路解析
+vpn,Informational,https://fastizi.blog/guides/,Guides Hub,P1,VPN与代理客户端新手使用教程中心（全平台） - Fastizi.blog,全平台 VPN 与代理客户端使用教程中心
+便宜机场推荐,Transactional / Commercial,https://fastizi.blog/recommend/budget/,Recommend Budget,P1,低预算便宜机场推荐：低门槛月付方案对比 - Fastizi.blog,低预算与低门槛月付机场推荐
+高端专线机场,Commercial Investigation,https://fastizi.blog/recommend/premium/,Recommend Premium,P1,高端IEPL/IPLC专线机场推荐：低延迟主力方案 - Fastizi.blog,高端 IEPL / IPLC 专线机场推荐
+新手机场推荐,Informational / Commercial,https://fastizi.blog/recommend/beginner/,Recommend Beginner,P1,新手入门梯子与机场推荐：客户端简单、支持月付方案 - Fastizi.blog,新手入门机场推荐与购买避坑指南
+ChatGPT机场推荐,Commercial / Use-case,https://fastizi.blog/recommend/ai/,Recommend AI,P1,ChatGPT与Claude AI专用机场推荐：节点解锁核验 - Fastizi.blog,AI 服务（ChatGPT / Claude / Gemini）专用机场推荐
+流媒体解锁机场,Commercial / Use-case,https://fastizi.blog/recommend/streaming/,Recommend Streaming,P1,Netflix与Disney+流媒体解锁机场推荐 - Fastizi.blog,流媒体解锁机场推荐：Netflix 与 Disney+ 兼容整理
+机场排行榜,Commercial Investigation,https://fastizi.blog/ranking/overall/,Ranking Overall,P0,2026机场综合排行榜：公开维度核验评分 - Fastizi.blog,机场综合排行榜（基于公开可核验维度）
+低预算机场排行,Commercial Investigation,https://fastizi.blog/ranking/budget/,Ranking Budget,P2,低预算机场门槛排行榜：按起步月付排序 - Fastizi.blog,低预算机场起步价格排行榜
+稳定机场排行,Commercial Investigation,https://fastizi.blog/ranking/stable/,Ranking Stable,P2,稳定性导向机场排行榜：运营年限与专线架构对比 - Fastizi.blog,稳定性导向机场参考排行榜
+机场对比工具,Comparison,https://fastizi.blog/compare/,Compare Tool,P0,机场横向对比工具：价格、每GB成本、协议与解锁一屏比较 - Fastizi.blog,机场横向比较工具（支持 2–4 家同屏对比）
+Just My Socks评测,Brand Review,https://fastizi.blog/review/just-my-socks/,Brand Review,P1,Just My Socks深度评测：CN2 GIA/IPLC套餐与优缺点分析 - Fastizi.blog,Just My Socks 独立评测：搬瓦工官方服务核验
+WgetCloud评测,Brand Review,https://fastizi.blog/review/wgetcloud/,Brand Review,P1,WgetCloud深度评测：BGP专线分组架构与套餐整理 - Fastizi.blog,WgetCloud（原 GaCloud）独立评测与资料核验
+TAG机场评测,Brand Review,https://fastizi.blog/review/tag-internet/,Brand Review,P1,TAG机场深度评测：IEPL专线与多国原生节点解析 - Fastizi.blog,TAG 机场（TAGInternet）独立评测与套餐核验
+青云梯评测,Brand Review,https://fastizi.blog/review/qingyunti/,Brand Review,P1,青云梯机场深度评测：IPLC专线与不限设备策略分析 - Fastizi.blog,青云梯（QingYunti）独立评测与配置核验
+Gatern评测,Brand Review,https://fastizi.blog/review/gatern/,Brand Review,P1,Gatern机场深度评测：冷门地区节点与按量套餐整理 - Fastizi.blog,Gatern（原班机机场）独立评测与资料核验
+Just My Socks套餐,Brand Specs,https://fastizi.blog/airport/just-my-socks/,Airport Profile,P2,Just My Socks资料库：全系套餐价格、流量与线路参数 - Fastizi.blog,Just My Socks 资料档案与套餐参数
+Windows梯子教程,Tutorial,https://fastizi.blog/guides/windows/,Guide Windows,P1,Windows电脑梯子教程：Clash Verge Rev安装与订阅导入 - Fastizi.blog,Windows 客户端使用教程（Clash Verge Rev / v2rayN）
+Android梯子教程,Tutorial,https://fastizi.blog/guides/android/,Guide Android,P1,Android安卓手机梯子教程：Clash Meta安装配置指南 - Fastizi.blog,Android 安卓客户端安装与订阅配置教程
+iOS小火箭教程,Tutorial,https://fastizi.blog/guides/ios/,Guide iOS,P1,iOS小火箭Shadowrocket教程：外区ID与节点导入步骤 - Fastizi.blog,iOS 苹果客户端（Shadowrocket）使用教程
+macOS梯子教程,Tutorial,https://fastizi.blog/guides/macos/,Guide macOS,P1,macOS苹果电脑梯子教程：Clash Verge Rev系统代理设置 - Fastizi.blog,macOS 客户端安装与系统代理配置教程
+机场订阅怎么导入,Question / Tutorial,https://fastizi.blog/guides/subscription-import/,Guide Subscription,P2,机场订阅链接怎么导入？常见拉取失败排查指南 - Fastizi.blog,机场订阅链接导入方法与常见报错排查
+新手怎么选机场,Question,https://fastizi.blog/blog/how-to-choose-airport/,Blog Guide,P1,新手怎么选机场不踩坑？五个核验维度与月付原则 - Fastizi.blog,新手如何选择靠谱机场？五个核心判断维度
+每GB流量成本怎么算,Question,https://fastizi.blog/blog/cost-per-gb-guide/,Blog Guide,P2,机场每GB单价怎么算？警惕流量倍率与年付陷阱 - Fastizi.blog,如何正确计算性价比机场的每 GB 流量成本
+ChatGPT节点怎么选,Question,https://fastizi.blog/blog/ai-unlock-guide/,Blog Guide,P2,ChatGPT与Claude总是提示拒绝访问？AI节点选择指南 - Fastizi.blog,使用 AI 服务时为什么总被风控？节点挑选指南
+为什么要备两个机场,Question,https://fastizi.blog/blog/backup-strategy/,Blog Guide,P2,主力加备用双机场怎么搭配？高可用容灾策略说明 - Fastizi.blog,为什么老用户习惯配置主备双机场？
+CN2 GIA是什么,Informational,https://fastizi.blog/glossary/cn2-gia/,Glossary,P2,CN2 GIA与AS9929是什么意思？直连优化线路科普 - Fastizi.blog,CN2 GIA 与 AS9929：三大运营商优化线路百科
+机场协议怎么选,Informational,https://fastizi.blog/glossary/protocols/,Glossary,P2,SS、Trojan、VLESS Reality与Hysteria 2协议有什么区别 - Fastizi.blog,主流代理协议解析：Shadowsocks、Trojan、Reality 与 Hysteria 2
+什么是流量倍率,Informational,https://fastizi.blog/glossary/traffic-multiplier/,Glossary,P2,机场流量倍率是什么意思？1x与2x倍率扣费逻辑 - Fastizi.blog,机场流量倍率与流媒体审计规则说明
+什么是原生IP,Informational,https://fastizi.blog/glossary/native-ip/,Glossary,P2,原生IP、广播IP与家宽节点有什么区别？ - Fastizi.blog,原生 IP、广播 IP 与家宽节点基础科普

@@ -1,0 +1,1905 @@
+import type { Airport } from "../../src/data/airports";
+import {
+  AIRPORTS,
+  USD_TO_CNY_REF,
+  calculateCostPerGBCNY,
+  getOverallScore,
+  toMonthlyCNY
+} from "../../src/data/airports";
+import type { EditorialArticle, RecommendTopic } from "../../src/data/editorial";
+import { EDITORIAL_ARTICLES, RECOMMEND_TOPICS } from "../../src/data/editorial";
+import {
+  SITE_DOMAIN,
+  TODAY,
+  canonicalUrl,
+  escapeHtml,
+  formatCycle,
+  formatPrice,
+  formatStartingPrice,
+  formatStatusBadge,
+  formatStatusText,
+  getBestVerifiedMonthlyPlan,
+  getRepresentativeTraffic,
+  prefixForPath,
+  renderAirportCard,
+  renderMonthlyPriceSummary,
+  renderPage
+} from "./templates";
+
+function getSortedOverall(): Airport[] {
+  return [...AIRPORTS].sort((a, b) => getOverallScore(b) - getOverallScore(a));
+}
+
+export function buildHomePage(): { relPath: string; html: string; title: string; desc: string; keywords: string; cat: string; catLabel: string } {
+  const prefix = prefixForPath("index.html");
+  const sortedOverall = getSortedOverall();
+  const guides = EDITORIAL_ARTICLES.filter((a) => a.section === "guides");
+  const blogs = EDITORIAL_ARTICLES.filter((a) => a.section === "blog");
+  const glossary = EDITORIAL_ARTICLES.filter((a) => a.section === "glossary");
+
+  const homeFaq = [
+    {
+      q: "机场推荐怎么选才不容易踩坑？",
+      a: "优先选择支持低门槛月付的机场或 VPN 机场，核对节点是否存在 2x/10x 流量倍率，确认兼容 Clash Verge Rev 或 Shadowrocket 等主流开源客户端，并避免一次性购买来路不明的超低价年付套餐。"
+    },
+    {
+      q: "VPN 机场和传统商业 VPN 有什么区别？",
+      a: "日常讨论的“机场”通常指基于 Shadowsocks、Trojan、VLESS 等协议的代理订阅服务，支持规则分流（国内直连、海外走节点）；传统商业 VPN 多走全局加密隧道，在复杂跨境网络环境下的稳定连通率通常不如专线机场节点。"
+    },
+    {
+      q: "性价比机场的每 GB 成本应该怎么算？",
+      a: "应使用“月付折算价格 ÷（月度标称流量 ÷ 常用节点倍率）”进行核算，且必须把月付、年付和按量不限时流量包分开比较。"
+    },
+    {
+      q: "为什么本站排行榜没有贴出晚高峰测速跑分图？",
+      a: "测速跑分受测试地点、宽带运营商与时段影响极大。为避免虚构测试结果，Fastizi.blog 只采用公开可核验的参数与计费规则进行排序，所有尚未经过连续实测的速率数据均明确标注为“尚未核实”。"
+    }
+  ];
+
+  const bodyHtml = `
+  <!-- Section 2: Hero -->
+  <section class="hero">
+    <div class="container">
+      <span class="hero-eyebrow">2026 中文独立核验导航 · 公开参数可追溯</span>
+      <h1>机场推荐与 VPN 机场节点选购指南：结构化核验、套餐对比与教程</h1>
+      <p class="hero-lead">
+        Fastizi.blog 面向需要稳定跨境网络访问的用户，围绕<strong>机场推荐</strong>、<strong>性价比机场</strong>、<strong>梯子推荐</strong>与 <strong>VPN 节点</strong>建立结构化资料库。我们拒绝虚构测速跑分，坚持按月付门槛、每 GB 成本、线路架构与协议兼容性给出清晰可查的选购参考。
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="${prefix}ranking/overall/index.html">查看综合排行榜</a>
+        <a class="btn btn-secondary" href="${prefix}ranking/value/index.html">性价比每 GB 核算榜</a>
+        <a class="btn btn-secondary" href="${prefix}compare/index.html">打开机场横向对比</a>
+        <a class="btn btn-secondary" href="${prefix}guides/index.html">新手使用教程</a>
+      </div>
+      <p class="hero-note">数据准则：仅展示公开可核验信息；凡未经过连续实测的晚高峰速率与实时促销价格，页面内均统一标注为“尚未核实”。</p>
+    </div>
+  </section>
+
+  <!-- Section 3: 快速答案 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>快速答案：下单前先看这 4 条结论</h2>
+        <p class="section-subtitle">帮初次寻找 VPN 推荐与机场节点的用户在 1 分钟内建立筛选框架</p>
+      </div>
+      <div class="grid grid-4">
+        <article class="card">
+          <h3>新手应该如何选择？</h3>
+          <p>坚持“先月付 + 通用开源协议（SS/Trojan）+ 主流客户端”。首月只花 25–45 元测试本地宽带连通率，满意再续费。</p>
+          <a href="${prefix}recommend/beginner/index.html">查看新手专题 →</a>
+        </article>
+        <article class="card">
+          <h3>哪些因素最值得关注？</h3>
+          <p>重点核验线路类型（直连 / BGP 中转 / IEPL 专线）、在线设备 IP 限制、节点地区覆盖以及是否支持无障碍月付。</p>
+          <a href="${prefix}blog/how-to-choose-airport/index.html">五个判断维度 →</a>
+        </article>
+        <article class="card">
+          <h3>如何判断套餐是否划算？</h3>
+          <p>不要只看标价，应折算月付每 GB 单价，并扣除 2x–10x 倍率节点消耗；同时切勿把年付包与月付直接混比。</p>
+          <a href="${prefix}ranking/value/index.html">查看每 GB 核算 →</a>
+        </article>
+        <article class="card">
+          <h3>购买前应该检查什么？</h3>
+          <p>核对官方防仿冒域名、退款政策、AI（ChatGPT/Claude）地区限制说明，并尽量保留 1 套低成本备用订阅。</p>
+          <a href="${prefix}blog/backup-strategy/index.html">主备容灾策略 →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: 精选推荐 -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <h2>精选推荐：已建档机场与服务参数</h2>
+        <a href="${prefix}airport/index.html">查看全部资料档案 →</a>
+      </div>
+      <div class="grid grid-2">
+        ${AIRPORTS.map((a) => renderAirportCard(a, prefix)).join("\n")}
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: 综合排行榜 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>综合排行榜（公开可核验维度）</h2>
+        <a href="${prefix}ranking/overall/index.html">查看完整榜单与评分规则 →</a>
+      </div>
+      <p class="section-subtitle" style="margin-bottom:1rem;">
+        说明：以下排名依据计费透明度、线路架构与容灾机制、客户端兼容性与设备/解锁公开策略四项可核验维度汇总（满分 100 分），<strong>不包含任何虚构测速跑分</strong>。
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>排名</th>
+              <th>品牌</th>
+              <th>套餐起步参考价</th>
+              <th>代表流量</th>
+              <th>线路架构</th>
+              <th>适合人群</th>
+              <th>公开维度分</th>
+              <th>详情入口</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${sortedOverall
+              .map((a, i) => {
+                const score = getOverallScore(a);
+                return `<tr>
+              <td><strong>#${i + 1}</strong></td>
+              <td><strong>${escapeHtml(a.name)}</strong><br><small>${escapeHtml(formatStatusText(a.testStatus))}</small></td>
+              <td>${escapeHtml(renderMonthlyPriceSummary(a))}</td>
+              <td>${escapeHtml(getRepresentativeTraffic(a))}</td>
+              <td>${escapeHtml(a.lineType)}</td>
+              <td>${escapeHtml(a.suitableFor[0] || "")}</td>
+              <td><strong>${score}</strong> / 100</td>
+              <td><a href="${prefix}review/${a.slug}/index.html">深度评测</a> · <a href="${prefix}airport/${a.slug}/index.html">参数</a></td>
+            </tr>`;
+              })
+              .join("\n")}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: 按需求选择 -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <h2>按需求选择梯子与机场专题</h2>
+        <a href="${prefix}recommend/index.html">全部专题汇总 →</a>
+      </div>
+      <div class="grid grid-3">
+        ${RECOMMEND_TOPICS.map(
+          (t) => `<article class="card">
+          <span class="badge badge-info">${escapeHtml(t.shortLabel)}</span>
+          <h3 class="card-title"><a href="${prefix}recommend/${t.slug}/index.html">${escapeHtml(t.name)}</a></h3>
+          <p>${escapeHtml(t.description)}</p>
+          <a href="${prefix}recommend/${t.slug}/index.html">进入专题 →</a>
+        </article>`
+        ).join("\n")}
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: 机场比较 -->
+  <section class="section">
+    <div class="container">
+      <div class="card card-muted">
+        <div class="section-header" style="margin-bottom:0.5rem;">
+          <h2>机场横向比较工具</h2>
+          <a class="btn btn-primary" href="${prefix}compare/index.html">立即打开对比工具</a>
+        </div>
+        <p>支持自由挑选 2–4 家机场同屏对比价格、月付流量、每 GB 成本、节点地区、支持协议、设备并发限制及 AI/流媒体公开声明，所有数据均与统一数据库实时同步。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 8: 最新深度评测 -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <h2>最新独立机场评测</h2>
+        <a href="${prefix}review/index.html">全部评测列表 →</a>
+      </div>
+      <div class="grid grid-3">
+        ${AIRPORTS.map(
+          (a) => `<article class="card">
+          <div class="card-meta">${formatStatusBadge(a.testStatus)}</div>
+          <h3 class="card-title"><a href="${prefix}review/${a.slug}/index.html">${escapeHtml(a.name)} 独立评测</a></h3>
+          <p>${escapeHtml(a.description)}</p>
+          <p class="section-subtitle">核验日期：${escapeHtml(a.lastVerified || TODAY)}</p>
+        </article>`
+        ).join("\n")}
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 9: 教程中心 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>全平台使用教程中心</h2>
+        <a href="${prefix}guides/index.html">查看全部教程 →</a>
+      </div>
+      <div class="grid grid-3">
+        ${guides
+          .map(
+            (g) => `<article class="card">
+          <span class="badge badge-neutral">${escapeHtml(g.categoryLabel)}</span>
+          <h3 class="card-title"><a href="${prefix}guides/${g.slug}/index.html">${escapeHtml(g.h1)}</a></h3>
+          <p>${escapeHtml(g.description)}</p>
+        </article>`
+          )
+          .join("\n")}
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 10: 知识百科 -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <h2>知识百科与核心术语</h2>
+        <a href="${prefix}glossary/index.html">浏览词条库 →</a>
+      </div>
+      <div class="grid grid-3">
+        ${glossary
+          .map(
+            (g) => `<article class="card">
+          <span class="badge badge-neutral">${escapeHtml(g.categoryLabel)}</span>
+          <h3 class="card-title"><a href="${prefix}glossary/${g.slug}/index.html">${escapeHtml(g.h1)}</a></h3>
+          <p>${escapeHtml(g.description)}</p>
+        </article>`
+          )
+          .join("\n")}
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 11: 最新文章 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>最新选型指南与避坑文章</h2>
+        <a href="${prefix}blog/index.html">进入博客列表 →</a>
+      </div>
+      <div class="grid grid-3">
+        ${blogs
+          .map(
+            (b) => `<article class="card">
+          <span class="badge badge-info">${escapeHtml(b.categoryLabel)}</span>
+          <h3 class="card-title"><a href="${prefix}blog/${b.slug}/index.html">${escapeHtml(b.h1)}</a></h3>
+          <p>${escapeHtml(b.description)}</p>
+          <p class="section-subtitle">更新于 ${escapeHtml(b.updatedDate)}</p>
+        </article>`
+          )
+          .join("\n")}
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 12: FAQ -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <h2>常见问题（FAQ）</h2>
+        <p class="section-subtitle">解答关于机场推荐、VPN 节点与性价比核算的核心疑问</p>
+      </div>
+      <div class="faq-list">
+        ${homeFaq
+          .map(
+            (f, idx) => `<details class="faq-item"${idx === 0 ? " open" : ""}>
+          <summary>${escapeHtml(f.q)}</summary>
+          <p>${escapeHtml(f.a)}</p>
+        </details>`
+          )
+          .join("\n")}
+      </div>
+    </div>
+  </section>
+  `;
+
+  const title = "2026机场推荐与性价比梯子导航｜VPN机场节点评测与对比 - Fastizi.blog";
+  const desc =
+    "Fastizi.blog 提供中文机场推荐、VPN 机场节点参数核验、性价比机场每 GB 成本排行、独立评测、横向对比与 Windows/Android/iOS/macOS 全平台教程。";
+
+  const html = renderPage({
+    relFilePath: "index.html",
+    title,
+    description: desc,
+    activeNav: "home",
+    schemas: [
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        name: "Fastizi.blog",
+        url: `${SITE_DOMAIN}/`,
+        description: desc
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: "Fastizi.blog",
+        url: `${SITE_DOMAIN}/`,
+        potentialAction: {
+          "@type": "SearchAction",
+          target: `${SITE_DOMAIN}/search/?q={search_term_string}`,
+          "query-input": "required name=search_term_string"
+        }
+      }
+    ],
+    bodyHtml
+  });
+
+  return {
+    relPath: "index.html",
+    html,
+    title,
+    desc,
+    keywords: "机场推荐,机场节点,性价比机场,梯子推荐,vpn,vpn机场,vpn节点,vpn推荐",
+    cat: "home",
+    catLabel: "首页"
+  };
+}
+
+export function buildRecommendPages() {
+  const pages: Array<{ relPath: string; html: string; title: string; desc: string; keywords: string; cat: string; catLabel: string }> = [];
+
+  // Hub: recommend/index.html
+  {
+    const relPath = "recommend/index.html";
+    const prefix = prefixForPath(relPath);
+    const title = "梯子推荐与按需求机场专题汇总 - Fastizi.blog";
+    const desc = "按低预算、高端 IEPL 专线、新手入门、稳定优先、AI 服务与流媒体解锁六大核心场景分类推荐机场与 VPN 节点。";
+    const bodyHtml = `
+    <section class="section">
+      <div class="container">
+        <h1>按使用场景选择梯子与机场推荐专题</h1>
+        <p class="hero-lead">不同用途对机场节点的要求差异巨大：日常轻度查阅资料适合低门槛月付，写代码与访问 ChatGPT 看重非港纯净节点，4K 流媒体追剧则看重每 GB 单价。请从下方选择最符合你需求的使用场景。</p>
+        <div class="grid grid-3">
+          ${RECOMMEND_TOPICS.map(
+            (t) => `<article class="card">
+            <span class="badge badge-info">${escapeHtml(t.shortLabel)}</span>
+            <h2 class="card-title"><a href="${prefix}recommend/${t.slug}/index.html">${escapeHtml(t.name)}</a></h2>
+            <p>${escapeHtml(t.quickConclusion)}</p>
+            <a class="btn btn-secondary btn-sm" href="${prefix}recommend/${t.slug}/index.html">进入该专题</a>
+          </article>`
+          ).join("\n")}
+        </div>
+        <div class="callout" style="margin-top:1.75rem;">
+          <strong>下一步建议：</strong>确定场景后，建议前往 <a href="${prefix}ranking/value/index.html">性价比排行榜</a> 核对每 GB 成本，并在 <a href="${prefix}compare/index.html">横向比较工具</a> 中把备选机场放在一起核对条款。
+        </div>
+      </div>
+    </section>`;
+
+    pages.push({
+      relPath,
+      title,
+      desc,
+      keywords: "梯子推荐,机场推荐,vpn推荐,按需求选机场",
+      cat: "recommend",
+      catLabel: "机场推荐",
+      html: renderPage({
+        relFilePath: relPath,
+        title,
+        description: desc,
+        activeNav: "recommend",
+        breadcrumbs: [{ label: "首页", relPath: "index.html" }, { label: "机场推荐专题" }],
+        schemas: [
+          {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            name: "Fastizi.blog 机场推荐专题",
+            itemListElement: RECOMMEND_TOPICS.map((t, idx) => ({
+              "@type": "ListItem",
+              position: idx + 1,
+              name: t.name,
+              url: canonicalUrl(`recommend/${t.slug}/index.html`)
+            }))
+          }
+        ],
+        bodyHtml
+      })
+    });
+  }
+
+  // Subtopics
+  for (const topic of RECOMMEND_TOPICS) {
+    const relPath = `recommend/${topic.slug}/index.html`;
+    const prefix = prefixForPath(relPath);
+    const matched = AIRPORTS.filter((a) => a.categories.includes(topic.slug));
+    const related = RECOMMEND_TOPICS.filter((t) => topic.relatedSlugs.includes(t.slug));
+
+    const bodyHtml = `
+    <section class="section">
+      <div class="container">
+        <h1>${escapeHtml(topic.h1)}</h1>
+        <p class="hero-lead">${escapeHtml(topic.intro)}</p>
+        <div class="callout">
+          <strong>快速结论：</strong>${escapeHtml(topic.quickConclusion.replace(/^结论：/, ""))}
+        </div>
+
+        <h2>本专题筛选标准</h2>
+        <ul>
+          ${topic.selectionCriteria.map((c) => `<li>${escapeHtml(c)}</li>`).join("\n")}
+        </ul>
+
+        <h2 style="margin-top:1.75rem;">符合该场景的建档机场</h2>
+        <div class="grid grid-2">
+          ${matched.map((a) => renderAirportCard(a, prefix)).join("\n")}
+        </div>
+
+        <h2 style="margin-top:2rem;">常见疑问（FAQ）</h2>
+        <div class="faq-list">
+          ${topic.faq
+            .map(
+              (f) => `<details class="faq-item" open>
+            <summary>${escapeHtml(f.q)}</summary>
+            <p>${escapeHtml(f.a)}</p>
+          </details>`
+            )
+            .join("\n")}
+        </div>
+
+        <div class="card card-muted" style="margin-top:2rem;">
+          <h3>相关推荐与延伸工具</h3>
+          <ul>
+            ${related.map((r) => `<li><a href="${prefix}recommend/${r.slug}/index.html">${escapeHtml(r.name)}</a></li>`).join("")}
+            <li><a href="${prefix}ranking/overall/index.html">查看 2026 机场综合排行榜</a></li>
+            <li><a href="${prefix}compare/index.html">使用机场横向比较工具对比上述品牌</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>`;
+
+    pages.push({
+      relPath,
+      title: topic.title,
+      desc: topic.description,
+      keywords: `${topic.shortLabel},机场推荐,梯子推荐,${topic.name}`,
+      cat: "recommend",
+      catLabel: "机场推荐",
+      html: renderPage({
+        relFilePath: relPath,
+        title: topic.title,
+        description: topic.description,
+        activeNav: "recommend",
+        breadcrumbs: [
+          { label: "首页", relPath: "index.html" },
+          { label: "机场推荐", relPath: "recommend/index.html" },
+          { label: topic.shortLabel }
+        ],
+        schemas: [
+          {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            name: topic.h1,
+            itemListElement: matched.map((a, idx) => ({
+              "@type": "ListItem",
+              position: idx + 1,
+              name: a.name,
+              url: canonicalUrl(`review/${a.slug}/index.html`)
+            }))
+          }
+        ],
+        bodyHtml
+      })
+    });
+  }
+
+  return pages;
+}
+
+export function buildRankingPages() {
+  const pages: Array<{ relPath: string; html: string; title: string; desc: string; keywords: string; cat: string; catLabel: string }> = [];
+
+  // Ranking Hub: ranking/index.html
+  {
+    const relPath = "ranking/index.html";
+    const prefix = prefixForPath(relPath);
+    const title = "机场排行榜中心：综合榜、性价比榜、低预算与稳定性榜 - Fastizi.blog";
+    const desc = "汇总 Fastizi.blog 四大维度机场排行榜，全部采用公开可核验指标与透明每 GB 计算公式。";
+    const rankCards = [
+      { path: "ranking/overall/index.html", name: "2026 综合排行榜", desc: "依据计费透明度、线路架构、协议兼容与设备政策四项公开维度汇总（满分 100 分）。" },
+      { path: "ranking/value/index.html", name: "性价比每 GB 排行榜", desc: "仅纳入已核实月付套餐，按折算月费 ÷ 实际可用流量由低到高排序。" },
+      { path: "ranking/budget/index.html", name: "低预算门槛排行榜", desc: "按最低已核实月付起步价格排序，方便控制首月试错成本。" },
+      { path: "ranking/stable/index.html", name: "稳定性导向参考榜", desc: "聚焦运营连续性与 IEPL/IPLC/自动换 IP 容灾架构设计。" }
+    ];
+    const bodyHtml = `
+    <section class="section">
+      <div class="container">
+        <h1>机场排行榜汇总中心</h1>
+        <p class="hero-lead">不同维度决定的排名顺序完全不同。请根据您当前最关注的成本、月付门槛或专线稳定性进入对应榜单。</p>
+        <div class="grid grid-2">
+          ${rankCards
+            .map(
+              (c) => `<article class="card">
+            <h2 class="card-title"><a href="${prefix}${c.path}">${escapeHtml(c.name)}</a></h2>
+            <p>${escapeHtml(c.desc)}</p>
+            <a class="btn btn-primary btn-sm" href="${prefix}${c.path}">查看榜单</a>
+          </article>`
+            )
+            .join("\n")}
+        </div>
+      </div>
+    </section>`;
+    pages.push({
+      relPath,
+      title,
+      desc,
+      keywords: "机场排行榜,性价比机场排行,稳定机场榜单",
+      cat: "ranking",
+      catLabel: "机场排行",
+      html: renderPage({
+        relFilePath: relPath,
+        title,
+        description: desc,
+        activeNav: "ranking",
+        breadcrumbs: [{ label: "首页", relPath: "index.html" }, { label: "排行榜中心" }],
+        bodyHtml
+      })
+    });
+  }
+
+  // Overall
+  {
+    const relPath = "ranking/overall/index.html";
+    const prefix = prefixForPath(relPath);
+    const ranked = getSortedOverall();
+    const title = "2026机场综合排行榜：公开维度核验评分 - Fastizi.blog";
+    const desc = "基于计费透明度、线路架构、协议兼容与设备政策四项可核验维度的机场综合排行榜，不含虚构测速结果。";
+
+    const bodyHtml = `
+    <section class="section">
+      <div class="container">
+        <h1>机场综合排行榜（基于公开可核验维度）</h1>
+        <p class="section-subtitle">更新时间：${TODAY} · 数据来源：各品牌公开套餐资料与编辑核对记录</p>
+        <div class="callout" style="margin-top:1rem;">
+          <strong>快速结论：</strong>在当前建档的 5 家品牌中，<strong>青云梯（88 分）</strong>以月付门槛友好、IPLC 专线与不限设备策略位居综合参考前列；<strong>Just My Socks（86 分）</strong>凭借搬瓦工官方运营与自动换 IP 机制成为长期保底优选；<strong>TAG 机场（87 分）</strong>在多国冷门节点与原生 IP 覆盖上表现突出。
+        </div>
+
+        <h2>公开排名依据（满分 100 分，不含测速分）</h2>
+        <ul>
+          <li><strong>计费透明度与月付灵活性（0–25 分）：</strong>是否公开清晰套餐价格、是否支持低风险月付、是否存在隐藏限制。</li>
+          <li><strong>公开线路架构与容灾机制（0–25 分）：</strong>是否明确标注 CN2 GIA / BGP / IEPL / IPLC 架构及高可用或换 IP 机制。</li>
+          <li><strong>协议与客户端生态（0–25 分）：</strong>是否支持 Clash Verge Rev、Shadowrocket 等开源标准客户端。</li>
+          <li><strong>设备并发与解锁说明（0–25 分）：</strong>同时在线设备限制合理性以及 AI/流媒体官方声明覆盖度。</li>
+        </ul>
+
+        <h2 style="margin-top:1.5rem;">综合比较表格</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>排名</th>
+                <th>品牌</th>
+                <th>月付参考起步</th>
+                <th>线路类型</th>
+                <th>设备策略</th>
+                <th>计费分</th>
+                <th>架构分</th>
+                <th>生态分</th>
+                <th>设备解锁分</th>
+                <th>总分</th>
+                <th>评测</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${ranked
+                .map((a, idx) => {
+                  const s = a.publicDimensionScores;
+                  return `<tr>
+                <td><strong>#${idx + 1}</strong></td>
+                <td><a href="${prefix}review/${a.slug}/index.html"><strong>${escapeHtml(a.name)}</strong></a><br><small>${escapeHtml(formatStatusText(a.testStatus))}</small></td>
+                <td>${escapeHtml(renderMonthlyPriceSummary(a))}</td>
+                <td>${escapeHtml(a.lineType)}</td>
+                <td>${escapeHtml(a.deviceLimit || "尚未核实")}</td>
+                <td>${s.billingTransparency}</td>
+                <td>${s.architectureStability}</td>
+                <td>${s.clientEcosystem}</td>
+                <td>${s.deviceAndUnlock}</td>
+                <td><strong>${getOverallScore(a)}</strong></td>
+                <td><a href="${prefix}review/${a.slug}/index.html">查看评测</a></td>
+              </tr>`;
+                })
+                .join("\n")}
+            </tbody>
+          </table>
+        </div>
+
+        <h2 style="margin-top:1.75rem;">各品牌简介与适合人群</h2>
+        <div class="grid grid-2">
+          ${ranked
+            .map(
+              (a) => `<article class="card">
+            <h3 class="card-title"><a href="${prefix}review/${a.slug}/index.html">${escapeHtml(a.name)}</a></h3>
+            <p>${escapeHtml(a.description)}</p>
+            <p><strong>适合人群：</strong>${escapeHtml(a.suitableFor.join("、"))}</p>
+            <p class="section-subtitle">测速状态：${escapeHtml(a.speedBenchmarkStatus)}</p>
+          </article>`
+            )
+            .join("\n")}
+        </div>
+
+        <div class="card card-muted" style="margin-top:1.75rem;">
+          <h3>其他维度排行榜与数据来源</h3>
+          <ul>
+            <li><a href="${prefix}ranking/value/index.html">性价比排行榜（按每 GB 单价实算）</a></li>
+            <li><a href="${prefix}ranking/budget/index.html">低预算机场起步价排行榜</a></li>
+            <li><a href="${prefix}ranking/stable/index.html">稳定性导向参考排行榜</a></li>
+            <li><a href="${prefix}compare/index.html">打开机场横向对比工具</a></li>
+          </ul>
+          <p class="section-subtitle">数据来源：各品牌公开说明文档与社区参数核对，最近核验：${TODAY}。</p>
+        </div>
+      </div>
+    </section>`;
+
+    pages.push({
+      relPath,
+      title,
+      desc,
+      keywords: "机场排行榜,综合机场推荐,vpn机场排名",
+      cat: "ranking",
+      catLabel: "机场排行",
+      html: renderPage({
+        relFilePath: relPath,
+        title,
+        description: desc,
+        activeNav: "ranking",
+        breadcrumbs: [{ label: "首页", relPath: "index.html" }, { label: "排行榜", relPath: "ranking/index.html" }, { label: "综合排行榜" }],
+        schemas: [
+          {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            name: "机场综合排行榜",
+            itemListElement: ranked.map((a, idx) => ({
+              "@type": "ListItem",
+              position: idx + 1,
+              name: a.name,
+              url: canonicalUrl(`review/${a.slug}/index.html`)
+            }))
+          }
+        ],
+        bodyHtml
+      })
+    });
+  }
+
+  // Value Ranking (Strict cost/GB rules from Section 8)
+  {
+    const relPath = "ranking/value/index.html";
+    const prefix = prefixForPath(relPath);
+    const title = "性价比机场排行榜：按每GB单价与周期实算对比 - Fastizi.blog";
+    const desc = "严格区分月付与年付、折算美元汇率与流量倍率的性价比机场排行榜，未核实或不限时套餐不参与自动排序。";
+
+    const verifiedMonthlyRows = AIRPORTS.flatMap((a) =>
+      a.plans
+        .filter((p) => p.verified && p.cycle === "monthly")
+        .map((p) => ({
+          airport: a,
+          plan: p,
+          monthlyCNY: toMonthlyCNY(p)!,
+          costPerGB: calculateCostPerGBCNY(p)!
+        }))
+    ).sort((a, b) => a.costPerGB - b.costPerGB);
+
+    const excludedAnnualOrQuarterly = AIRPORTS.flatMap((a) =>
+      a.plans
+        .filter((p) => p.verified && (p.cycle === "annual" || p.cycle === "quarterly"))
+        .map((p) => ({
+          airport: a,
+          plan: p,
+          costPerGB: calculateCostPerGBCNY(p)
+        }))
+    );
+
+    const bodyHtml = `
+    <section class="section">
+      <div class="container">
+        <h1>性价比机场排行榜：每 GB 成本透明核算</h1>
+        <p class="section-subtitle">更新时间：${TODAY} · 汇率参考换算：1 USD ≈ ${USD_TO_CNY_REF} CNY</p>
+        <div class="callout" style="margin-top:1rem;">
+          <strong>快速结论：</strong>仅对比已核实公开参数的<strong>月付套餐</strong>时，<strong>Just My Socks LA 1000（约 ¥0.072/GB）</strong>与 <strong>LA 500（约 ¥0.085/GB）</strong>因大流量配额在单位流量成本上最低；人民币直付的 IPLC 专线中，<strong>青云梯 VIP 3/VIP 4（¥0.142–¥0.150/GB）</strong>与 <strong>VIP 1（¥0.167/GB）</strong>月付门槛更友好。
+        </div>
+
+        <h2>排名依据与核算规则</h2>
+        <ul>
+          <li><strong>计算公式：</strong>每 GB 单价 = 月付金额（人民币折算） ÷（套餐流量 ÷ 节点流量倍率）。</li>
+          <li><strong>月付与年付严格区分：</strong>主榜仅纳入<strong>已核实的纯月付套餐</strong>，避免年付折价掩盖资金沉淀风险。</li>
+          <li><strong>不限时套餐不参与月付排序：</strong>按量不限时流量包与待核实品牌（如 Gatern 当前部分档位尚未完全核实）均单列说明，不进入自动排名。</li>
+        </ul>
+
+        <h2 style="margin-top:1.5rem;">月付性价比排行榜（按每 GB 单价由低到高）</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>排名</th>
+                <th>品牌与套餐</th>
+                <th>原价（月付）</th>
+                <th>折算人民币/月</th>
+                <th>月流量（倍率）</th>
+                <th>每 GB 成本</th>
+                <th>线路说明</th>
+                <th>详情</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${verifiedMonthlyRows
+                .map(
+                  (row, idx) => `<tr>
+                <td><strong>#${idx + 1}</strong></td>
+                <td><a href="${prefix}review/${row.airport.slug}/index.html"><strong>${escapeHtml(row.airport.name)}</strong></a> · ${escapeHtml(row.plan.name)}</td>
+                <td>${escapeHtml(formatPrice(row.plan))}/月</td>
+                <td>约 ¥${row.monthlyCNY.toFixed(1)}</td>
+                <td>${row.plan.trafficGB} GB（${row.plan.multiplier}x）</td>
+                <td><strong>¥${row.costPerGB.toFixed(3)} / GB</strong></td>
+                <td>${escapeHtml(row.airport.lineType)}</td>
+                <td><a href="${prefix}airport/${row.airport.slug}/index.html">核对参数</a></td>
+              </tr>`
+                )
+                .join("\n")}
+            </tbody>
+          </table>
+        </div>
+
+        <h2 style="margin-top:1.75rem;">季付 / 年付长周期套餐参考（不与月付混排）</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>品牌与套餐</th>
+                <th>计费周期</th>
+                <th>周期标价</th>
+                <th>配额说明</th>
+                <th>折合每 GB 参考</th>
+                <th>注意事项</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${excludedAnnualOrQuarterly
+                .map(
+                  (item) => `<tr>
+                <td><a href="${prefix}review/${item.airport.slug}/index.html">${escapeHtml(item.airport.name)}</a> · ${escapeHtml(item.plan.name)}</td>
+                <td>${escapeHtml(formatCycle(item.plan.cycle))}</td>
+                <td>${escapeHtml(formatPrice(item.plan))}</td>
+                <td>${item.plan.trafficGB} GB（${escapeHtml(item.plan.bandwidthNote)}）</td>
+                <td>${item.costPerGB !== null ? `¥${item.costPerGB.toFixed(3)}/GB` : "尚未核实"}</td>
+                <td>${escapeHtml(item.plan.note || "长周期需自担运营风险")}</td>
+              </tr>`
+                )
+                .join("\n")}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-warn" style="margin-top:1.5rem;">
+          <strong>未参与自动排序说明：</strong>Gatern 的“Nano 纳米版”及“按量不限时流量包”目前标注为 <code>unverified</code>（尚未核实实时定价与细则），依据本站编辑规范不纳入自动性价比排行；如需了解详情可访问 <a href="${prefix}airport/gatern/index.html">Gatern 资料档案</a>。
+        </div>
+      </div>
+    </section>`;
+
+    pages.push({
+      relPath,
+      title,
+      desc,
+      keywords: "性价比机场,每GB单价,便宜机场对比",
+      cat: "ranking",
+      catLabel: "机场排行",
+      html: renderPage({
+        relFilePath: relPath,
+        title,
+        description: desc,
+        activeNav: "ranking",
+        breadcrumbs: [
+          { label: "首页", relPath: "index.html" },
+          { label: "排行榜", relPath: "ranking/overall/index.html" },
+          { label: "性价比榜" }
+        ],
+        schemas: [
+          {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            name: "性价比机场月付排行榜",
+            itemListElement: verifiedMonthlyRows.slice(0, 5).map((r, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              name: `${r.airport.name} - ${r.plan.name}`,
+              url: canonicalUrl(`review/${r.airport.slug}/index.html`)
+            }))
+          }
+        ],
+        bodyHtml
+      })
+    });
+  }
+
+  // Budget Ranking
+  {
+    const relPath = "ranking/budget/index.html";
+    const prefix = prefixForPath(relPath);
+    const title = "低预算机场门槛排行榜：按起步月付排序 - Fastizi.blog";
+    const desc = "按最低已核实月付门槛由低到高排序的低预算机场排行榜，帮助预算有限的新手控制首月试错成本。";
+
+    const budgetSorted = AIRPORTS.filter((a) => a.plans.some((p) => p.verified && p.cycle === "monthly"))
+      .map((a) => {
+        const monthlyPlans = a.plans.filter((p) => p.verified && p.cycle === "monthly");
+        const lowest = monthlyPlans.reduce((min, p) => (toMonthlyCNY(p)! < toMonthlyCNY(min)! ? p : min), monthlyPlans[0]);
+        return { airport: a, plan: lowest, monthlyCNY: toMonthlyCNY(lowest)! };
+      })
+      .sort((a, b) => a.monthlyCNY - b.monthlyCNY);
+
+    const bodyHtml = `
+    <section class="section">
+      <div class="container">
+        <h1>低预算机场起步价格排行榜</h1>
+        <p class="section-subtitle">更新时间：${TODAY} · 仅比较已核实的月付入门门槛</p>
+        <div class="callout" style="margin-top:1rem;">
+          <strong>快速结论：</strong>青云梯 VIP 1 以 <strong>¥25/月</strong>提供 150GB IPLC 专线与不限设备策略，是目前建档品牌中人民币月付门槛最低的已核实选项；Just My Socks LA 500 折合人民币约 <strong>¥42.6/月</strong>但含 500GB 大流量。
+        </div>
+        <h2>低预算月付门槛对比表</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>排名</th>
+                <th>品牌</th>
+                <th>最低月付套餐</th>
+                <th>折合月付</th>
+                <th>月流量</th>
+                <th>设备限制</th>
+                <th>相关专题</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${budgetSorted
+                .map(
+                  (r, i) => `<tr>
+                <td><strong>#${i + 1}</strong></td>
+                <td><a href="${prefix}review/${r.airport.slug}/index.html"><strong>${escapeHtml(r.airport.name)}</strong></a></td>
+                <td>${escapeHtml(r.plan.name)}（${escapeHtml(formatPrice(r.plan))}）</td>
+                <td><strong>约 ¥${r.monthlyCNY.toFixed(1)}/月</strong></td>
+                <td>${r.plan.trafficGB} GB</td>
+                <td>${escapeHtml(r.plan.deviceLimit)}</td>
+                <td><a href="${prefix}recommend/budget/index.html">低预算推荐</a></td>
+              </tr>`
+                )
+                .join("\n")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>`;
+
+    pages.push({
+      relPath,
+      title,
+      desc,
+      keywords: "低预算机场排行,便宜梯子月付,入门机场",
+      cat: "ranking",
+      catLabel: "机场排行",
+      html: renderPage({
+        relFilePath: relPath,
+        title,
+        description: desc,
+        activeNav: "ranking",
+        breadcrumbs: [
+          { label: "首页", relPath: "index.html" },
+          { label: "排行榜", relPath: "ranking/overall/index.html" },
+          { label: "低预算榜" }
+        ],
+        bodyHtml
+      })
+    });
+  }
+
+  // Stable Ranking
+  {
+    const relPath = "ranking/stable/index.html";
+    const prefix = prefixForPath(relPath);
+    const title = "稳定性导向机场排行榜：运营年限与专线架构对比 - Fastizi.blog";
+    const desc = "依据运营年限、专线/容灾架构（IEPL/IPLC/自动换 IP）及防拥挤分组策略整理的稳定性参考排行榜。";
+
+    const stableSorted = [...AIRPORTS].sort(
+      (a, b) => b.publicDimensionScores.architectureStability - a.publicDimensionScores.architectureStability
+    );
+
+    const bodyHtml = `
+    <section class="section">
+      <div class="container">
+        <h1>稳定性导向机场参考排行榜</h1>
+        <p class="section-subtitle">更新时间：${TODAY} · 声明：不包含未经验证的晚高峰实时测速数值</p>
+        <div class="callout" style="margin-top:1rem;">
+          <strong>快速结论：</strong>稳定性取决于“服务商续存概率 + 跨境链路抗干扰能力”。搬瓦工官方背书的 Just My Socks、采用单组限员管理的 WgetCloud 与多国 IEPL 专线的 TAG 机场在架构设计分项中并列靠前。
+        </div>
+        <h2>稳定性维度对比表</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>参考位次</th>
+                <th>品牌</th>
+                <th>成立/运营记录</th>
+                <th>核心线路与容灾设计</th>
+                <th>架构设计分</th>
+                <th>实测状态说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${stableSorted
+                .map(
+                  (a, i) => `<tr>
+                <td><strong>#${i + 1}</strong></td>
+                <td><a href="${prefix}review/${a.slug}/index.html"><strong>${escapeHtml(a.name)}</strong></a></td>
+                <td>${escapeHtml(a.foundedYear)}</td>
+                <td>${escapeHtml(a.lineType)}</td>
+                <td><strong>${a.publicDimensionScores.architectureStability} / 25</strong></td>
+                <td>${escapeHtml(a.speedBenchmarkStatus)}</td>
+              </tr>`
+                )
+                .join("\n")}
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:1.25rem;">延伸阅读：<a href="${prefix}blog/backup-strategy/index.html">为什么老用户习惯配置主备双机场？</a></p>
+      </div>
+    </section>`;
+
+    pages.push({
+      relPath,
+      title,
+      desc,
+      keywords: "稳定机场排行,IEPL专线机场,稳定梯子推荐",
+      cat: "ranking",
+      catLabel: "机场排行",
+      html: renderPage({
+        relFilePath: relPath,
+        title,
+        description: desc,
+        activeNav: "ranking",
+        breadcrumbs: [
+          { label: "首页", relPath: "index.html" },
+          { label: "排行榜", relPath: "ranking/overall/index.html" },
+          { label: "稳定性榜" }
+        ],
+        bodyHtml
+      })
+    });
+  }
+
+  return pages;
+}
+
+export function buildAirportAndReviewPages() {
+  const pages: Array<{ relPath: string; html: string; title: string; desc: string; keywords: string; cat: string; catLabel: string }> = [];
+
+  // Directories: airport/index.html and review/index.html
+  {
+    const relPath = "airport/index.html";
+    const prefix = prefixForPath(relPath);
+    const title = "机场资料数据库目录：公开套餐、协议与核验状态 - Fastizi.blog";
+    const desc = "集中查阅已建档 VPN 机场的套餐明细、节点地区、支持协议、设备并发限制与资料核验状态。";
+    const bodyHtml = `
+    <section class="section">
+      <div class="container">
+        <h1>机场结构化资料数据库</h1>
+        <p class="hero-lead">本资料库统一管理各机场品牌的公开套餐、每 GB 折算单价、协议支持与数据来源，为推荐专题、排行榜与横向比较工具提供唯一数据源。</p>
+        <div class="grid grid-2">
+          ${AIRPORTS.map((a) => renderAirportCard(a, prefix)).join("\n")}
+        </div>
+      </div>
+    </section>`;
+    pages.push({
+      relPath,
+      title,
+      desc,
+      keywords: "机场数据库,机场套餐价格,VPN机场参数",
+      cat: "airport",
+      catLabel: "机场资料库",
+      html: renderPage({
+        relFilePath: relPath,
+        title,
+        description: desc,
+        activeNav: "other",
+        breadcrumbs: [{ label: "首页", relPath: "index.html" }, { label: "机场资料库" }],
+        bodyHtml
+      })
+    });
+  }
+
+  {
+    const relPath = "review/index.html";
+    const prefix = prefixForPath(relPath);
+    const title = "独立机场评测中心：优缺点、适用人群与风险提示 - Fastizi.blog";
+    const desc = "阅读各主流机场品牌的 17 项标准化独立评测，清晰区分官方公开资料与尚未核实信息。";
+    const bodyHtml = `
+    <section class="section">
+      <div class="container">
+        <h1>独立机场评测汇总</h1>
+        <p class="hero-lead">每篇评测严格遵循标准化模板撰写，区分“官方公开资料”、“编辑整理资料”与“尚未核实资料”，不将商家宣传直接包装为实测结论。</p>
+        <div class="grid grid-2">
+          ${AIRPORTS.map((a) => renderAirportCard(a, prefix)).join("\n")}
+        </div>
+      </div>
+    </section>`;
+    pages.push({
+      relPath,
+      title,
+      desc,
+      keywords: "机场评测,VPN机场评价,梯子测评",
+      cat: "review",
+      catLabel: "独立评测",
+      html: renderPage({
+        relFilePath: relPath,
+        title,
+        description: desc,
+        activeNav: "review",
+        breadcrumbs: [{ label: "首页", relPath: "index.html" }, { label: "独立评测" }],
+        bodyHtml
+      })
+    });
+  }
+
+  // Individual Airport Profiles & Reviews
+  for (const airport of AIRPORTS) {
+    const others = AIRPORTS.filter((x) => x.id !== airport.id).slice(0, 3);
+
+    // 1. Airport Profile Page (/airport/[slug]/)
+    {
+      const relPath = `airport/${airport.slug}/index.html`;
+      const prefix = prefixForPath(relPath);
+      const title = `${airport.name}资料库：全系套餐价格、流量与线路参数 - Fastizi.blog`;
+      const desc = `${airport.name} 结构化参数档案：包含各套餐周期、每 GB 成本核算、协议列表、支付方式与公开来源记录。`;
+
+      const bodyHtml = `
+      <section class="section">
+        <div class="container">
+          <div class="card-meta" style="margin-bottom:0.5rem;">
+            ${formatStatusBadge(airport.testStatus)}
+            <span class="badge badge-neutral">最近核验：${escapeHtml(airport.lastVerified || TODAY)}</span>
+          </div>
+          <h1>${escapeHtml(airport.name)} 资料档案与套餐参数</h1>
+          <p class="hero-lead">${escapeHtml(airport.description)}</p>
+          <p>如需阅读优缺点深度分析与购买前建议，请前往 <a href="${prefix}review/${airport.slug}/index.html"><strong>${escapeHtml(airport.name)} 独立评测页</strong></a>；如需与其他品牌同屏对比，请打开 <a href="${prefix}compare/index.html">机场横向对比工具</a>。</p>
+
+          <h2>核心基础规格</h2>
+          <div class="table-wrap">
+            <table>
+              <tbody>
+                <tr><th>线路架构</th><td>${escapeHtml(airport.lineType)}</td></tr>
+                <tr><th>成立 / 运营记录</th><td>${escapeHtml(airport.foundedYear)}</td></tr>
+                <tr><th>参考起步价</th><td>${escapeHtml(formatStartingPrice(airport))}</td></tr>
+                <tr><th>支持协议</th><td>${escapeHtml(airport.protocols.join(" / "))}</td></tr>
+                <tr><th>覆盖地区</th><td>${escapeHtml(airport.regions.join("、"))}</td></tr>
+                <tr><th>在线设备策略</th><td>${escapeHtml(airport.deviceLimit || "尚未核实")}</td></tr>
+                <tr><th>支付方式</th><td>${escapeHtml(airport.paymentMethods.join("、"))}</td></tr>
+                <tr><th>实测测速状态</th><td>${escapeHtml(airport.speedBenchmarkStatus)}</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 style="margin-top:1.75rem;">套餐明细与每 GB 折算表</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>套餐名称</th>
+                  <th>周期</th>
+                  <th>公开参考价</th>
+                  <th>配额流量</th>
+                  <th>倍率</th>
+                  <th>每 GB 折算</th>
+                  <th>核验状态</th>
+                  <th>备注</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${airport.plans
+                  .map((p) => {
+                    const cost = calculateCostPerGBCNY(p);
+                    return `<tr>
+                  <td><strong>${escapeHtml(p.name)}</strong></td>
+                  <td>${escapeHtml(formatCycle(p.cycle))}</td>
+                  <td>${escapeHtml(formatPrice(p))}</td>
+                  <td>${p.trafficGB > 0 ? `${p.trafficGB} GB` : "尚未核实"}</td>
+                  <td>${p.multiplier}x</td>
+                  <td>${cost !== null ? `约 ¥${cost.toFixed(3)}/GB` : "不适用 / 未核实"}</td>
+                  <td>${p.verified ? "已核对公开数据" : "尚未核实"}</td>
+                  <td>${escapeHtml(p.note || p.bandwidthNote)}</td>
+                </tr>`;
+                  })
+                  .join("\n")}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card card-muted" style="margin-top:1.5rem;">
+            <h3>数据来源与更新记录</h3>
+            <ul>
+              ${airport.sources.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}
+            </ul>
+            <p class="section-subtitle">档案维护人：Fastizi.blog 编辑整理 · 最后核验日期：${escapeHtml(airport.lastVerified || TODAY)}</p>
+          </div>
+        </div>
+      </section>`;
+
+      pages.push({
+        relPath,
+        title,
+        desc,
+        keywords: `${airport.name}套餐,${airport.name}价格,${airport.name}参数`,
+        cat: "airport",
+        catLabel: "机场档案",
+        html: renderPage({
+          relFilePath: relPath,
+          title,
+          description: desc,
+          activeNav: "other",
+          breadcrumbs: [
+            { label: "首页", relPath: "index.html" },
+            { label: "资料库", relPath: "airport/index.html" },
+            { label: airport.name }
+          ],
+          bodyHtml
+        })
+      });
+    }
+
+    // 2. Independent Review Page (/review/[slug]/) — ALL 17 Section 10 items!
+    {
+      const relPath = `review/${airport.slug}/index.html`;
+      const prefix = prefixForPath(relPath);
+      const title = `${airport.name}深度评测：套餐价格、线路解析与优缺点核验 - Fastizi.blog`;
+      const desc = `${airport.name} 独立评测报告：梳理官方公开套餐、每 GB 成本、协议客户端支持、AI 与流媒体解锁声明及购买前注意事项。`;
+      const bestPlan = getBestVerifiedMonthlyPlan(airport);
+      const oneLineVerdict = bestPlan
+        ? `${airport.name} 主打 ${airport.lineType}，已核实月付最低约 ¥${bestPlan.costPerGB.toFixed(3)}/GB（${bestPlan.plan.name}），适合 ${airport.suitableFor[0]}；实时晚高峰速度尚未实测。`
+        : `${airport.name} 主打 ${airport.lineType}，覆盖 ${airport.regions.length} 类主要区域，目前部分实时价格与实际测速表现仍标记为尚未核实。`;
+
+      const bodyHtml = `
+      <div class="container">
+        <div class="article-layout">
+          <article class="article-body">
+            <div class="card-meta" style="margin-bottom:0.65rem;">
+              ${formatStatusBadge(airport.testStatus)}
+              <span class="badge badge-neutral">公开结构分 ${getOverallScore(airport)}/100</span>
+            </div>
+            <h1>${escapeHtml(airport.name)} 独立评测与资料核验</h1>
+
+            <div class="article-meta">
+              <span><strong>资料性质：</strong>官方公开资料 + 编辑结构化整理</span>
+              <span><strong>实测状况：</strong>${escapeHtml(airport.speedBenchmarkStatus)}</span>
+              <span><strong>最后核验日期：</strong>${escapeHtml(airport.lastVerified || TODAY)}</span>
+            </div>
+
+            <div class="callout">
+              <strong>一句话结论：</strong>${escapeHtml(oneLineVerdict)}
+            </div>
+
+            <h2 id="intro">一、机场基本介绍</h2>
+            <p>${escapeHtml(airport.description)}</p>
+            <ul>
+              <li><strong>运营历史参考：</strong>${escapeHtml(airport.foundedYear)}</li>
+              <li><strong>支付方式：</strong>${escapeHtml(airport.paymentMethods.join("、"))}</li>
+              <li><strong>官方参考入口：</strong>${airport.officialUrl ? `<code>${escapeHtml(airport.officialUrl)}</code>（注意核验防钓鱼镜像）` : "尚未核实"}</li>
+            </ul>
+
+            <h2 id="plans">二、套餐价格表（含核验区分）</h2>
+            <div class="table-wrap" style="margin-bottom:1.25rem;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>套餐</th>
+                    <th>周期</th>
+                    <th>参考价格</th>
+                    <th>流量（倍率）</th>
+                    <th>并发限制</th>
+                    <th>核验标注</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${airport.plans
+                    .map(
+                      (p) => `<tr>
+                    <td><strong>${escapeHtml(p.name)}</strong></td>
+                    <td>${escapeHtml(formatCycle(p.cycle))}</td>
+                    <td>${escapeHtml(formatPrice(p))}</td>
+                    <td>${p.trafficGB > 0 ? `${p.trafficGB} GB（${p.multiplier}x）` : "尚未核实"}</td>
+                    <td>${escapeHtml(p.deviceLimit)}</td>
+                    <td>${p.verified ? "官方公开资料" : "尚未核实"}</td>
+                  </tr>`
+                    )
+                    .join("\n")}
+                </tbody>
+              </table>
+            </div>
+
+            <h2 id="network">三、节点与线路资料</h2>
+            <p><strong>线路类型（官方公开资料）：</strong>${escapeHtml(airport.lineType)}。</p>
+            <p><strong>覆盖地区：</strong>${escapeHtml(airport.regions.join("、"))}。</p>
+            <p><strong>实测与速率说明（尚未核实资料）：</strong>${escapeHtml(airport.speedBenchmarkStatus)}。本站不将官方标注的端口峰值速率当作实际晚高峰测速结果。</p>
+
+            <h2 id="clients">四、客户端支持</h2>
+            <p><strong>支持协议：</strong>${escapeHtml(airport.protocols.join("、"))}。</p>
+            <p><strong>推荐兼容客户端：</strong>${escapeHtml(airport.clients.join("、"))}。配置方法可参考 <a href="${prefix}guides/windows/index.html">Windows 教程</a> 或 <a href="${prefix}guides/ios/index.html">iOS 小火箭教程</a>。</p>
+
+            <h2 id="unlock">五、AI 与流媒体支持</h2>
+            <ul>
+              <li><strong>AI 服务支持（官方/公开声明）：</strong>${escapeHtml((airport.aiSupport || ["尚未核实"]).join("；"))}</li>
+              <li><strong>流媒体支持（官方/公开声明）：</strong>${escapeHtml((airport.streamingSupport || ["尚未核实"]).join("；"))}</li>
+            </ul>
+
+            <h2 id="pros-cons">六、优点与缺点分析（编辑整理资料）</h2>
+            <div class="pros-cons" style="margin-bottom:1.25rem;">
+              <div class="pros-box">
+                <strong>主要优点</strong>
+                <ul>${airport.advantages.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
+              </div>
+              <div class="cons-box">
+                <strong>主要缺点</strong>
+                <ul>${airport.disadvantages.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
+              </div>
+            </div>
+
+            <h2 id="audience">七、适合人群</h2>
+            <ul>${airport.suitableFor.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
+
+            <h2 id="cautions">八、购买前注意事项</h2>
+            <ul>${airport.cautions.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
+
+            <h2 id="faq">九、常见疑问（FAQ）</h2>
+            <div class="faq-list" style="margin-bottom:1.5rem;">
+              <details class="faq-item" open>
+                <summary>${escapeHtml(airport.name)} 建议直接年付购买吗？</summary>
+                <p>除非你已经通过月付或短期套餐验证了本地宽带匹配度，否则任何机场均建议优先采用月付/季付控制风险。</p>
+              </details>
+              <details class="faq-item">
+                <summary>为什么页面中标注部分速率为“尚未核实”？</summary>
+                <p>按照 Fastizi.blog 编辑政策，未由编辑团队在统一环境中完成连续实测的数据绝不虚构填写，只展示公开可追溯的官方与社区参考参数。</p>
+              </details>
+            </div>
+
+            <h2 id="compare-others">十、相关机场比较</h2>
+            <p>如果你想把 ${escapeHtml(airport.name)} 与其他主流品牌并排比较价格与设备限制，请打开 <a href="${prefix}compare/index.html">机场横向对比工具</a>，或直接查看以下相关评测：</p>
+            <ul>
+              ${others.map((o) => `<li><a href="${prefix}review/${o.slug}/index.html">${escapeHtml(o.name)} 独立评测</a>（${escapeHtml(formatStartingPrice(o))}）</li>`).join("")}
+            </ul>
+
+            <h2 id="sources">十一、数据来源与最后核验日期</h2>
+            <ul>${airport.sources.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ul>
+            <p><strong>最后核验日期：</strong>${escapeHtml(airport.lastVerified || TODAY)}</p>
+          </article>
+
+          <aside class="sidebar">
+            <div class="sidebar-box">
+              <h3>评测目录</h3>
+              <ul>
+                <li><a href="#intro">一、机场基本介绍</a></li>
+                <li><a href="#plans">二、套餐价格表</a></li>
+                <li><a href="#network">三、节点与线路资料</a></li>
+                <li><a href="#clients">四、客户端支持</a></li>
+                <li><a href="#unlock">五、AI 与流媒体支持</a></li>
+                <li><a href="#pros-cons">六、优点与缺点分析</a></li>
+                <li><a href="#audience">七、适合人群</a></li>
+                <li><a href="#cautions">八、购买前注意事项</a></li>
+                <li><a href="#faq">九、FAQ</a></li>
+                <li><a href="#sources">十一、数据来源</a></li>
+              </ul>
+            </div>
+            <div class="sidebar-box">
+              <h3>关联入口</h3>
+              <ul>
+                <li><a href="${prefix}airport/${airport.slug}/index.html">${escapeHtml(airport.name)} 参数档案</a></li>
+                <li><a href="${prefix}compare/index.html">横向比较工具</a></li>
+                <li><a href="${prefix}ranking/overall/index.html">综合排行榜</a></li>
+                <li><a href="${prefix}ranking/value/index.html">性价比每 GB 榜</a></li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>`;
+
+      pages.push({
+        relPath,
+        title,
+        desc,
+        keywords: `${airport.name}评测,${airport.name}怎么样,${airport.name}机场`,
+        cat: "review",
+        catLabel: "独立评测",
+        html: renderPage({
+          relFilePath: relPath,
+          title,
+          description: desc,
+          activeNav: "review",
+          ogType: "article",
+          breadcrumbs: [
+            { label: "首页", relPath: "index.html" },
+            { label: "机场评测", relPath: "review/index.html" },
+            { label: airport.name }
+          ],
+          schemas: [
+            {
+              "@context": "https://schema.org",
+              "@type": "Article",
+              headline: `${airport.name} 独立评测与资料核验`,
+              description: desc,
+              datePublished: airport.lastVerified || TODAY,
+              dateModified: airport.lastVerified || TODAY,
+              author: { "@type": "Organization", name: "Fastizi.blog" },
+              mainEntityOfPage: canonicalUrl(relPath)
+            }
+          ],
+          bodyHtml
+        })
+      });
+    }
+  }
+
+  return pages;
+}
+
+export function buildComparePage() {
+  const relPath = "compare/index.html";
+  const prefix = prefixForPath(relPath);
+  const title = "机场横向对比工具：价格、每GB成本、协议与解锁一屏比较 - Fastizi.blog";
+  const desc = "在线对比 2–4 家机场或 VPN 机场的套餐价格、月付流量、每 GB 成本、线路协议、设备限制与 AI/流媒体支持情况。";
+
+  const defaults = AIRPORTS.slice(0, 3);
+
+  const staticFallbackTable = `
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>比较维度</th>
+          ${defaults.map((a) => `<th>${escapeHtml(a.name)}</th>`).join("")}
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th>核心线路</th>${defaults.map((a) => `<td>${escapeHtml(a.lineType)}</td>`).join("")}</tr>
+        <tr><th>起步参考价</th>${defaults.map((a) => `<td><strong>${escapeHtml(formatStartingPrice(a))}</strong></td>`).join("")}</tr>
+        <tr><th>代表月付流量</th>${defaults.map((a) => `<td>${escapeHtml(getRepresentativeTraffic(a))}</td>`).join("")}</tr>
+        <tr><th>每 GB 成本</th>${defaults
+          .map((a) => {
+            const best = getBestVerifiedMonthlyPlan(a);
+            return `<td>${best ? `约 ¥${best.costPerGB.toFixed(3)}/GB（${escapeHtml(best.plan.name)}）` : "尚未核实"}</td>`;
+          })
+          .join("")}</tr>
+        <tr><th>支持协议</th>${defaults.map((a) => `<td>${escapeHtml(a.protocols.join(" / "))}</td>`).join("")}</tr>
+        <tr><th>设备限制</th>${defaults.map((a) => `<td>${escapeHtml(a.deviceLimit || "尚未核实")}</td>`).join("")}</tr>
+        <tr><th>详细评测</th>${defaults.map((a) => `<td><a href="${prefix}review/${a.slug}/index.html">查看评测</a></td>`).join("")}</tr>
+      </tbody>
+    </table>
+  </div>`;
+
+  const bodyHtml = `
+  <section class="section">
+    <div class="container">
+      <h1>机场横向比较工具（支持 2–4 家同屏对比）</h1>
+      <p class="hero-lead">所有对比维度均直接读取自统一机场资料库（<code>src/data/airports.ts</code>）。你可以增减候选品牌，快速核对月付成本、协议差异与限制条款。</p>
+
+      <div class="control-bar">
+        <label for="compare-add-select" class="sr-only">选择要加入对比的机场</label>
+        <select id="compare-add-select" class="select">
+          <option value="">选择要加入对比的机场...</option>
+        </select>
+        <button id="compare-add-btn" type="button" class="btn btn-primary btn-sm">添加到对比</button>
+        <button id="compare-reset-btn" type="button" class="btn btn-secondary btn-sm">恢复默认对比</button>
+        <span id="compare-status" class="section-subtitle">默认展示前 3 家已核实品牌</span>
+      </div>
+
+      <div id="compare-app">
+        ${staticFallbackTable}
+      </div>
+
+      <div class="card card-muted" style="margin-top:1.75rem;">
+        <h3>对比指标说明</h3>
+        <ul>
+          <li>美元套餐按 1 USD ≈ ${USD_TO_CNY_REF} CNY 进行参考折算，实时汇率以支付渠道扣款为准。</li>
+          <li>每 GB 成本仅基于“已核实的月付套餐”自动核算，不包含不限时按量包与未核实档位。</li>
+          <li>更多排行榜请查看 <a href="${prefix}ranking/overall/index.html">综合排行榜</a> 与 <a href="${prefix}ranking/value/index.html">性价比排行榜</a>。</li>
+        </ul>
+      </div>
+    </div>
+  </section>`;
+
+  return {
+    relPath,
+    title,
+    desc,
+    keywords: "机场对比,机场比较工具,性价比机场对比",
+    cat: "compare",
+    catLabel: "横向对比",
+    html: renderPage({
+      relFilePath: relPath,
+      title,
+      description: desc,
+      activeNav: "compare",
+      breadcrumbs: [{ label: "首页", relPath: "index.html" }, { label: "机场横向比较" }],
+      extraScripts: ["js/airports-data.js", "js/compare.js"],
+      bodyHtml
+    })
+  };
+}
+
+export function buildEditorialPages() {
+  const pages: Array<{ relPath: string; html: string; title: string; desc: string; keywords: string; cat: string; catLabel: string }> = [];
+
+  const hubs: Array<{
+    section: EditorialArticle["section"];
+    title: string;
+    desc: string;
+    h1: string;
+    lead: string;
+    nav: "guides" | "blog" | "other";
+    catLabel: string;
+  }> = [
+    {
+      section: "guides",
+      title: "VPN与代理客户端新手使用教程中心（全平台） - Fastizi.blog",
+      desc: "涵盖 Windows、Android、iOS（Shadowrocket）、macOS 主流代理客户端下载、订阅导入与常见故障排查教程。",
+      h1: "全平台 VPN 与代理客户端使用教程中心",
+      lead: "从安装正版开源客户端到导入机场订阅、开启规则分流与排查订阅报错，按你的设备平台选择对应教程即可快速上手。",
+      nav: "guides",
+      catLabel: "使用教程"
+    },
+    {
+      section: "blog",
+      title: "选型指南与避坑博客文章列表 - Fastizi.blog",
+      desc: "围绕新手选机场、每 GB 成本计算、VPN 机场差异、AI 节点防风控与主备容灾搭配的原创深度文章。",
+      h1: "机场选型指南与深度专题文章",
+      lead: "所有文章围绕用户真实搜索意图撰写，坚持先给结论、再拆解技术原理与可验证依据，拒绝拼凑洗稿。",
+      nav: "blog",
+      catLabel: "博客文章"
+    },
+    {
+      section: "glossary",
+      title: "机场与代理技术知识百科（术语表） - Fastizi.blog",
+      desc: "系统解释 IEPL/IPLC 专线、CN2 GIA、AS9929、Shadowsocks/Trojan/Reality/Hysteria 2、流量倍率与原生 IP 等专业术语。",
+      h1: "机场节点与代理网络知识百科",
+      lead: "读懂机场详情页里的专业参数：线路简称、协议代号、倍率扣费与 IP 类型不再一头雾水。",
+      nav: "other",
+      catLabel: "知识百科"
+    }
+  ];
+
+  for (const hub of hubs) {
+    const relPath = `${hub.section}/index.html`;
+    const prefix = prefixForPath(relPath);
+    const list = EDITORIAL_ARTICLES.filter((a) => a.section === hub.section);
+    const bodyHtml = `
+    <section class="section">
+      <div class="container">
+        <h1>${escapeHtml(hub.h1)}</h1>
+        <p class="hero-lead">${escapeHtml(hub.lead)}</p>
+        <div class="grid grid-2">
+          ${list
+            .map(
+              (a) => `<article class="card">
+            <div class="card-meta">
+              <span class="badge badge-info">${escapeHtml(a.categoryLabel)}</span>
+              <span>更新于 ${escapeHtml(a.updatedDate)}</span>
+            </div>
+            <h2 class="card-title"><a href="${prefix}${a.section}/${a.slug}/index.html">${escapeHtml(a.h1)}</a></h2>
+            <p>${escapeHtml(a.directAnswer)}</p>
+            <a class="btn btn-secondary btn-sm" href="${prefix}${a.section}/${a.slug}/index.html">阅读全文</a>
+          </article>`
+            )
+            .join("\n")}
+        </div>
+      </div>
+    </section>`;
+
+    pages.push({
+      relPath,
+      title: hub.title,
+      desc: hub.desc,
+      keywords: `${hub.catLabel},机场教程,机场百科`,
+      cat: hub.section,
+      catLabel: hub.catLabel,
+      html: renderPage({
+        relFilePath: relPath,
+        title: hub.title,
+        description: hub.desc,
+        activeNav: hub.nav,
+        breadcrumbs: [{ label: "首页", relPath: "index.html" }, { label: hub.catLabel }],
+        bodyHtml
+      })
+    });
+  }
+
+  for (const art of EDITORIAL_ARTICLES) {
+    const relPath = `${art.section}/${art.slug}/index.html`;
+    const prefix = prefixForPath(relPath);
+    const navMap = { guides: "guides", blog: "blog", glossary: "other" } as const;
+    const hubTitleMap = { guides: "使用教程", blog: "博客文章", glossary: "知识百科" } as const;
+
+    const bodyHtml = `
+    <div class="container">
+      <div class="article-layout">
+        <article class="article-body">
+          <span class="badge badge-info" style="margin-bottom:0.65rem;">${escapeHtml(art.categoryLabel)}</span>
+          <h1>${escapeHtml(art.h1)}</h1>
+          <div class="article-meta">
+            <span><strong>发布日期：</strong>${escapeHtml(art.publishedDate)}</span>
+            <span><strong>更新日期：</strong>${escapeHtml(art.updatedDate)}</span>
+            <span><strong>编辑：</strong>Fastizi.blog</span>
+          </div>
+
+          <div class="callout">
+            <strong>直接结论：</strong>${escapeHtml(art.directAnswer)}
+          </div>
+
+          ${art.sections
+            .map(
+              (sec) => `
+          <h2 id="${escapeHtml(sec.id)}">${escapeHtml(sec.heading)}</h2>
+          ${sec.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("\n")}
+          ${sec.bullets ? `<ul>${sec.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>` : ""}`
+            )
+            .join("\n")}
+
+          ${
+            art.faq && art.faq.length
+              ? `<h2>常见问题</h2>
+          <div class="faq-list" style="margin-bottom:1.25rem;">
+            ${art.faq
+              .map(
+                (f) => `<details class="faq-item" open>
+              <summary>${escapeHtml(f.q)}</summary>
+              <p>${escapeHtml(f.a)}</p>
+            </details>`
+              )
+              .join("\n")}
+          </div>`
+              : ""
+          }
+
+          <h2>参考资料来源</h2>
+          <ul>${art.sources.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ul>
+
+          <div class="card card-muted" style="margin-top:1.5rem;">
+            <h3>相关延伸阅读</h3>
+            <ul>
+              ${art.relatedLinks.map((l) => `<li><a href="${prefix}${l.path}">${escapeHtml(l.label)}</a></li>`).join("")}
+            </ul>
+          </div>
+        </article>
+
+        <aside class="sidebar">
+          <div class="sidebar-box">
+            <h3>文章目录</h3>
+            <ul>
+              ${art.sections.map((s) => `<li><a href="#${escapeHtml(s.id)}">${escapeHtml(s.heading)}</a></li>`).join("")}
+            </ul>
+          </div>
+          <div class="sidebar-box">
+            <h3>核心专题</h3>
+            <ul>
+              <li><a href="${prefix}recommend/beginner/index.html">新手入门机场推荐</a></li>
+              <li><a href="${prefix}ranking/value/index.html">性价比每 GB 排行榜</a></li>
+              <li><a href="${prefix}compare/index.html">机场横向对比工具</a></li>
+              <li><a href="${prefix}guides/index.html">全平台客户端教程</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>`;
+
+    const schemaType = art.section === "blog" ? "BlogPosting" : "Article";
+    pages.push({
+      relPath,
+      title: art.title,
+      desc: art.description,
+      keywords: `${art.h1},${art.categoryLabel}`,
+      cat: art.section,
+      catLabel: hubTitleMap[art.section],
+      html: renderPage({
+        relFilePath: relPath,
+        title: art.title,
+        description: art.description,
+        activeNav: navMap[art.section],
+        ogType: "article",
+        breadcrumbs: [
+          { label: "首页", relPath: "index.html" },
+          { label: hubTitleMap[art.section], relPath: `${art.section}/index.html` },
+          { label: art.h1 }
+        ],
+        schemas: [
+          {
+            "@context": "https://schema.org",
+            "@type": schemaType,
+            headline: art.h1,
+            description: art.description,
+            datePublished: art.publishedDate,
+            dateModified: art.updatedDate,
+            author: { "@type": "Organization", name: "Fastizi.blog" },
+            mainEntityOfPage: canonicalUrl(relPath)
+          }
+        ],
+        bodyHtml
+      })
+    });
+  }
+
+  return pages;
+}
+
+export function buildTrustAndUtilityPages() {
+  const pages: Array<{ relPath: string; html: string; title: string; desc: string; keywords: string; cat: string; catLabel: string; noindex?: boolean }> = [];
+
+  const trustDefs: Array<{
+    slug: string;
+    title: string;
+    desc: string;
+    h1: string;
+    sections: Array<{ heading: string; body: string[] }>;
+  }> = [
+    {
+      slug: "about",
+      title: "关于我们 - Fastizi.blog",
+      desc: "了解 Fastizi.blog 的定位、结构化机场数据库建设目标以及公开信息核验原则。",
+      h1: "关于 Fastizi.blog",
+      sections: [
+        {
+          heading: "站点定位",
+          body: [
+            "Fastizi.blog 是一个以中文网络工具与跨境代理技术科普、机场参数核验和全平台客户端教程为核心内容的静态资讯站。",
+            "我们致力于帮助普通用户在信息繁杂的市场中，以结构化、可复核的方式对比价格、流量倍率、协议兼容性与使用风险。"
+          ]
+        },
+        {
+          heading: "我们的原则（不虚构原则）",
+          body: [
+            "本站不虚构评测团队规模，不编造“十年资深测试实验室”履历，也不伪造任何测速跑分截图。",
+            "所有尚未经过实时核验或受用户本地宽带影响极大的指标，均明确标明为“尚未核实”。"
+          ]
+        }
+      ]
+    },
+    {
+      slug: "editorial-policy",
+      title: "编辑政策与评分规则说明 - Fastizi.blog",
+      desc: "公开说明 Fastizi.blog 的内容来源、机场推荐标准、排行榜计算公式、更新机制与商业推广披露准则。",
+      h1: "编辑政策、推荐标准与排名依据",
+      sections: [
+        {
+          heading: "1. 内容来源与分类标注",
+          body: [
+            "本站所有机场档案均明确区分三类来源：官方公开资料（官网套餐、服务条款）、编辑结构化整理（折算每 GB 单价与客户端适配梳理），以及尚未核实资料（如当前晚高峰速率、临时促销库存）。",
+            "绝不允许将商家的官方宣传口径直接描述为本站实测结果。"
+          ]
+        },
+        {
+          heading: "2. 推荐标准与排行榜计算依据",
+          body: [
+            "综合排行榜仅依据计费透明度、公开线路架构、协议生态与设备/解锁公开策略四项可核验维度加总，严禁编造测速评分。",
+            "性价比排行榜按“月付折算价格 ÷（月度流量 ÷ 倍率）”自动核算；年付、季付与不限时套餐不混入月付主榜，未核实套餐不参与自动排序。"
+          ]
+        },
+        {
+          heading: "3. 商业合作与联盟推广披露",
+          body: [
+            "网站运营未来可能包含部分服务商的联盟推广链接（Affiliate Links）。即使引入推广合作，品牌收录资格、缺点提示、尚未核实标注与每 GB 计算规则均独立执行，不接受付费篡改负面注意事项或虚构排名。"
+          ]
+        },
+        {
+          heading: "4. 更新与纠错机制",
+          body: [
+            "机场行业套餐与域名变化较快。每份档案均标注最近核验日期；如发现某品牌变更定价或停止运营，欢迎通过联系页面提交依据，编辑核对后将第一时间修正并更新日期。"
+          ]
+        }
+      ]
+    },
+    {
+      slug: "contact",
+      title: "联系方式与纠错反馈 - Fastizi.blog",
+      desc: "如何联系 Fastizi.blog 提交机场资料纠错、更新价格变动或反馈页面链接问题。",
+      h1: "联系方式与内容纠错",
+      sections: [
+        {
+          heading: "资料纠错与更新提交",
+          body: [
+            "如果你发现本站收录的机场套餐价格、流量倍率、服务条款或客户端教程已过期，请通过 GitHub 仓库 Issue 通道提交公开来源链接或截图说明，以便我们核验后同步更新。",
+            "GitHub 项目仓库：https://github.com/tangtang856/fastizi.blog"
+          ]
+        },
+        {
+          heading: "联系电子邮箱",
+          body: [
+            "站务与内容勘误联络邮箱：contact@fastizi.blog（请附带具体页面 URL 与需要核对的参数说明）。"
+          ]
+        }
+      ]
+    },
+    {
+      slug: "privacy-policy",
+      title: "隐私政策 - Fastizi.blog",
+      desc: "Fastizi.blog 隐私政策：静态网站访问机制、本地交互数据处理说明与第三方链接提示。",
+      h1: "隐私政策",
+      sections: [
+        {
+          heading: "数据收集说明",
+          body: [
+            "Fastizi.blog 为纯静态 HTML 内容网站，不提供用户注册登录，不要求输入个人身份证件、手机号或支付凭证。",
+            "站内搜索与机场横向比较工具均完全在您的浏览器本地内存运行，不会向本站服务器上传您的搜索关键词或对比选择记录。"
+          ]
+        },
+        {
+          heading: "服务器基础日志与第三方外链",
+          body: [
+            "网站托管服务商（如 Cloudflare Pages）可能基于安全防护和基础访问统计处理常规 HTTP 请求元数据（如 IP 与访问时间戳）。",
+            "点击站外第三方官网链接后，受目标网站的隐私条款约束，请在访问第三方网站时注意核验域名安全性。"
+          ]
+        }
+      ]
+    },
+    {
+      slug: "disclaimer",
+      title: "免责声明 - Fastizi.blog",
+      desc: "Fastizi.blog 免责声明：技术科普性质、信息时效性局限以及合法合规使用提醒。",
+      h1: "免责声明",
+      sections: [
+        {
+          heading: "内容参考性质",
+          body: [
+            "Fastizi.blog 所刊载的代理软件教程、网络架构科普及第三方机场资料整理，仅用于跨境网络技术研究与信息对比参考，不构成对任何第三方服务的担保或诱导购买承诺。"
+          ]
+        },
+        {
+          heading: "第三方风险与合规义务",
+          body: [
+            "第三方机场服务的价格、可用性及域名存在随时变动甚至停运风险，请务必遵循月付试错原则并自行承担消费决策责任。",
+            "请遵守所在国家与地区的法律法规，切勿将任何网络工具用于违法违规用途。"
+          ]
+        }
+      ]
+    }
+  ];
+
+  for (const item of trustDefs) {
+    const relPath = `${item.slug}/index.html`;
+    const bodyHtml = `
+    <div class="container">
+      <div class="article-layout">
+        <article class="article-body">
+          <h1>${escapeHtml(item.h1)}</h1>
+          <div class="article-meta"><span>最近更新：${TODAY}</span><span>适用域名：fastizi.blog</span></div>
+          ${item.sections
+            .map(
+              (s) => `<h2>${escapeHtml(s.heading)}</h2>${s.body.map((p) => `<p>${escapeHtml(p)}</p>`).join("\n")}`
+            )
+            .join("\n")}
+        </article>
+        <aside class="sidebar">
+          <div class="sidebar-box">
+            <h3>合规与站点信息</h3>
+            <ul>
+              <li><a href="../editorial-policy/index.html">编辑政策与排名规则</a></li>
+              <li><a href="../about/index.html">关于我们</a></li>
+              <li><a href="../contact/index.html">联系方式</a></li>
+              <li><a href="../privacy-policy/index.html">隐私政策</a></li>
+              <li><a href="../disclaimer/index.html">免责声明</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>`;
+
+    pages.push({
+      relPath,
+      title: item.title,
+      desc: item.desc,
+      keywords: `${item.h1},Fastizi.blog`,
+      cat: "trust",
+      catLabel: "站点说明",
+      html: renderPage({
+        relFilePath: relPath,
+        title: item.title,
+        description: item.desc,
+        activeNav: "other",
+        breadcrumbs: [{ label: "首页", relPath: "index.html" }, { label: item.h1 }],
+        bodyHtml
+      })
+    });
+  }
+
+  // Search Page (noindex, follow; works offline via js/search-index.js)
+  {
+    const relPath = "search/index.html";
+    const title = "站内搜索：快速检索机场评测、教程与百科 - Fastizi.blog";
+    const desc = "在 Fastizi.blog 站内快速检索机场推荐专题、品牌评测、每 GB 排行、客户端教程与知识百科。";
+    const bodyHtml = `
+    <section class="section">
+      <div class="container">
+        <h1>站内搜索</h1>
+        <p class="hero-lead">输入关键词即时检索机场评测、选型文章、使用教程与百科词条（本地零延迟运行）。</p>
+        <div class="control-bar">
+          <label for="search-input" class="sr-only">搜索关键词</label>
+          <input id="search-input" class="input" type="search" placeholder="输入关键词，例如：Just My Socks、性价比、Clash、IPLC、ChatGPT...">
+          <label for="search-category" class="sr-only">按栏目筛选</label>
+          <select id="search-category" class="select">
+            <option value="all">全部栏目</option>
+            <option value="recommend">机场推荐专题</option>
+            <option value="ranking">排行榜</option>
+            <option value="review">独立评测</option>
+            <option value="airport">资料档案</option>
+            <option value="guides">使用教程</option>
+            <option value="blog">博客文章</option>
+            <option value="glossary">知识百科</option>
+          </select>
+        </div>
+        <p id="search-count" class="section-subtitle" style="margin-bottom:1rem;"></p>
+        <div id="search-results">
+          <p>正在加载站内索引...</p>
+        </div>
+      </div>
+    </section>`;
+
+    pages.push({
+      relPath,
+      title,
+      desc,
+      keywords: "站内搜索,Fastizi.blog",
+      cat: "utility",
+      catLabel: "搜索",
+      noindex: true,
+      html: renderPage({
+        relFilePath: relPath,
+        title,
+        description: desc,
+        activeNav: "other",
+        noindex: true,
+        breadcrumbs: [{ label: "首页", relPath: "index.html" }, { label: "站内搜索" }],
+        extraScripts: ["js/search-index.js", "js/search.js"],
+        bodyHtml
+      })
+    });
+  }
+
+  // 404 Page (noindex, excluded from sitemap)
+  {
+    const relPath = "404.html";
+    const title = "页面未找到 (404) - Fastizi.blog";
+    const desc = "您访问的页面可能已移动或不存在，请返回 Fastizi.blog 首页或使用站内搜索查找所需机场资讯。";
+    const bodyHtml = `
+    <section class="section">
+      <div class="container">
+        <div class="empty-state">
+          <h1>404 · 页面未找到</h1>
+          <p>抱歉，您访问的页面不存在或路径已调整。您可以返回首页、浏览排行榜或前往站内搜索。</p>
+          <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;margin-top:1rem;">
+            <a class="btn btn-primary" href="index.html">返回首页</a>
+            <a class="btn btn-secondary" href="ranking/overall/index.html">综合排行榜</a>
+            <a class="btn btn-secondary" href="search/index.html">站内搜索</a>
+          </div>
+        </div>
+      </div>
+    </section>`;
+
+    pages.push({
+      relPath,
+      title,
+      desc,
+      keywords: "404",
+      cat: "utility",
+      catLabel: "404",
+      noindex: true,
+      html: renderPage({
+        relFilePath: relPath,
+        title,
+        description: desc,
+        activeNav: "other",
+        noindex: true,
+        bodyHtml
+      })
+    });
+  }
+
+  return pages;
+}

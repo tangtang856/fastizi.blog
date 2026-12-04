@@ -1,0 +1,307 @@
+import type { Airport, Plan } from "../../src/data/airports";
+import { calculateCostPerGBCNY, getOverallScore, toMonthlyCNY } from "../../src/data/airports";
+
+export const SITE_DOMAIN = "https://fastizi.blog";
+export const SITE_NAME = "Fastizi.blog";
+export const TODAY = "2026-12-04";
+export const INDEXNOW_KEY = "f4a9c2e81b7d4039a6e5c1f82d9b4703";
+
+export function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+export function prefixForPath(relFilePath: string): string {
+  const parts = relFilePath.split("/").filter(Boolean);
+  const depth = Math.max(0, parts.length - 1);
+  return "../".repeat(depth);
+}
+
+export function canonicalUrl(relFilePath: string): string {
+  if (relFilePath === "index.html") return `${SITE_DOMAIN}/`;
+  if (relFilePath === "404.html") return `${SITE_DOMAIN}/404.html`;
+  if (relFilePath.endsWith("/index.html")) {
+    return `${SITE_DOMAIN}/${relFilePath.slice(0, -"index.html".length)}`;
+  }
+  return `${SITE_DOMAIN}/${relFilePath}`;
+}
+
+export function formatCycle(cycle: Plan["cycle"]): string {
+  const map: Record<Plan["cycle"], string> = {
+    monthly: "月付",
+    quarterly: "季付",
+    annual: "年付",
+    "one-time": "不限时按量"
+  };
+  return map[cycle];
+}
+
+export function formatPrice(plan: Plan): string {
+  if (plan.price <= 0) return "以官网结算为准";
+  return plan.currency === "USD" ? `$${plan.price.toFixed(2)}` : `¥${plan.price}`;
+}
+
+export function formatStartingPrice(airport: Airport): string {
+  if (!airport.startingPrice) return "尚未核实";
+  return airport.currency === "USD"
+    ? `$${airport.startingPrice.toFixed(2)}/月起`
+    : `¥${airport.startingPrice}/月起`;
+}
+
+export function formatStatusBadge(status: Airport["testStatus"]): string {
+  if (status === "tested") return '<span class="badge badge-success">含实测记录</span>';
+  if (status === "official-data") return '<span class="badge badge-info">官方公开资料（测速尚未核实）</span>';
+  return '<span class="badge badge-warn">部分资料尚未核实</span>';
+}
+
+export function formatStatusText(status: Airport["testStatus"]): string {
+  if (status === "tested") return "含实测记录";
+  if (status === "official-data") return "官方公开资料（未包含实时测速）";
+  return "尚未核实（仅参考历史公开档案）";
+}
+
+export function getBestVerifiedMonthlyPlan(airport: Airport): { plan: Plan; costPerGB: number } | null {
+  let best: { plan: Plan; costPerGB: number } | null = null;
+  for (const plan of airport.plans) {
+    if (plan.cycle !== "monthly" || !plan.verified) continue;
+    const c = calculateCostPerGBCNY(plan);
+    if (c !== null && (!best || c < best.costPerGB)) {
+      best = { plan, costPerGB: c };
+    }
+  }
+  return best;
+}
+
+export function getRepresentativeTraffic(airport: Airport): string {
+  const monthly = airport.plans.find((p) => p.cycle === "monthly" && p.trafficGB > 0);
+  if (monthly) return `${monthly.trafficGB}GB/月（${monthly.name}）`;
+  const first = airport.plans[0];
+  if (first && first.trafficGB > 0) return `${first.trafficGB}GB（${formatCycle(first.cycle)}）`;
+  return "尚未核实";
+}
+
+export interface BreadcrumbItem {
+  label: string;
+  relPath?: string;
+}
+
+export interface PageMeta {
+  relFilePath: string;
+  title: string;
+  description: string;
+  activeNav: "home" | "recommend" | "ranking" | "review" | "compare" | "guides" | "blog" | "other";
+  noindex?: boolean;
+  ogType?: "website" | "article";
+  breadcrumbs?: BreadcrumbItem[];
+  schemas?: Record<string, unknown>[];
+  extraScripts?: string[];
+  bodyHtml: string;
+}
+
+export function renderBreadcrumbHtml(items: BreadcrumbItem[] | undefined, prefix: string): string {
+  if (!items || items.length === 0) return "";
+  const lis = items
+    .map((item, idx) => {
+      const isLast = idx === items.length - 1;
+      if (isLast || !item.relPath) {
+        return `<li aria-current="page">${escapeHtml(item.label)}</li>`;
+      }
+      return `<li><a href="${prefix}${item.relPath}">${escapeHtml(item.label)}</a></li>`;
+    })
+    .join("");
+  return `<nav class="breadcrumb" aria-label="面包屑导航"><div class="container"><ol>${lis}</ol></div></nav>`;
+}
+
+export function buildBreadcrumbSchema(items: BreadcrumbItem[] | undefined): Record<string, unknown> | null {
+  if (!items || items.length === 0) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.label,
+      ...(item.relPath ? { item: canonicalUrl(item.relPath) } : {})
+    }))
+  };
+}
+
+export function renderPage(meta: PageMeta): string {
+  const prefix = prefixForPath(meta.relFilePath);
+  const canUrl = canonicalUrl(meta.relFilePath);
+  const robots = meta.noindex ? "noindex, nofollow" : "index, follow";
+  const ogType = meta.ogType || "website";
+
+  const schemas: Record<string, unknown>[] = [...(meta.schemas || [])];
+  const bcSchema = buildBreadcrumbSchema(meta.breadcrumbs);
+  if (bcSchema) schemas.push(bcSchema);
+
+  const schemaScripts = schemas
+    .map((s) => `<script type="application/ld+json">${JSON.stringify(s)}</script>`)
+    .join("\n  ");
+
+  const extraScripts = (meta.extraScripts || [])
+    .map((s) => `<script src="${prefix}${s}" defer></script>`)
+    .join("\n  ");
+
+  const navItems: Array<{ key: PageMeta["activeNav"]; label: string; path: string }> = [
+    { key: "home", label: "首页", path: "index.html" },
+    { key: "recommend", label: "机场推荐", path: "recommend/index.html" },
+    { key: "ranking", label: "机场排行", path: "ranking/overall/index.html" },
+    { key: "review", label: "机场评测", path: "review/index.html" },
+    { key: "compare", label: "机场对比", path: "compare/index.html" },
+    { key: "guides", label: "使用教程", path: "guides/index.html" },
+    { key: "blog", label: "博客文章", path: "blog/index.html" }
+  ];
+
+  const navHtml = navItems
+    .map((n) => {
+      const current = meta.activeNav === n.key ? ' aria-current="page"' : "";
+      return `<li><a href="${prefix}${n.path}"${current}>${n.label}</a></li>`;
+    })
+    .join("");
+
+  return `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${escapeHtml(meta.title)}</title>
+  <meta name="description" content="${escapeHtml(meta.description)}">
+  <meta name="robots" content="${robots}">
+  <link rel="canonical" href="${escapeHtml(canUrl)}">
+  <meta property="og:type" content="${ogType}">
+  <meta property="og:title" content="${escapeHtml(meta.title)}">
+  <meta property="og:description" content="${escapeHtml(meta.description)}">
+  <meta property="og:url" content="${escapeHtml(canUrl)}">
+  <meta property="og:site_name" content="${SITE_NAME}">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="${escapeHtml(meta.title)}">
+  <meta name="twitter:description" content="${escapeHtml(meta.description)}">
+  <link rel="icon" type="image/svg+xml" href="${prefix}images/favicon.svg">
+  <link rel="stylesheet" href="${prefix}css/style.css">
+  ${schemaScripts}
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="${prefix}index.html">
+        <span class="brand-badge" aria-hidden="true">F</span>
+        <span>Fastizi.blog</span>
+      </a>
+      <nav class="nav-wrap" id="primary-nav" data-nav-wrap aria-label="主导航">
+        <ul class="nav-links">
+          ${navHtml}
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a class="search-btn" href="${prefix}search/index.html" aria-label="站内搜索">搜索</a>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="primary-nav">菜单</button>
+      </div>
+    </div>
+  </header>
+
+  ${renderBreadcrumbHtml(meta.breadcrumbs, prefix)}
+
+  <main>
+    ${meta.bodyHtml}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-title">Fastizi.blog 中文机场资讯与核验导航</div>
+          <p>专注机场推荐、性价比机场核算、VPN 机场节点技术科普与全平台客户端教程。坚持公开参数与未核实标注原则，不虚构任何测速评分。</p>
+        </div>
+        <div>
+          <div class="footer-title">网站导航</div>
+          <ul class="footer-links">
+            <li><a href="${prefix}index.html">首页</a></li>
+            <li><a href="${prefix}recommend/index.html">机场推荐专题</a></li>
+            <li><a href="${prefix}ranking/index.html">排行榜中心</a></li>
+            <li><a href="${prefix}ranking/overall/index.html">综合排行榜</a></li>
+            <li><a href="${prefix}compare/index.html">机场横向对比</a></li>
+            <li><a href="${prefix}guides/index.html">使用教程中心</a></li>
+            <li><a href="${prefix}glossary/index.html">知识百科</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-title">数据库与评测</div>
+          <ul class="footer-links">
+            <li><a href="${prefix}airport/index.html">机场资料库</a></li>
+            <li><a href="${prefix}review/index.html">独立品牌评测</a></li>
+            <li><a href="${prefix}ranking/value/index.html">性价比排行榜</a></li>
+            <li><a href="${prefix}blog/index.html">选型指南博客</a></li>
+            <li><a href="${prefix}sitemap.xml">XML Sitemap</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-title">合规与站点说明</div>
+          <ul class="footer-links">
+            <li><a href="${prefix}editorial-policy/index.html">编辑政策</a></li>
+            <li><a href="${prefix}about/index.html">关于我们</a></li>
+            <li><a href="${prefix}contact/index.html">联系方式</a></li>
+            <li><a href="${prefix}privacy-policy/index.html">隐私政策</a></li>
+            <li><a href="${prefix}disclaimer/index.html">免责声明</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Fastizi.blog · 内容仅供技术研究与公开信息核验参考</span>
+        <span>最近核验日期：${TODAY}</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="${prefix}js/site.js" defer></script>
+  ${extraScripts}
+</body>
+</html>`;
+}
+
+export function renderAirportCard(airport: Airport, prefix: string): string {
+  const bestMonthly = getBestVerifiedMonthlyPlan(airport);
+  const costText = bestMonthly ? `约 ¥${bestMonthly.costPerGB.toFixed(3)}/GB（${bestMonthly.plan.name}）` : "尚未核实";
+  const trafficText = getRepresentativeTraffic(airport);
+  const score = getOverallScore(airport);
+
+  return `<article class="card">
+  <div class="card-meta">
+    ${formatStatusBadge(airport.testStatus)}
+    <span class="badge badge-neutral">公开维度分 ${score}/100</span>
+  </div>
+  <h3 class="card-title"><a href="${prefix}review/${airport.slug}/index.html">${escapeHtml(airport.name)}</a></h3>
+  <p>${escapeHtml(airport.description)}</p>
+  <div class="spec-list">
+    <div class="spec-item"><strong>起步参考价</strong><span>${escapeHtml(formatStartingPrice(airport))}</span></div>
+    <div class="spec-item"><strong>代表套餐流量</strong><span>${escapeHtml(trafficText)}</span></div>
+    <div class="spec-item"><strong>线路类型</strong><span>${escapeHtml(airport.lineType)}</span></div>
+    <div class="spec-item"><strong>每 GB 折算</strong><span>${escapeHtml(costText)}</span></div>
+  </div>
+  <p><strong>适合人群：</strong>${escapeHtml(airport.suitableFor.slice(0, 2).join("、"))}</p>
+  <div class="pros-cons">
+    <div class="pros-box"><strong>主要优点</strong><ul>${airport.advantages.slice(0, 2).map((a) => `<li>${escapeHtml(a)}</li>`).join("")}</ul></div>
+    <div class="cons-box"><strong>注意事项</strong><ul>${airport.cautions.slice(0, 2).map((c) => `<li>${escapeHtml(c)}</li>`).join("")}</ul></div>
+  </div>
+  <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:auto;padding-top:0.35rem;">
+    <a class="btn btn-primary btn-sm" href="${prefix}review/${airport.slug}/index.html">查看详情评测</a>
+    <a class="btn btn-secondary btn-sm" href="${prefix}airport/${airport.slug}/index.html">套餐资料库</a>
+  </div>
+</article>`;
+}
+
+export function renderMonthlyPriceSummary(airport: Airport): string {
+  const monthly = airport.plans.find((p) => p.cycle === "monthly");
+  if (!monthly) return formatStartingPrice(airport);
+  const cny = toMonthlyCNY(monthly);
+  if (monthly.currency === "USD" && cny !== null) {
+    return `${formatPrice(monthly)}/月（折合约 ¥${cny.toFixed(1)}）`;
+  }
+  return `${formatPrice(monthly)}/月`;
+}

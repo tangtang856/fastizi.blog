@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>原生IP、广播IP与家宽节点有什么区别？ - Fastizi.blog</title>
+  <meta name="description" content="科普机场节点说明中常见的原生 IP、广播 IP、机房商宽与住宅家宽 IP 差异，理解它们对流媒体和 AI 解锁的意义。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://fastizi.blog/glossary/native-ip/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="原生IP、广播IP与家宽节点有什么区别？ - Fastizi.blog">
+  <meta property="og:description" content="科普机场节点说明中常见的原生 IP、广播 IP、机房商宽与住宅家宽 IP 差异，理解它们对流媒体和 AI 解锁的意义。">
+  <meta property="og:url" content="https://fastizi.blog/glossary/native-ip/">
+  <meta property="og:site_name" content="Fastizi.blog">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="原生IP、广播IP与家宽节点有什么区别？ - Fastizi.blog">
+  <meta name="twitter:description" content="科普机场节点说明中常见的原生 IP、广播 IP、机房商宽与住宅家宽 IP 差异，理解它们对流媒体和 AI 解锁的意义。">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
+  <link rel="stylesheet" href="../../css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"原生 IP、广播 IP 与家宽节点基础科普","description":"科普机场节点说明中常见的原生 IP、广播 IP、机房商宽与住宅家宽 IP 差异，理解它们对流媒体和 AI 解锁的意义。","datePublished":"2026-12-04","dateModified":"2026-12-04","author":{"@type":"Organization","name":"Fastizi.blog"},"mainEntityOfPage":"https://fastizi.blog/glossary/native-ip/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://fastizi.blog/"},{"@type":"ListItem","position":2,"name":"知识百科","item":"https://fastizi.blog/glossary/"},{"@type":"ListItem","position":3,"name":"原生 IP、广播 IP 与家宽节点基础科普"}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../../index.html">
+        <span class="brand-badge" aria-hidden="true">F</span>
+        <span>Fastizi.blog</span>
+      </a>
+      <nav class="nav-wrap" id="primary-nav" data-nav-wrap aria-label="主导航">
+        <ul class="nav-links">
+          <li><a href="../../index.html">首页</a></li><li><a href="../../recommend/index.html">机场推荐</a></li><li><a href="../../ranking/overall/index.html">机场排行</a></li><li><a href="../../review/index.html">机场评测</a></li><li><a href="../../compare/index.html">机场对比</a></li><li><a href="../../guides/index.html">使用教程</a></li><li><a href="../../blog/index.html">博客文章</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a class="search-btn" href="../../search/index.html" aria-label="站内搜索">搜索</a>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="primary-nav">菜单</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="breadcrumb" aria-label="面包屑导航"><div class="container"><ol><li><a href="../../index.html">首页</a></li><li><a href="../../glossary/index.html">知识百科</a></li><li aria-current="page">原生 IP、广播 IP 与家宽节点基础科普</li></ol></div></nav>
+
+  <main>
+    
+    <div class="container">
+      <div class="article-layout">
+        <article class="article-body">
+          <span class="badge badge-info" style="margin-bottom:0.65rem;">知识百科 · IP 质量</span>
+          <h1>原生 IP、广播 IP 与家宽节点基础科普</h1>
+          <div class="article-meta">
+            <span><strong>发布日期：</strong>2026-12-04</span>
+            <span><strong>更新日期：</strong>2026-12-04</span>
+            <span><strong>编辑：</strong>Fastizi.blog</span>
+          </div>
+
+          <div class="callout">
+            <strong>直接结论：</strong>原生 IP 指 IP 注册归属地与服务器实际物理机房位置一致的 IP；广播 IP 则是服务商将他国 IP 段通过 BGP 路由广播到本地机房使用。对需要解锁当地流媒体、跨境电商账号或使用高敏感度 AI 服务来说，原生 IP 或住宅家宽 IP 的通过率通常远高于普通机房广播 IP。
+          </div>
+
+          
+          <h2 id="ip-types">三类常见出口 IP 对比</h2>
+          <p>机房原生 IP：注册地与物理机房一致，但 ASN 类型仍属于数据中心（IDC），适合常规流媒体解锁。</p>
+<p>广播 IP：IP 数据库查询可能在某国，但地理测距与风控数据库可能将其识别为跨区异常，部分地区流媒体或银行风控系统会拒绝服务。</p>
+<p>住宅/家宽 IP（ISP）：由当地居民宽带运营商分配的 IP，风控信誉最高，常用于跨境社媒运营或严格平台注册，但带宽通常较小且价格昂贵。</p>
+          
+
+          
+
+          <h2>参考资料来源</h2>
+          <ul><li>BGP IP 广播机制与 ASN 分类基础资料</li></ul>
+
+          <div class="card card-muted" style="margin-top:1.5rem;">
+            <h3>相关延伸阅读</h3>
+            <ul>
+              <li><a href="../../recommend/ai/index.html">AI 服务专用机场推荐</a></li><li><a href="../../recommend/streaming/index.html">流媒体解锁机场推荐</a></li><li><a href="../../review/tag-internet/index.html">TAG 机场独立评测</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <aside class="sidebar">
+          <div class="sidebar-box">
+            <h3>文章目录</h3>
+            <ul>
+              <li><a href="#ip-types">三类常见出口 IP 对比</a></li>
+            </ul>
+          </div>
+          <div class="sidebar-box">
+            <h3>核心专题</h3>
+            <ul>
+              <li><a href="../../recommend/beginner/index.html">新手入门机场推荐</a></li>
+              <li><a href="../../ranking/value/index.html">性价比每 GB 排行榜</a></li>
+              <li><a href="../../compare/index.html">机场横向对比工具</a></li>
+              <li><a href="../../guides/index.html">全平台客户端教程</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-title">Fastizi.blog 中文机场资讯与核验导航</div>
+          <p>专注机场推荐、性价比机场核算、VPN 机场节点技术科普与全平台客户端教程。坚持公开参数与未核实标注原则，不虚构任何测速评分。</p>
+        </div>
+        <div>
+          <div class="footer-title">网站导航</div>
+          <ul class="footer-links">
+            <li><a href="../../index.html">首页</a></li>
+            <li><a href="../../recommend/index.html">机场推荐专题</a></li>
+            <li><a href="../../ranking/index.html">排行榜中心</a></li>
+            <li><a href="../../ranking/overall/index.html">综合排行榜</a></li>
+            <li><a href="../../compare/index.html">机场横向对比</a></li>
+            <li><a href="../../guides/index.html">使用教程中心</a></li>
+            <li><a href="../../glossary/index.html">知识百科</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-title">数据库与评测</div>
+          <ul class="footer-links">
+            <li><a href="../../airport/index.html">机场资料库</a></li>
+            <li><a href="../../review/index.html">独立品牌评测</a></li>
+            <li><a href="../../ranking/value/index.html">性价比排行榜</a></li>
+            <li><a href="../../blog/index.html">选型指南博客</a></li>
+            <li><a href="../../sitemap.xml">XML Sitemap</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-title">合规与站点说明</div>
+          <ul class="footer-links">
+            <li><a href="../../editorial-policy/index.html">编辑政策</a></li>
+            <li><a href="../../about/index.html">关于我们</a></li>
+            <li><a href="../../contact/index.html">联系方式</a></li>
+            <li><a href="../../privacy-policy/index.html">隐私政策</a></li>
+            <li><a href="../../disclaimer/index.html">免责声明</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Fastizi.blog · 内容仅供技术研究与公开信息核验参考</span>
+        <span>最近核验日期：2026-12-04</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../js/site.js" defer></script>
+  
+</body>
+</html>

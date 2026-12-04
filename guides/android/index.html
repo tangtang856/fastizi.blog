@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Android安卓手机梯子教程：Clash Meta安装配置指南 - Fastizi.blog</title>
+  <meta name="description" content="Android 手机端安装 Clash Meta for Android 与 v2rayNG 的步骤详解，包括订阅更新、分流应用与后台保活设置。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://fastizi.blog/guides/android/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Android安卓手机梯子教程：Clash Meta安装配置指南 - Fastizi.blog">
+  <meta property="og:description" content="Android 手机端安装 Clash Meta for Android 与 v2rayNG 的步骤详解，包括订阅更新、分流应用与后台保活设置。">
+  <meta property="og:url" content="https://fastizi.blog/guides/android/">
+  <meta property="og:site_name" content="Fastizi.blog">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Android安卓手机梯子教程：Clash Meta安装配置指南 - Fastizi.blog">
+  <meta name="twitter:description" content="Android 手机端安装 Clash Meta for Android 与 v2rayNG 的步骤详解，包括订阅更新、分流应用与后台保活设置。">
+  <link rel="icon" type="image/svg+xml" href="../../images/favicon.svg">
+  <link rel="stylesheet" href="../../css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Android 安卓客户端安装与订阅配置教程","description":"Android 手机端安装 Clash Meta for Android 与 v2rayNG 的步骤详解，包括订阅更新、分流应用与后台保活设置。","datePublished":"2026-12-04","dateModified":"2026-12-04","author":{"@type":"Organization","name":"Fastizi.blog"},"mainEntityOfPage":"https://fastizi.blog/guides/android/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://fastizi.blog/"},{"@type":"ListItem","position":2,"name":"使用教程","item":"https://fastizi.blog/guides/"},{"@type":"ListItem","position":3,"name":"Android 安卓客户端安装与订阅配置教程"}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../../index.html">
+        <span class="brand-badge" aria-hidden="true">F</span>
+        <span>Fastizi.blog</span>
+      </a>
+      <nav class="nav-wrap" id="primary-nav" data-nav-wrap aria-label="主导航">
+        <ul class="nav-links">
+          <li><a href="../../index.html">首页</a></li><li><a href="../../recommend/index.html">机场推荐</a></li><li><a href="../../ranking/overall/index.html">机场排行</a></li><li><a href="../../review/index.html">机场评测</a></li><li><a href="../../compare/index.html">机场对比</a></li><li><a href="../../guides/index.html" aria-current="page">使用教程</a></li><li><a href="../../blog/index.html">博客文章</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a class="search-btn" href="../../search/index.html" aria-label="站内搜索">搜索</a>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="primary-nav">菜单</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="breadcrumb" aria-label="面包屑导航"><div class="container"><ol><li><a href="../../index.html">首页</a></li><li><a href="../../guides/index.html">使用教程</a></li><li aria-current="page">Android 安卓客户端安装与订阅配置教程</li></ol></div></nav>
+
+  <main>
+    
+    <div class="container">
+      <div class="article-layout">
+        <article class="article-body">
+          <span class="badge badge-info" style="margin-bottom:0.65rem;">使用教程 · Android</span>
+          <h1>Android 安卓客户端安装与订阅配置教程</h1>
+          <div class="article-meta">
+            <span><strong>发布日期：</strong>2026-12-04</span>
+            <span><strong>更新日期：</strong>2026-12-04</span>
+            <span><strong>编辑：</strong>Fastizi.blog</span>
+          </div>
+
+          <div class="callout">
+            <strong>直接结论：</strong>Android 手机推荐使用 Clash Meta for Android（简称 CMFA）或 v2rayNG。安装 APK 后导入机场提供的 Clash 订阅地址，开启配置并点击“已停止 -&gt; 启动”，系统提示创建 VPN 连接后点击确定即可全机科学上网。
+          </div>
+
+          
+          <h2 id="install">一、选择兼容的安卓 APK</h2>
+          <p>传统原版 Clash for Android 已停止维护，且不支持 Hysteria 2 与 Reality 等新协议。建议直接选用 Clash Meta for Android（通用架构选 universal，现代手机通常为 arm64-v8a）。</p>
+<p>部分国产手机系统在安装 GitHub 下载的 APK 时会提示风险提示，核对发布仓库签名一致后按流程授权安装即可。</p>
+          
+
+          <h2 id="config">二、导入配置与开启分流</h2>
+          <p>打开软件点击“配置 -&gt; 新配置 -&gt; 从 URL 导入”，填入名称并粘贴机场提供的订阅地址，建议设置自动更新间隔（如 1440 分钟即每天更新一次）。</p>
+<p>保存配置并在“配置”列表勾选启用它，返回首页点击大按钮启动，在“代理”分组中选择目标国家节点。</p>
+          
+
+          <h2 id="battery">三、安卓后台保活与分应用代理</h2>
+          <p>国内手机系统的省电策略经常会在锁屏后杀掉代理后台。建议在手机系统设置中将代理客户端设为“允许后台运行 / 无限制电池优化”。</p>
+<p>若部分国内网银或政务 App 无法在代理环境下加载，可在“设置 -&gt; 网络 -&gt; 访问控制”中配置白名单或黑名单模式。</p>
+          
+
+          
+
+          <h2>参考资料来源</h2>
+          <ul><li>ClashMetaForAndroid 开源文档</li><li>Android VpnService 系统权限机制说明</li></ul>
+
+          <div class="card card-muted" style="margin-top:1.5rem;">
+            <h3>相关延伸阅读</h3>
+            <ul>
+              <li><a href="../../guides/subscription-import/index.html">订阅链接导入与报错排查</a></li><li><a href="../../recommend/budget/index.html">低预算性价比机场推荐</a></li><li><a href="../../glossary/traffic-multiplier/index.html">什么是流量倍率与审计</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <aside class="sidebar">
+          <div class="sidebar-box">
+            <h3>文章目录</h3>
+            <ul>
+              <li><a href="#install">一、选择兼容的安卓 APK</a></li><li><a href="#config">二、导入配置与开启分流</a></li><li><a href="#battery">三、安卓后台保活与分应用代理</a></li>
+            </ul>
+          </div>
+          <div class="sidebar-box">
+            <h3>核心专题</h3>
+            <ul>
+              <li><a href="../../recommend/beginner/index.html">新手入门机场推荐</a></li>
+              <li><a href="../../ranking/value/index.html">性价比每 GB 排行榜</a></li>
+              <li><a href="../../compare/index.html">机场横向对比工具</a></li>
+              <li><a href="../../guides/index.html">全平台客户端教程</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-title">Fastizi.blog 中文机场资讯与核验导航</div>
+          <p>专注机场推荐、性价比机场核算、VPN 机场节点技术科普与全平台客户端教程。坚持公开参数与未核实标注原则，不虚构任何测速评分。</p>
+        </div>
+        <div>
+          <div class="footer-title">网站导航</div>
+          <ul class="footer-links">
+            <li><a href="../../index.html">首页</a></li>
+            <li><a href="../../recommend/index.html">机场推荐专题</a></li>
+            <li><a href="../../ranking/index.html">排行榜中心</a></li>
+            <li><a href="../../ranking/overall/index.html">综合排行榜</a></li>
+            <li><a href="../../compare/index.html">机场横向对比</a></li>
+            <li><a href="../../guides/index.html">使用教程中心</a></li>
+            <li><a href="../../glossary/index.html">知识百科</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-title">数据库与评测</div>
+          <ul class="footer-links">
+            <li><a href="../../airport/index.html">机场资料库</a></li>
+            <li><a href="../../review/index.html">独立品牌评测</a></li>
+            <li><a href="../../ranking/value/index.html">性价比排行榜</a></li>
+            <li><a href="../../blog/index.html">选型指南博客</a></li>
+            <li><a href="../../sitemap.xml">XML Sitemap</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-title">合规与站点说明</div>
+          <ul class="footer-links">
+            <li><a href="../../editorial-policy/index.html">编辑政策</a></li>
+            <li><a href="../../about/index.html">关于我们</a></li>
+            <li><a href="../../contact/index.html">联系方式</a></li>
+            <li><a href="../../privacy-policy/index.html">隐私政策</a></li>
+            <li><a href="../../disclaimer/index.html">免责声明</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Fastizi.blog · 内容仅供技术研究与公开信息核验参考</span>
+        <span>最近核验日期：2026-12-04</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../js/site.js" defer></script>
+  
+</body>
+</html>

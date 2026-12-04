@@ -1,0 +1,20 @@
+{
+  "name": "fastizi-blog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fastizi.blog - 中文机场推荐、VPN机场节点评测与性价比对比静态门户",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "audit:seo": "tsx scripts/audit-seo.ts",
+    "audit:links": "tsx scripts/check-links.ts",
+    "audit:content": "tsx scripts/validate-content.ts",
+    "test": "npm run audit:content && npm run audit:seo && npm run audit:links",
+    "indexnow": "tsx scripts/indexnow.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
