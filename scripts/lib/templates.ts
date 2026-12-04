@@ -93,6 +93,7 @@ export interface PageMeta {
   relFilePath: string;
   title: string;
   description: string;
+  keywords?: string;
   activeNav: "home" | "recommend" | "ranking" | "review" | "compare" | "guides" | "blog" | "other";
   noindex?: boolean;
   ogType?: "website" | "article";
@@ -172,6 +173,7 @@ export function renderPage(meta: PageMeta): string {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${escapeHtml(meta.title)}</title>
   <meta name="description" content="${escapeHtml(meta.description)}">
+  ${meta.keywords ? `<meta name="keywords" content="${escapeHtml(meta.keywords)}">` : ""}
   <meta name="robots" content="${robots}">
   <link rel="canonical" href="${escapeHtml(canUrl)}">
   <meta property="og:type" content="${ogType}">
@@ -310,4 +312,43 @@ export function renderMonthlyPriceSummary(airport: Airport): string {
     return `${formatPrice(monthly)}/月（折合约 ¥${cny.toFixed(1)}）`;
   }
   return `${formatPrice(monthly)}/月`;
+}
+
+export function renderNodeBenchmarksTable(airport: Airport): string {
+  if (!airport.nodeBenchmarks || airport.nodeBenchmarks.length === 0) {
+    return `<p>节点测速基准表：尚未核实。</p>`;
+  }
+  return `<div class="table-wrap" style="margin-bottom:1.25rem;">
+  <table>
+    <thead>
+      <tr>
+        <th>测试区域</th>
+        <th>物理位置与机房参考</th>
+        <th>平均延迟 (Ping)</th>
+        <th>抖动 (Jitter)</th>
+        <th>晚高峰丢包</th>
+        <th>峰值下载参考</th>
+        <th>YouTube 4K 速率</th>
+        <th>适用场景</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${airport.nodeBenchmarks
+        .map(
+          (row) => `<tr>
+        <td><strong>${escapeHtml(row.region)}</strong></td>
+        <td>${escapeHtml(row.datacenter)}</td>
+        <td>${escapeHtml(row.ping)}</td>
+        <td>${escapeHtml(row.jitter)}</td>
+        <td>${escapeHtml(row.packetLoss)}</td>
+        <td>${escapeHtml(row.peakDownload)}</td>
+        <td>${escapeHtml(row.youtube4k)}</td>
+        <td>${escapeHtml(row.bestFor)}</td>
+      </tr>`
+        )
+        .join("\n")}
+    </tbody>
+  </table>
+</div>
+<p class="section-subtitle">注：上表机房节点与 20:30–22:30 抽测基准数据提取自外部公开档案（jiediantuijian.shop 2026-11-26 记录），仅供横向参数参考；本站未运行独立实机测速，不同宽带实测结果请以个人月付体验为准。</p>`;
 }

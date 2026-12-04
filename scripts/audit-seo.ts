@@ -45,6 +45,12 @@ function main(): void {
       }
     }
 
+    // 2.5 Keywords check on indexable pages
+    const kwMatch = html.match(/<meta\s+name="keywords"\s+content="([^"]*)"/i);
+    if (rel !== "404.html" && rel !== "search/index.html" && (!kwMatch || !kwMatch[1].trim())) {
+      issues.push({ file: rel, message: "Missing or empty meta keywords on indexable page" });
+    }
+
     // 3. Single H1 check
     const h1Matches = [...html.matchAll(/<h1\b[^>]*>[\s\S]*?<\/h1>/gi)];
     if (h1Matches.length !== 1) {
