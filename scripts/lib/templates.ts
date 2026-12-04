@@ -278,21 +278,64 @@ export function renderPage(meta: PageMeta): string {
 </html>`;
 }
 
-export function renderAirportCard(airport: Airport, prefix: string, featured = false): string {
+export function renderRankPill(rank: number): string {
+  const cls = rank === 1 ? " rank-1" : rank === 2 ? " rank-2" : rank === 3 ? " rank-3" : "";
+  return `<span class="rank-pill${cls}">#${rank}</span>`;
+}
+
+export function renderScoreMeter(score: number): string {
+  const pct = Math.max(0, Math.min(100, score));
+  return `<div class="score-meter">
+  <div class="score-track" aria-hidden="true"><div class="score-fill" style="width:${pct}%"></div></div>
+  <span class="score-val">${score}/100</span>
+</div>`;
+}
+
+export function renderReviewScorecardBanner(airport: Airport): string {
+  const total = getOverallScore(airport);
+  const s = airport.publicDimensionScores;
+  const dims = [
+    { label: "计费透明与月付门槛", val: s.billingTransparency },
+    { label: "线路架构与稳定设计", val: s.architectureStability },
+    { label: "协议生态与客户端兼容", val: s.clientEcosystem },
+    { label: "并发限制与解锁声明", val: s.deviceAndUnlock }
+  ];
+  return `<div class="scorecard-banner">
+  <div class="scorecard-total">
+    <strong class="big-num">${total}</strong>
+    <span>公开维度综合分 / 100</span>
+  </div>
+  <div class="scorecard-bars">
+    ${dims
+      .map(
+        (d) => `<div>
+      <div class="sub-bar-head"><span>${d.label}</span><strong>${d.val} / 25</strong></div>
+      <div class="score-track" style="background:rgba(255,255,255,0.16);"><div class="score-fill" style="width:${d.val * 4}%"></div></div>
+    </div>`
+      )
+      .join("\n")}
+  </div>
+</div>`;
+}
+
+export function renderAirportCard(airport: Airport, prefix: string, featured = false, rank?: number): string {
   const bestMonthly = getBestVerifiedMonthlyPlan(airport);
   const costText = bestMonthly ? `约 ¥${bestMonthly.costPerGB.toFixed(3)}/GB（${bestMonthly.plan.name}）` : "尚未核实";
   const trafficText = getRepresentativeTraffic(airport);
   const score = getOverallScore(airport);
 
   const promoBadge = airport.promoCode
-    ? `<span class="badge badge-success">优惠码：${escapeHtml(airport.promoCode)}</span>`
+    ? `<span class="promo-ticket">券 ${escapeHtml(airport.promoCode)}</span>`
     : "";
 
-  return `<article class="card${featured ? " card-featured" : ""}">
-  <div class="card-meta">
-    ${formatStatusBadge(airport.testStatus)}
-    <span class="badge badge-neutral">公开维度分 ${score}/100</span>
-    ${promoBadge}
+  return `<article class="card${featured ? " card-spotlight" : ""}">
+  <div class="card-meta" style="justify-content:space-between;">
+    <div style="display:flex;gap:0.4rem;flex-wrap:wrap;align-items:center;">
+      ${rank ? renderRankPill(rank) : ""}
+      ${formatStatusBadge(airport.testStatus)}
+      ${promoBadge}
+    </div>
+    <div style="min-width:125px;">${renderScoreMeter(score)}</div>
   </div>
   <h3 class="card-title"><a href="${prefix}review/${airport.slug}/index.html">${escapeHtml(airport.name)}</a></h3>
   <p>${escapeHtml(airport.description)}</p>
@@ -309,41 +352,40 @@ export function renderAirportCard(airport: Airport, prefix: string, featured = f
   </div>
   <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:auto;padding-top:0.35rem;">
     <a class="btn btn-primary btn-sm" href="${escapeHtml(airport.affiliateUrl)}" target="_blank" rel="nofollow sponsored noopener noreferrer">前往官网</a>
-    <a class="btn btn-secondary btn-sm" href="${prefix}review/${airport.slug}/index.html">查看评测</a>
-    <a class="btn btn-secondary btn-sm" href="${prefix}airport/${airport.slug}/index.html">套餐资料</a>
+    <a class="btn btn-secondary btn-sm" href="${prefix}review/${airport.slug}/index.html">深度评测</a>
+    <a class="btn btn-secondary btn-sm" href="${prefix}airport/${airport.slug}/index.html">套餐与测速</a>
   </div>
 </article>`;
 }
 
-export function renderAirportDirectoryRow(airport: Airport, rank: number, prefix: string): string {
+export function renderCompactBrandCard(airport: Airport, rank: number, prefix: string): string {
   const bestMonthly = getBestVerifiedMonthlyPlan(airport);
   const costText = bestMonthly ? `约 ¥${bestMonthly.costPerGB.toFixed(3)}/GB` : "尚未核实";
   const trafficText = getRepresentativeTraffic(airport);
+  const score = getOverallScore(airport);
 
-  return `<div class="directory-row">
-  <div>
-    <div class="card-meta" style="margin-bottom:0.2rem;">
-      <span class="badge badge-neutral">#${rank}</span>
+  return `<article class="card">
+  <div class="card-meta" style="justify-content:space-between;">
+    <div style="display:flex;gap:0.4rem;flex-wrap:wrap;align-items:center;">
+      ${renderRankPill(rank)}
       <span class="badge badge-info">${escapeHtml(airport.lineType)}</span>
-      ${airport.promoCode ? `<span class="badge badge-success">券 ${escapeHtml(airport.promoCode)}</span>` : ""}
+      ${airport.promoCode ? `<span class="promo-ticket">券 ${escapeHtml(airport.promoCode)}</span>` : ""}
     </div>
-    <strong><a href="${prefix}review/${airport.slug}/index.html">${escapeHtml(airport.name)}</a></strong>
-    <div class="section-subtitle">${escapeHtml(airport.suitableFor[0] || "")}</div>
+    <div style="min-width:118px;">${renderScoreMeter(score)}</div>
   </div>
-  <div>
-    <strong>${escapeHtml(formatStartingPrice(airport))}</strong>
-    <div class="section-subtitle">${escapeHtml(trafficText)}</div>
+  <h3 class="card-title"><a href="${prefix}review/${airport.slug}/index.html">${escapeHtml(airport.name)}</a></h3>
+  <div class="spec-list">
+    <div class="spec-item"><strong>起步价</strong><span>${escapeHtml(formatStartingPrice(airport))}</span></div>
+    <div class="spec-item"><strong>流量与单价</strong><span>${escapeHtml(trafficText)} · ${escapeHtml(costText)}</span></div>
+    <div class="spec-item"><strong>支持协议</strong><span>${escapeHtml(airport.protocols.join(" / "))}</span></div>
+    <div class="spec-item"><strong>设备限制</strong><span>${escapeHtml(airport.deviceLimit || "以官网为准")}</span></div>
   </div>
-  <div>
-    <span>${escapeHtml(costText)}</span>
-    <div class="section-subtitle">${escapeHtml(airport.protocols.slice(0, 3).join(" / "))}</div>
+  <div style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-top:auto;padding-top:0.25rem;">
+    <a class="btn btn-primary btn-sm" href="${escapeHtml(airport.affiliateUrl)}" target="_blank" rel="nofollow sponsored noopener noreferrer">立即前往官网</a>
+    <a class="btn btn-secondary btn-sm" href="${prefix}review/${airport.slug}/index.html">查看评测</a>
+    <a class="btn btn-secondary btn-sm" href="${prefix}airport/${airport.slug}/index.html">测速档案</a>
   </div>
-  <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
-    <a class="btn btn-primary btn-sm" href="${escapeHtml(airport.affiliateUrl)}" target="_blank" rel="nofollow sponsored noopener noreferrer">官网</a>
-    <a class="btn btn-secondary btn-sm" href="${prefix}review/${airport.slug}/index.html">评测</a>
-    <a class="btn btn-ghost btn-sm" href="${prefix}airport/${airport.slug}/index.html">参数</a>
-  </div>
-</div>`;
+</article>`;
 }
 
 export function renderMonthlyPriceSummary(airport: Airport): string {
