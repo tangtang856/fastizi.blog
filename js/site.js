@@ -10,6 +10,67 @@
     });
   }
 
+  // 顶部“联络我们”弹窗与一键复制交互
+  var contactWidget = document.querySelector("[data-contact-widget]");
+  if (contactWidget) {
+    var trigger = contactWidget.querySelector("[data-contact-toggle]");
+    var menu = contactWidget.querySelector("[data-contact-menu]");
+    if (trigger && menu) {
+      function setOpen(open) {
+        trigger.setAttribute("aria-expanded", open ? "true" : "false");
+        if (open) {
+          menu.removeAttribute("hidden");
+        } else {
+          menu.setAttribute("hidden", "");
+        }
+      }
+
+      trigger.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var isOpen = trigger.getAttribute("aria-expanded") === "true";
+        setOpen(!isOpen);
+      });
+
+      document.addEventListener("click", function (e) {
+        if (!contactWidget.contains(e.target)) {
+          setOpen(false);
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          setOpen(false);
+        }
+      });
+    }
+  }
+
+  document.querySelectorAll("[data-copy-text]").forEach(function (copyBtn) {
+    copyBtn.addEventListener("click", function () {
+      var text = copyBtn.getAttribute("data-copy-text") || "";
+      if (!text) return;
+      var orig = copyBtn.textContent;
+      function markCopied() {
+        copyBtn.textContent = "已复制";
+        setTimeout(function () {
+          copyBtn.textContent = orig;
+        }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(markCopied).catch(function () {});
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); markCopied(); } catch (err) {}
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
   var mapDock = document.querySelector("[data-node-map]");
   if (!mapDock) return;
 

@@ -1481,9 +1481,9 @@ window.FASTIZI_SEARCH_INDEX = [
     "relPath": "editorial-policy/index.html"
   },
   {
-    "title": "联系方式与纠错反馈",
-    "description": "如何联系 Fastizi.blog 提交机场资料纠错、更新价格变动或反馈页面链接问题。",
-    "keywords": "联系方式与内容纠错,Fastizi.blog",
+    "title": "联络我们：官方 Gmail 与 Telegram 合作/勘误通道",
+    "description": "Fastizi.blog 官方联络中心：提供 Gmail（xintangtang888@gmail.com）与 Telegram（@xintangtang）商务合作、品牌收录与内容勘误渠道。",
+    "keywords": "联络我们：商务合作、机场收录与内容勘误,Fastizi.blog",
     "category": "trust",
     "categoryLabel": "站点说明",
     "relPath": "contact/index.html"

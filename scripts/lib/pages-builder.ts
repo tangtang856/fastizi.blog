@@ -2251,21 +2251,22 @@ export function buildTrustAndUtilityPages() {
     },
     {
       slug: "contact",
-      title: "联系方式与纠错反馈 - Fastizi.blog",
-      desc: "如何联系 Fastizi.blog 提交机场资料纠错、更新价格变动或反馈页面链接问题。",
-      h1: "联系方式与内容纠错",
+      title: "联络我们：官方 Gmail 与 Telegram 合作/勘误通道 - Fastizi.blog",
+      desc: "Fastizi.blog 官方联络中心：提供 Gmail（xintangtang888@gmail.com）与 Telegram（@xintangtang）商务合作、品牌收录与内容勘误渠道。",
+      h1: "联络我们：商务合作、机场收录与内容勘误",
       sections: [
         {
-          heading: "资料纠错与更新提交",
+          heading: "1. 商务合作与机场收录咨询",
           body: [
-            "如果你发现本站收录的机场套餐价格、流量倍率、服务条款或客户端教程已过期，请通过 GitHub 仓库 Issue 通道提交公开来源链接或截图说明，以便我们核验后同步更新。",
-            "GitHub 项目仓库：https://github.com/tangtang856/fastizi.blog"
+            "欢迎机场服务商、工具开发者及技术社区作者与 Fastizi.blog 建立合作。如希望申请收录进入机场资料库、提交最新套餐变动、优惠码核对或页面勘误，请直接通过下方官方 Gmail 或 Telegram 渠道联系运营编辑团队。",
+            "为维护评测中立性与排名透明准则，本站所有收录品牌均须提供可核验的公开套餐、倍率与并发限制参数；不接受付费修改客观局限标注或虚构测速数值。"
           ]
         },
         {
-          heading: "联系电子邮箱",
+          heading: "2. 资料纠错与链接反馈",
           body: [
-            "站务与内容勘误联络邮箱：contact@fastizi.blog（请附带具体页面 URL 与需要核对的参数说明）。"
+            "若发现文章中的节点价格、套餐流量倍率、教程客户端版本或外部链接失效，请通过 Telegram 或电子邮件附上目标页面 URL 与截图说明，我们在核对后会第一时间更新文档并刷新最后核验日期。",
+            "项目公开代码与 Issue 反馈仓库：https://github.com/tangtang856/fastizi.blog"
           ]
         }
       ]
@@ -2317,12 +2318,54 @@ export function buildTrustAndUtilityPages() {
 
   for (const item of trustDefs) {
     const relPath = `${item.slug}/index.html`;
+    const contactExtraHtml =
+      item.slug === "contact"
+        ? `
+          <div class="callout" style="margin:1rem 0 1.35rem;">
+            <strong>官方即时联络渠道：</strong>点击下方专属按钮可直接发送 Gmail 邮件或发起 Telegram 私信对话（工作日 24 小时内响应处理）。
+          </div>
+          <div class="grid grid-2" style="margin-bottom:1.5rem;">
+            <div class="card">
+              <div class="contact-channel-info">
+                <span class="contact-icon contact-icon-gmail" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </span>
+                <div>
+                  <div class="contact-channel-label">Gmail 官方电子邮箱</div>
+                  <div class="contact-channel-val" style="font-size:1rem;">xintangtang888@gmail.com</div>
+                </div>
+              </div>
+              <p style="font-size:0.88rem;color:var(--text-secondary);">适用于品牌商务洽谈、完整资料打包投递、内容版权或长文参数纠错。</p>
+              <div class="contact-channel-actions">
+                <a class="btn-channel btn-gmail" href="mailto:xintangtang888@gmail.com">发送 Gmail 邮件</a>
+                <button class="btn-copy" type="button" data-copy-text="xintangtang888@gmail.com">复制邮箱</button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="contact-channel-info">
+                <span class="contact-icon contact-icon-tg" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </span>
+                <div>
+                  <div class="contact-channel-label">Telegram 官方即时联络</div>
+                  <div class="contact-channel-val" style="font-size:1rem;">@xintangtang</div>
+                </div>
+              </div>
+              <p style="font-size:0.88rem;color:var(--text-secondary);">适用于快速沟通推广合作、节点与优惠码临时变更通知及紧急纠错反馈。</p>
+              <div class="contact-channel-actions">
+                <a class="btn-channel btn-tg" href="https://t.me/xintangtang" target="_blank" rel="noopener noreferrer">打开 Telegram (@xintangtang)</a>
+                <button class="btn-copy" type="button" data-copy-text="@xintangtang">复制账号</button>
+              </div>
+            </div>
+          </div>`
+        : "";
     const bodyHtml = `
     <div class="container">
       <div class="article-layout">
         <article class="article-body">
           <h1>${escapeHtml(item.h1)}</h1>
           <div class="article-meta"><span>最近更新：${TODAY}</span><span>适用域名：fastizi.blog</span></div>
+          ${contactExtraHtml}
           ${item.sections
             .map(
               (s) => `<h2>${escapeHtml(s.heading)}</h2>${s.body.map((p) => `<p>${escapeHtml(p)}</p>`).join("\n")}`
