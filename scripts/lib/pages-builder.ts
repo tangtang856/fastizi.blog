@@ -1315,6 +1315,7 @@ export function buildAirportAndReviewPages() {
     const others = AIRPORTS.filter((x) => x.id !== airport.id).slice(0, 3);
     const matchedTopics = RECOMMEND_TOPICS.filter((t) => airport.categories.includes(t.slug));
     const shortName = airport.name.split(/[（\s]/)[0].trim();
+    const ctaBrand = shortName.replace(/网络$/, "");
     const bestPlan = getBestVerifiedMonthlyPlan(airport);
     const hkRow = airport.nodeBenchmarks?.find((r) => r.region.includes("香港"));
     const jpRow = airport.nodeBenchmarks?.find((r) => r.region.includes("日本"));
@@ -1555,7 +1556,7 @@ export function buildAirportAndReviewPages() {
               <li><strong>资料归档记录：</strong>${escapeHtml(airport.foundedYear)}</li>
               <li><strong>设备并发策略：</strong>${escapeHtml(airport.deviceLimit || "以官网控制台为准")}</li>
               ${airport.promoCode ? `<li><strong>专属参考优惠码：</strong><code>${escapeHtml(airport.promoCode)}</code>（请在官方结算页面输入核验实时折扣）</li>` : ""}
-              <li><strong>官网注册入口（含推广链接）：</strong><a href="${escapeHtml(airport.affiliateUrl)}" target="_blank" rel="nofollow sponsored noopener noreferrer">${escapeHtml(airport.affiliateUrl)}</a></li>
+              <li><strong>官网注册入口（含推广链接）：</strong><a class="btn btn-primary btn-sm" href="${escapeHtml(airport.affiliateUrl)}" target="_blank" rel="nofollow sponsored noopener noreferrer">立刻前往${escapeHtml(ctaBrand)} →</a></li>
             </ul>
 
             <h2 id="plans">二、全系套餐价格、流量配额与选购阶梯建议</h2>
