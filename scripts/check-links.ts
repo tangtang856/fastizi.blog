@@ -66,6 +66,16 @@ function main(): void {
         inboundCounts.set(resolved, (inboundCounts.get(resolved) || 0) + 1);
       }
     }
+
+    // Ensure every detail page & sub-ranking includes sequential next/prev pager navigation
+    const needsPager =
+      /^(blog|guides|glossary|review|airport|recommend)\/[^/]+\/index\.html$/.test(rel) ||
+      /^ranking\/(overall|value|budget|stable)\/index\.html$/.test(rel);
+    if (needsPager) {
+      if (!html.includes('class="post-pager"') || !html.includes('class="pager-card pager-next"')) {
+        issues.push({ file: rel, target: ".post-pager", reason: "Missing sequential prev/next pager navigation" });
+      }
+    }
   }
 
   // Check for orphan pages (excluding index.html and 404.html)

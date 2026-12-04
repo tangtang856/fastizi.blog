@@ -27,6 +27,7 @@ import {
   renderNodeBenchmarksTable,
   renderPage,
   renderRankPill,
+  renderPostPager,
   renderReviewScorecardBanner,
   renderScoreMeter
 } from "./templates";
@@ -588,7 +589,10 @@ export function buildRecommendPages() {
   }
 
   // Subtopics
-  for (const topic of RECOMMEND_TOPICS) {
+  for (let tIdx = 0; tIdx < RECOMMEND_TOPICS.length; tIdx++) {
+    const topic = RECOMMEND_TOPICS[tIdx];
+    const prevTopic = RECOMMEND_TOPICS[(tIdx - 1 + RECOMMEND_TOPICS.length) % RECOMMEND_TOPICS.length];
+    const nextTopic = RECOMMEND_TOPICS[(tIdx + 1) % RECOMMEND_TOPICS.length];
     const relPath = `recommend/${topic.slug}/index.html`;
     const prefix = prefixForPath(relPath);
     const matched = AIRPORTS.filter((a) => a.categories.includes(topic.slug));
@@ -633,6 +637,12 @@ export function buildRecommendPages() {
             <li><a href="${prefix}compare/index.html">使用机场横向比较工具对比上述品牌</a></li>
           </ul>
         </div>
+        ${renderPostPager(
+          { label: "上一推荐专题", title: prevTopic.name, href: `${prefix}recommend/${prevTopic.slug}/index.html` },
+          { label: "下一推荐专题", title: nextTopic.name, href: `${prefix}recommend/${nextTopic.slug}/index.html` },
+          { label: "返回专题汇总", href: `${prefix}recommend/index.html` },
+          `当前专题：第 ${tIdx + 1} / ${RECOMMEND_TOPICS.length} 个场景专题`
+        )}
       </div>
     </section>`;
 
@@ -727,6 +737,25 @@ export function buildRankingPages() {
     });
   }
 
+  const rankingOrder = [
+    { slug: "overall", label: "综合排行榜（100 分制）", path: "ranking/overall/index.html" },
+    { slug: "value", label: "性价比每 GB 排行榜", path: "ranking/value/index.html" },
+    { slug: "budget", label: "低预算起步价格排行榜", path: "ranking/budget/index.html" },
+    { slug: "stable", label: "稳定性导向参考排行榜", path: "ranking/stable/index.html" }
+  ];
+
+  const renderRankingPager = (prefix: string, currentSlug: string) => {
+    const idx = rankingOrder.findIndex((r) => r.slug === currentSlug);
+    const prevR = rankingOrder[(idx - 1 + rankingOrder.length) % rankingOrder.length];
+    const nextR = rankingOrder[(idx + 1) % rankingOrder.length];
+    return renderPostPager(
+      { label: "上一个榜单", title: prevR.label, href: `${prefix}${prevR.path}` },
+      { label: "下一个榜单", title: nextR.label, href: `${prefix}${nextR.path}` },
+      { label: "排行榜汇总中心", href: `${prefix}ranking/index.html` },
+      `第 ${idx + 1} / ${rankingOrder.length} 个榜单`
+    );
+  };
+
   // Overall
   {
     const relPath = "ranking/overall/index.html";
@@ -817,6 +846,8 @@ export function buildRankingPages() {
           </ul>
           <p class="section-subtitle">数据来源：各品牌公开说明文档与社区参数核对，最近核验：${TODAY}。</p>
         </div>
+
+        ${renderRankingPager(prefix, "overall")}
       </div>
     </section>`;
 
@@ -999,6 +1030,8 @@ export function buildRankingPages() {
         <div class="callout callout-warn" style="margin-top:1.5rem;">
           <strong>周期区分提示：</strong>飞猫云（特惠年付折算 ¥84/年）与萤火虫（特惠年付折算 ¥96/年）均为年付口径，飞V 不限时海量版为一次性流量包，均不与纯月付主榜混排；且所有站外测速指标在未经本站独立实测前仍统一标注为<code>尚未核实</code>。
         </div>
+
+        ${renderRankingPager(prefix, "value")}
       </div>
     </section>`;
 
@@ -1092,6 +1125,8 @@ export function buildRankingPages() {
             </tbody>
           </table>
         </div>
+
+        ${renderRankingPager(prefix, "budget")}
       </div>
     </section>`;
 
@@ -1167,6 +1202,8 @@ export function buildRankingPages() {
           </table>
         </div>
         <p style="margin-top:1.25rem;">延伸阅读：<a href="${prefix}blog/backup-strategy/index.html">为什么老用户习惯配置主备双机场？</a></p>
+
+        ${renderRankingPager(prefix, "stable")}
       </div>
     </section>`;
 
@@ -1269,8 +1306,12 @@ export function buildAirportAndReviewPages() {
   }
 
   // Individual Airport Profiles & Reviews
-  for (const airport of AIRPORTS) {
+  for (let aIdx = 0; aIdx < AIRPORTS.length; aIdx++) {
+    const airport = AIRPORTS[aIdx];
+    const prevAirport = AIRPORTS[(aIdx - 1 + AIRPORTS.length) % AIRPORTS.length];
+    const nextAirport = AIRPORTS[(aIdx + 1) % AIRPORTS.length];
     const others = AIRPORTS.filter((x) => x.id !== airport.id).slice(0, 3);
+    const matchedTopics = RECOMMEND_TOPICS.filter((t) => airport.categories.includes(t.slug));
     const shortName = airport.name.split(/[（\s]/)[0].trim();
     const bestPlan = getBestVerifiedMonthlyPlan(airport);
     const hkRow = airport.nodeBenchmarks?.find((r) => r.region.includes("香港"));
@@ -1365,6 +1406,12 @@ export function buildAirportAndReviewPages() {
             </ul>
             <p class="section-subtitle">档案维护人：Fastizi.blog 编辑整理 · 最后核验日期：${escapeHtml(airport.lastVerified || TODAY)}</p>
           </div>
+          ${renderPostPager(
+            { label: "上一家品牌档案", title: prevAirport.name, href: `${prefix}airport/${prevAirport.slug}/index.html` },
+            { label: "下一家品牌档案", title: nextAirport.name, href: `${prefix}airport/${nextAirport.slug}/index.html` },
+            { label: "返回机场资料库", href: `${prefix}airport/index.html` },
+            `当前档案：#${aIdx + 1} / ${AIRPORTS.length} 家品牌`
+          )}
         </div>
       </section>`;
 
@@ -1541,6 +1588,12 @@ export function buildAirportAndReviewPages() {
             <h2 id="sources">十一、数据来源、推广披露与最后核验日期</h2>
             <ul>${airport.sources.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ul>
             <p><strong>推广披露：</strong>本文包含跳转至 ${escapeHtml(airport.name)} 的推广链接；所有优缺点提示与单价核算规则均独立撰写。<strong>最后核验日期：</strong>${escapeHtml(airport.lastVerified || TODAY)}。</p>
+            ${renderPostPager(
+              { label: "上一家评测", title: `${prevAirport.name}如何？`, href: `${prefix}review/${prevAirport.slug}/index.html` },
+              { label: "下一家评测", title: `${nextAirport.name}如何？`, href: `${prefix}review/${nextAirport.slug}/index.html` },
+              { label: "返回评测中心", href: `${prefix}review/index.html` },
+              `当前评测：#${aIdx + 1} / ${AIRPORTS.length} 家品牌`
+            )}
           </article>
 
           <aside class="sidebar">
@@ -1557,6 +1610,13 @@ export function buildAirportAndReviewPages() {
                 <li><a href="#cautions">八、购买前注意事项</a></li>
                 <li><a href="#faq">九、FAQ 问答</a></li>
                 <li><a href="#sources">十一、数据来源</a></li>
+              </ul>
+            </div>
+            <div class="sidebar-box">
+              <h3>适用专题与相邻评测</h3>
+              <ul>
+                <li><a href="${prefix}review/${nextAirport.slug}/index.html">下一家：${escapeHtml(nextAirport.name)}评测 →</a></li>
+                ${matchedTopics.map((t) => `<li><a href="${prefix}recommend/${t.slug}/index.html">${escapeHtml(t.name)}</a></li>`).join("")}
               </ul>
             </div>
             <div class="sidebar-box">
@@ -1769,7 +1829,10 @@ export function buildEditorialPages() {
       .map(
         ([gName, gItems], idx) => `
       <div id="group-${idx}" style="margin-bottom:2rem;">
-        <h2 style="margin-bottom:0.85rem;font-size:1.22rem;padding-bottom:0.45rem;border-bottom:2px solid var(--primary);">${escapeHtml(gName)}（${gItems.length} 篇）</h2>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--primary);padding-bottom:0.45rem;margin-bottom:0.85rem;">
+          <h2 style="margin:0;font-size:1.22rem;">${escapeHtml(gName)}（${gItems.length} 篇）</h2>
+          <a href="#top" style="font-size:0.82rem;">↑ 返回顶部导航</a>
+        </div>
         <div class="grid grid-2">
           ${gItems
             .map(
@@ -1820,11 +1883,33 @@ export function buildEditorialPages() {
     });
   }
 
+  const sectionGroups: Record<EditorialArticle["section"], EditorialArticle[]> = {
+    guides: EDITORIAL_ARTICLES.filter((a) => a.section === "guides"),
+    blog: EDITORIAL_ARTICLES.filter((a) => a.section === "blog"),
+    glossary: EDITORIAL_ARTICLES.filter((a) => a.section === "glossary")
+  };
+
   for (const art of EDITORIAL_ARTICLES) {
+    const groupList = sectionGroups[art.section];
+    const artIdx = groupList.findIndex((x) => x.slug === art.slug);
+    const prevArt = groupList[(artIdx - 1 + groupList.length) % groupList.length];
+    const nextArt = groupList[(artIdx + 1) % groupList.length];
+    const artCatPrefix = art.categoryLabel.split("·")[0].trim();
+    const sameCluster = groupList
+      .filter((x) => x.slug !== art.slug && x.slug !== prevArt.slug && x.slug !== nextArt.slug)
+      .sort((a, b) => {
+        const aMatch = a.categoryLabel.startsWith(artCatPrefix) ? 0 : 1;
+        const bMatch = b.categoryLabel.startsWith(artCatPrefix) ? 0 : 1;
+        return aMatch - bMatch;
+      })
+      .slice(0, 4);
+
     const relPath = `${art.section}/${art.slug}/index.html`;
     const prefix = prefixForPath(relPath);
     const navMap = { guides: "guides", blog: "blog", glossary: "other" } as const;
     const hubTitleMap = { guides: "使用教程", blog: "博客文章", glossary: "知识百科" } as const;
+    const prevLabel = art.section === "glossary" ? "上一词条" : "上一篇";
+    const nextLabel = art.section === "glossary" ? "下一词条" : "下一篇";
 
     const bodyHtml = `
     <div class="container">
@@ -1871,14 +1956,27 @@ export function buildEditorialPages() {
           <ul>${art.sources.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ul>
 
           <div class="card card-muted" style="margin-top:1.5rem;">
-            <h3>相关延伸阅读</h3>
+            <h3>相关延伸阅读与同栏目推荐</h3>
             <ul>
               ${art.relatedLinks.map((l) => `<li><a href="${prefix}${l.path}">${escapeHtml(l.label)}</a></li>`).join("")}
+              ${sameCluster.map((c) => `<li><a href="${prefix}${c.section}/${c.slug}/index.html">${escapeHtml(c.h1)}</a>（${escapeHtml(c.categoryLabel)}）</li>`).join("")}
             </ul>
           </div>
+
+          ${renderPostPager(
+            { label: prevLabel, title: prevArt.h1, href: `${prefix}${prevArt.section}/${prevArt.slug}/index.html` },
+            { label: nextLabel, title: nextArt.h1, href: `${prefix}${nextArt.section}/${nextArt.slug}/index.html` },
+            { label: `返回${hubTitleMap[art.section]}目录`, href: `${prefix}${art.section}/index.html` },
+            `当前阅读：${hubTitleMap[art.section]} 第 ${artIdx + 1} / ${groupList.length} 篇`
+          )}
         </article>
 
         <aside class="sidebar">
+          <div class="sidebar-box">
+            <h3>下一篇直达</h3>
+            <p style="font-size:0.88rem;margin-bottom:0.55rem;"><a href="${prefix}${nextArt.section}/${nextArt.slug}/index.html"><strong>${escapeHtml(nextArt.h1)} →</strong></a></p>
+            <span class="badge badge-info">${escapeHtml(nextArt.categoryLabel)}</span>
+          </div>
           <div class="sidebar-box">
             <h3>文章目录</h3>
             <ul>
@@ -1886,9 +1984,16 @@ export function buildEditorialPages() {
             </ul>
           </div>
           <div class="sidebar-box">
+            <h3>同栏目相关内容</h3>
+            <ul>
+              ${sameCluster.map((c) => `<li><a href="${prefix}${c.section}/${c.slug}/index.html">${escapeHtml(c.h1)}</a></li>`).join("")}
+            </ul>
+          </div>
+          <div class="sidebar-box">
             <h3>核心专题</h3>
             <ul>
               <li><a href="${prefix}recommend/beginner/index.html">新手入门机场推荐</a></li>
+              <li><a href="${prefix}ranking/overall/index.html">2026 综合排行榜</a></li>
               <li><a href="${prefix}ranking/value/index.html">性价比每 GB 排行榜</a></li>
               <li><a href="${prefix}compare/index.html">机场横向对比工具</a></li>
               <li><a href="${prefix}guides/index.html">全平台客户端教程</a></li>

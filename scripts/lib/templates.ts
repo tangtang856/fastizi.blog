@@ -189,7 +189,7 @@ export function renderPage(meta: PageMeta): string {
   <link rel="stylesheet" href="${prefix}css/style.css">
   ${schemaScripts}
 </head>
-<body>
+<body id="top">
   <div class="top-strip">
     <div class="container top-strip-inner">
       <span>Fastizi.blog · 2026 中文机场节点数据库 · 14 家档案 · 100 篇指南 · 30 篇教程</span>
@@ -435,4 +435,35 @@ export function renderNodeBenchmarksTable(airport: Airport): string {
   </table>
 </div>
 <p class="section-subtitle">注：上表机房节点与 20:30–22:30 抽测基准数据提取自外部公开档案（jiediantuijian.shop 2026-11-26 记录），仅供横向参数参考；本站未运行独立实机测速，不同宽带实测结果请以个人月付体验为准。</p>`;
+}
+
+export interface PagerLink {
+  label: string;
+  title: string;
+  href: string;
+}
+
+export function renderPostPager(
+  prev: PagerLink,
+  next: PagerLink,
+  hub: { label: string; href: string },
+  positionText: string
+): string {
+  return `<nav class="post-pager" aria-label="上下篇阅读导航">
+  <a class="pager-card" href="${escapeHtml(prev.href)}">
+    <span class="pager-dir">← ${escapeHtml(prev.label)}</span>
+    <span class="pager-title">${escapeHtml(prev.title)}</span>
+  </a>
+  <a class="pager-card pager-next" href="${escapeHtml(next.href)}">
+    <span class="pager-dir">${escapeHtml(next.label)} →</span>
+    <span class="pager-title">${escapeHtml(next.title)}</span>
+  </a>
+</nav>
+<div class="quick-hub-bar">
+  <span class="section-subtitle">${escapeHtml(positionText)}</span>
+  <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+    <a class="btn btn-secondary btn-sm" href="${escapeHtml(hub.href)}">${escapeHtml(hub.label)}</a>
+    <a class="btn btn-secondary btn-sm" href="#top">↑ 回到顶部</a>
+  </div>
+</div>`;
 }
