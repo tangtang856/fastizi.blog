@@ -107,19 +107,22 @@
               <a class="btn btn-secondary" href="../../compare/index.html">对比其他机场</a>
             </div>
 
-            <h2 id="intro">一、品牌定位与技术架构解析</h2>
-            <p>专注于 IPLC 纯专线骨干网络的机场服务，月付 ¥24 起提供 150GB 流量，支持 Shadowsocks、Trojan 与 V2Ray 协议。</p>
-            <p>在底层传输与路由设计上，闪跃 FlashLeap 采用 <strong>IPLC 纯专线</strong> 架构，并支持 <strong>Shadowsocks、Trojan、V2Ray</strong> 协议栈。相比无优化的普通公网直连节点，该架构重点在于降低跨境段拥塞丢包风险，同时借助现代加密或伪装协议提升客户端连通率。</p>
+            <h2 id="intro">一、品牌定位、背景特征与技术架构深度解析</h2>
+            <p class="section-subtitle" style="font-size:0.98rem;color:var(--primary);font-weight:700;margin-bottom:0.85rem;">定位总结：24 元纯血 IPLC 专线 + Trojan 加持，兼具优惠码的高端稳态生产力工具</p>
+            <p>闪跃 FlashLeap 是 Fastizi.blog 收录的典型“纯血 IPLC 高阶商务型”机场：全系立足于纯净 IPLC 点对点专线，不混入廉价落地节点充数，同时结合了 Shadowsocks、Trojan 与 V2Ray 三种协议，兼顾高吞吐率与强穿透力。其纯专线入门版定价 ¥24/月提供 150GB 流量（约 ¥0.160/GB），纯专线进阶版 ¥46/月给足 360GB 与 6 台设备并发（约 ¥0.128/GB），并罕见地在高阶纯专线定位中开放了参考优惠码 shanyue。</p>
+            <p>从外部 2026-11-26 晚高峰千兆宽带抽测基准数据来看，闪跃 FlashLeap 在全专线梯队里拥有非常亮眼的极限带宽响应：香港（沙田/柴湾 Mega-i）参考延迟仅 11 ms、峰值下载高达 960 Mbps（4K 测试参考 139,705 Kbps），日本（东京 TY8）保持 33 ms / 946 Mbps，即使在美国（洛杉矶 One Wilshire）也有 840 Mbps、德国/欧洲保持 829 Mbps 的高斜率传输参考表现。</p>
+            <p>这类低抖动、高单线程吞吐能力的特性，让闪跃非常契合远程 SSH 终端开发、境外跨国云桌面操作、大体积代码库克隆以及需要长时间保持 WebSocket 长连接的专业办公人群。支持 Clash Verge Rev、Shadowrocket 与 Sing-box，真正做到导入即走无需定制壳客户端。</p>
             <ul>
+              <li><strong>线路传输类型：</strong>IPLC 纯专线（支持协议：Shadowsocks、Trojan、V2Ray）</li>
               <li><strong>资料归档记录：</strong>资料收录自 jiediantuijian.shop 档案</li>
-              <li><strong>设备并发上限：</strong>4-6台设备</li>
-              <li><strong>参考优惠码：</strong><code>shanyue</code>（请在官方结算页面输入核验实时折扣）</li>
+              <li><strong>设备并发策略：</strong>4-6台设备</li>
+              <li><strong>专属参考优惠码：</strong><code>shanyue</code>（请在官方结算页面输入核验实时折扣）</li>
               <li><strong>官网注册入口（含推广链接）：</strong><a href="https://vip02.flashleapaff.com/#/?code=8ZIV6HQ3" target="_blank" rel="nofollow sponsored noopener noreferrer">https://vip02.flashleapaff.com/#/?code=8ZIV6HQ3</a></li>
             </ul>
 
-            <h2 id="plans">二、全系套餐价格、流量与每 GB 成本表</h2>
+            <h2 id="plans">二、全系套餐价格、流量配额与选购阶梯建议</h2>
             <p>选购时务必区分计费周期（纯月付、年付折算与不限时按量）。以下为 闪跃 FlashLeap 当前收录的官方档位核算结果：</p>
-            <div class="table-wrap" style="margin-bottom:1.25rem;">
+            <div class="table-wrap" style="margin-bottom:1.15rem;">
               <table>
                 <thead>
                   <tr>
@@ -154,8 +157,14 @@
                 </tbody>
               </table>
             </div>
+            <div class="card card-muted" style="margin-bottom:1.35rem;">
+              <strong>逐档位选购决策拆解：</strong>
+              <ul style="margin-top:0.45rem;margin-bottom:0;">
+                <li>纯专线入门版（¥24/月 · 150GB · 4台并发 · 1000 Mbps 标称端口）：折合 ¥0.160/GB，使用优惠码 shanyue 后入门试错门槛更可控。即便是基础版也直接给到千兆标称端口上限，不人为锁限基础版最大速率。</li><li>纯专线进阶版（¥46/月 · 360GB · 6台并发 · 1500 Mbps 标称端口）：折合 ¥0.128/GB。不仅把流量推高到 360GB、并发提到 6 台，还把标称端口释放至 1500 Mbps，专为家有千兆光纤、多台主机协同渲染、视频创作者上传海外素材以及全天 4K 流媒体家庭设计。</li><li>选型要点：别被“入门版”名字误导——闪跃即便是 ¥24 入门档也能直接享受到 IPLC 全带宽基线，主要区分点在于每月流量与并发数。</li>
+              </ul>
+            </div>
 
-            <h2 id="network">三、全球节点机房与第三方抽测测速参考</h2>
+            <h2 id="network">三、全球节点机房、基准档案与三网宽带适配指南</h2>
             <p><strong>覆盖地区：</strong>香港、台湾、日本、新加坡、美国（共 5 大主力区域）。</p>
             <p>从外部 2026-11-26 千兆对称宽带 20:30–22:30 晚高峰抽测档案数据看，其香港节点参考延迟约 <strong>11 ms</strong>（峰值参考 960 Mbps、YouTube 4K 参考 139705 Kbps），日本节点参考延迟约 <strong>33 ms</strong>（峰值参考 946 Mbps）。以下为各区域完整机房与指标参考：</p>
             <div class="table-wrap" style="margin-bottom:1.25rem;">
@@ -237,61 +246,125 @@
   </table>
 </div>
 <p class="section-subtitle">注：上表机房节点与 20:30–22:30 抽测基准数据提取自外部公开档案（jiediantuijian.shop 2026-11-26 记录），仅供横向参数参考；本站未运行独立实机测速，不同宽带实测结果请以个人月付体验为准。</p>
+            <p>在跨国网络传输中，“均值带宽稳定 + 低抖动（Jitter）”比单纯短时突发跑分更重要。闪跃的 IPLC 纯专线直接利用骨干运营商私有通道跨境，避免在公网国际路由器中发生随机队头阻塞；且官方同时提供 Trojan 伪装与 SS 原生极速传输，让用户在需要跑满千兆或需高隐蔽性穿透公司防火墙之间切换自如。</p>
+            <p>需强调：虽在 2026-11-26 外部基准档案记录了高达 960 Mbps 的香港抽测峰值，但本站未亲自开展各地 ISP 独立复测，仍严格标记为官方/第三方公开数据（尚未核实）。</p>
+            <h3>电信 / 联通 / 移动与校园网调优建议</h3>
+            <div class="carrier-grid">
+              <div class="carrier-card"><strong>中国电信宽带建议</strong>中国电信晚高峰直连海外极易出现 163 骨干绕道，建议利用闪跃 IPLC 专线接入港台与新加坡节点，协议优先试 Trojan 与 SS 做对比。</div>
+              <div class="carrier-card"><strong>中国联通宽带建议</strong>联通千兆宽带搭配闪跃 1000–1500 Mbps 标称端口非常合拍，下载大型开发者 SDK、拉取海外 GitHub 仓库建议直接手选东京 TY8 或香港节点。</div>
+              <div class="carrier-card"><strong>中国移动与校园内网建议</strong>校园网/公司内网常会对不明长连接进行干扰，在客户端切换闪跃提供的 Trojan（HTTPS 443 TLS 伪装）节点能获得显着更高的接通成功率。</div>
+            </div>
 
-            <h2 id="clients">四、客户端兼容性与协议选用建议</h2>
-            <p><strong>官方支持协议：</strong>Shadowsocks、Trojan、V2Ray。</p>
-            <p><strong>推荐搭配客户端：</strong>Clash Verge Rev、Shadowrocket、Sing-box。建议在桌面端使用 Clash Verge Rev 或 v2rayN 并保持规则（Rule）模式；若需要让终端、IDE 或游戏流量统一走节点，可参考 <a href="../../guides/clash-verge-tun-mode/index.html">TUN 虚拟网卡开启教程</a>；苹果手机用户请查阅 <a href="../../guides/ios/index.html">Shadowrocket 小火箭使用教程</a>。</p>
-
-            <h2 id="unlock">五、AI 服务与流媒体解锁兼容分析</h2>
+            <h2 id="clients">四、协议栈特点、客户端兼容与配套教程</h2>
+            <p><strong>官方支持协议：</strong>Shadowsocks、Trojan、V2Ray；<strong>推荐适配客户端：</strong>Clash Verge Rev、Shadowrocket、Sing-box。</p>
+            <p>日常桌面端建议开启规则分流（Rule Mode）避免国内常用网站及网盘流量误耗配额；开发者与 IDE/终端需求可搭配 <a href="../../guides/clash-verge-tun-mode/index.html">TUN 虚拟网卡配置</a> 接管 CLI 进程。以下为针对 闪跃 最匹配的实操教程：</p>
             <ul>
-              <li><strong>AI 服务支持（公开档案声明）：</strong>公开档案标注支持 ChatGPT、Claude、Midjourney。使用 ChatGPT、Claude 或 Gemini 时，强烈建议在客户端建立手动选择规则组，固定绑定日本、新加坡或美国节点，切勿长期使用香港节点或自动测速跳线。</li>
-              <li><strong>流媒体解锁（公开档案声明）：</strong>公开档案标注支持 Netflix 4K、Disney+、YouTube 4K。日常观看 4K 视频每小时约消耗 7–12GB 流量，追剧用户建议结合自身片源习惯匹配对应流量档位。</li>
+              <li><a href="../../guides/clash-verge-tun-mode/index.html">开启 Clash TUN 模式兼容终端与开发工具</a></li><li><a href="../../glossary/iepl-iplc/index.html">深度辨析：IPLC 纯专线优势在哪里</a></li><li><a href="../../guides/macos/index.html">macOS 客户端高效分流实战教程</a></li>
             </ul>
 
-            <h2 id="pros-cons">六、客观优点与潜在局限分析</h2>
-            <div class="pros-cons" style="margin-bottom:1.25rem;">
+            <h2 id="unlock">五、AI 服务风控隔离与 4K 流媒体实战策略</h2>
+            <ul>
+              <li><strong>AI 服务支持（公开档案声明）：</strong>公开档案标注支持 ChatGPT、Claude、Midjourney</li>
+              <li><strong>流媒体解锁（公开档案声明）：</strong>公开档案标注支持 Netflix 4K、Disney+、YouTube 4K</li>
+            </ul>
+            <p>高频 AI 开发协同：兼容 ChatGPT、Claude Code / API 与各类 AI Agent 工作流。建议在使用编程 CLI 或浏览器访问 Claude 时关闭全局随机切换，稳定钉在闪跃日本或美国专线节点，减少长对话半途中断或 Session 失效风险。</p>
+            <p>高码率流媒体解锁：覆盖 Netflix 4K、Disney+、YouTube 4K、TVB 等核心流媒体平台。外部档案中高达 139 Mbps 的 4K 缓冲参考速度，让快进拖动 4K 原盘级视频片源时可以实现极短的起播等待。</p>
+
+            <h2 id="scenarios">六、三大典型真实使用场景配置剧本</h2>
+            <div class="scenario-grid">
+              <div class="scenario-card">
+                <h3>专业程序员 / AI 工具链 / 远程服务器管理</h3>
+                <div class="scenario-meta">纯专线入门版（¥24/月 · 150GB · 优惠码 shanyue）</div>
+                <p style="font-size:0.88rem;margin:0;"><strong>分流与选点：</strong>香港 11ms 专线走终端与 Git + 日本 33ms 固定给 Claude/ChatGPT</p>
+                <p style="font-size:0.88rem;color:var(--text-secondary);margin:0;">极低延时配合 1000M 标称端口，拉代码和终端敲命令手感接近直连本地机房。</p>
+              </div>
+<div class="scenario-card">
+                <h3>千兆家宽用户与 4K 高清流媒体全家桶</h3>
+                <div class="scenario-meta">纯专线进阶版（¥46/月 · 360GB · 1500 Mbps 端口）</div>
+                <p style="font-size:0.88rem;margin:0;"><strong>分流与选点：</strong>台湾/新加坡看剧 + 美日分流高速下载</p>
+                <p style="font-size:0.88rem;color:var(--text-secondary);margin:0;">充分榨干家用 1000M+ 宽带潜能，6 台并发可支持电视盒子与多台电脑同步满速加载。</p>
+              </div>
+<div class="scenario-card">
+                <h3>严格企业网防审计稳定办公线</h3>
+                <div class="scenario-meta">入门版 + Trojan 协议模式</div>
+                <p style="font-size:0.88rem;margin:0;"><strong>分流与选点：</strong>开启 Clash TUN 模式配合 Trojan 443 TLS 节点</p>
+                <p style="font-size:0.88rem;color:var(--text-secondary);margin:0;">兼顾高伪装防封锁能力与 IPLC 物理内网稳定性。</p>
+              </div>
+            </div>
+
+            <h2 id="compare-others">七、同梯队竞品一对一取舍对比</h2>
+            <p>在 24–25 元高端纯专线阵营，闪跃 FlashLeap 是“极限专线速率与 Trojan 兼容”的代表，直面隐形人（IEPL+Hy2）和灵猫（IPLC+英国）。</p>
+            <div class="rival-grid">
+              <div class="rival-card">
+                <div class="rival-card-head">
+                  <a href="../../review/yinxingren/index.html"><strong>隐形人</strong></a>
+                  <span class="badge badge-info">¥24/月起</span>
+                </div>
+                <p style="margin:0;color:var(--text-secondary);">隐形人（¥24/144GB）支持 Hysteria2、5–8 台设备且覆盖韩国/英国节点，综合得分微领先；闪跃（¥24/150GB）每月多 6GB 并专注极简 IPLC+Trojan 路线。</p>
+              </div>
+<div class="rival-card">
+                <div class="rival-card-head">
+                  <a href="../../review/lingmao/index.html"><strong>灵猫</strong></a>
+                  <span class="badge badge-info">¥25/月起</span>
+                </div>
+                <p style="margin:0;color:var(--text-secondary);">灵猫（¥25/150GB）含英国节点且极稳，但无优惠码及 Trojan；闪跃带优惠码 shanyue、支持 Trojan 且峰值参考吞吐更高。</p>
+              </div>
+<div class="rival-card">
+                <div class="rival-card-head">
+                  <a href="../../review/breezenet/index.html"><strong>微风网络 Breezenet</strong></a>
+                  <span class="badge badge-info">¥8/月起</span>
+                </div>
+                <p style="margin:0;color:var(--text-secondary);">预算看紧选微风 ¥8 起足够；若明确追求高强度主力工作稳定、不差这十几元月费，闪跃纯 IPLC 冗余更高。</p>
+              </div>
+            </div>
+            <p>需要同屏对比参数表格？<a class="btn btn-secondary btn-sm" href="../../compare/index.html">打开机场横向对比工具 →</a></p>
+
+            <h2 id="pros-cons">八、客观优势、短板局限、适用人群与避坑提示</h2>
+            <div class="pros-cons" style="margin-bottom:1.15rem;">
               <div class="pros-box">
-                <strong>核心优势</strong>
-                <ul><li>IPLC 纯专线架构，适合低延迟常规访问</li><li>150GB 起步月流量配额充裕，支持优惠码 shanyue</li><li>Shadowsocks / Trojan / V2Ray 三协议兼容主流客户端</li></ul>
+                <strong>核心优势分析</strong>
+                <ul><li>真正意义上的纯血 IPLC 专线，且即便 ¥24 入门版也给到 1000 Mbps 标称端口、进阶版达 1500 Mbps</li><li>在外部基准档案中展现出一线峰值吞吐（港 960 Mbps / 日 946 Mbps / 延迟 11 ms 参考）</li><li>同时原生支持 Shadowsocks、Trojan 与 V2Ray，既保留极速能力又强化内网穿透防屏蔽</li><li>高端纯专线少见地配备公开参考优惠码 shanyue，可降低首购资金成本</li><li>1x 倍率无隐性流量缩放，150GB 与 360GB 两档配额与并发比例设计科学</li></ul>
               </div>
               <div class="cons-box">
-                <strong>局限与注意</strong>
-                <ul><li>节点地区集中在港台日新美五大主力区域，冷门国家较少</li><li>活动高峰期部分热门线路库存需留意官网提示</li></ul>
+                <strong>短板与潜在局限</strong>
+                <ul><li>地域集中于港台日新美五大区，暂缺英国、德国及韩国节点</li><li>尚未支持 Hysteria2 或 VLESS Reality 等新兴单边加速协议</li><li>¥24–¥46 的定价面向对网络质量有要求的刚需用户，对纯粹低预算入门族不够极致便宜</li></ul>
               </div>
             </div>
+            <p><strong>精准匹配人群：</strong>需要 IPLC 纯专线的主力办公用户；4K 流媒体与海外 AI 工具用户。</p>
+            <div class="callout callout-warn" style="margin-bottom:1.35rem;">
+              <strong>下单与日常使用必看注意事项：</strong>
+              <ul style="margin:0.45rem 0 0 1.15rem;">
+                <li>结账前务必在官网验证优惠码 shanyue 当前可享受的折扣额度</li><li>即使端口标称高达 1500 Mbps，实际速率依然受限于您本地路由器转发能力、Wi-Fi 6 信号及本地宽带上限</li><li>本站未对闪跃执行私网实测，上述所有基准均为外部档案抽测引用（尚未核实）</li><li>150GB 版严格限定 4 台在线设备，多端挂机前建议关闭冗余老手机上的自动续连</li>
+              </ul>
+            </div>
 
-            <h2 id="audience">七、适用人群与套餐选购建议</h2>
-            <ul><li>需要 IPLC 纯专线的主力办公用户</li><li>4K 流媒体与海外 AI 工具用户</li></ul>
-            <p>建议初次入手用户先从纯月付入门档位（¥24/月起）起订，在自己常用的宽带（电信/联通/移动）晚高峰连续使用 1–2 周验证稳定性后，再考虑是否升级进阶大流量版或长周期方案。</p>
-
-            <h2 id="cautions">八、购买与使用前必看注意事项</h2>
-            <ul><li>结账前请核对优惠码 shanyue 是否在当前周期生效</li><li>实际晚高峰延迟尚未经本站独立测速核实</li></ul>
-
-            <h2 id="faq">九、闪跃常见疑问解答（FAQ）</h2>
+            <h2 id="faq">九、闪跃高频购买疑问解答（FAQ）</h2>
             <div class="faq-list" style="margin-bottom:1.5rem;">
               <details class="faq-item" open>
-                <summary>闪跃 FlashLeap 整体表现如何？新手值得入手吗？</summary>
-                <p>闪跃 FlashLeap 主打 IPLC 纯专线，已核实纯月付最低约 ¥0.128/GB（纯专线进阶版，¥46/360GB），适合 需要 IPLC 纯专线的主力办公用户；第三方参考香港延迟 11 ms（本站未独立实测）。 只要遵循月付试错原则并匹配支持 Shadowsocks 的开源客户端，整体上手门槛清晰可控。</p>
+                <summary>闪跃 FlashLeap 的优惠码 shanyue 能减多少钱？</summary>
+                <p>shanyue 为官方公开参考优惠码，具体适用优惠比例（例如首购九折或指定期数立减）随运营活动波动，请通过官方链接下单时在结算页面实时输入验证。</p>
               </details>
               <details class="faq-item">
-                <summary>闪跃 FlashLeap 支持哪些客户端？有优惠码吗？</summary>
-                <p>全面兼容 Clash Verge Rev、Shadowrocket、Sing-box 等主流跨平台软件。结账时可尝试输入参考优惠码 <code>shanyue</code> 核验立减活动。</p>
+                <summary>1500 Mbps 端口和普通 500 Mbps 机场实际用起来差别大吗？</summary>
+                <p>如果您本地家宽低于 300M，常规浏览差异不大；但当您家宽达到 1000M、或同时多台电脑传输 Docker 镜像、云盘素材及拖动 4K 原盘进度条时，高端口带宽配额能显着减少多人争抢限流现象。</p>
               </details>
               <details class="faq-item">
-                <summary>表格里的测速延迟与吞吐是本站自己测的吗？</summary>
-                <p>不是。Fastizi.blog 坚持不虚构任何实测数据，页面展示的各地区延迟、抖动与 4K 速率表均如实标注提取自外部公开档案（jiediantuijian.shop 2026-11-26 记录），在本站独立复测前统一视为第三方参考指标。</p>
+                <summary>闪跃支持韩国游戏或英国服务解锁吗？</summary>
+                <p>需要注意：闪跃当前公开地区清单重点专注香港、台湾、日本、新加坡与美国五大主力地区，暂不含独立韩国和英国机房，有韩/英地区固定需求的用户建议看隐形人（含韩/英）或灵猫（含英）。</p>
+              </details>
+              <details class="faq-item">
+                <summary>Trojan、V2Ray 和 SS 在闪跃里选哪个协议最好？</summary>
+                <p>一般宽带环境优先选 Shadowsocks，硬件开销最低、吞吐效率最佳；如果在公司内网或校园网发生断连，直接切换至标注 Trojan 的节点即可。</p>
+              </details>
+              <details class="faq-item">
+                <summary>纯专线入门版 150GB 用完可以加购流量吗？</summary>
+                <p>通常机场面板支持提前重置流量或升级进阶档，建议根据个人前两周消耗速率观察，若预计每月稳超 200GB 则次月直接续费 ¥46 的 360GB 进阶版更划算。</p>
               </details>
             </div>
 
-            <h2 id="compare-others">十、同梯队相关机场比较</h2>
-            <p>如果你想把 闪跃 FlashLeap 与其他品牌并排比较每 GB 成本、并发限制与协议支持，请直接打开 <a href="../../compare/index.html">机场横向对比工具</a>，或查看以下同类评测：</p>
-            <ul>
-              <li><a href="../../review/breezenet/index.html">微风网络 Breezenet 深度评测</a>（¥8/月起）</li><li><a href="../../review/muguang/index.html">暮光网络 深度评测</a>（¥20/月起）</li><li><a href="../../review/feimaoyun/index.html">飞猫云 深度评测</a>（¥16/月起）</li>
-            </ul>
-
-            <h2 id="sources">十一、数据来源、推广披露与最后核验日期</h2>
+            <h2 id="sources">十、数据来源、推广披露与最后核验日期</h2>
             <ul><li>https://jiediantuijian.shop/airport/flashleap/（2026-12-04 提取）</li></ul>
-            <p><strong>推广披露：</strong>本文包含跳转至 闪跃 FlashLeap 的推广链接；所有优缺点提示与单价核算规则均独立撰写。<strong>最后核验日期：</strong>2026-12-04。</p>
+            <p><strong>推广披露：</strong>本文包含跳转至 闪跃 FlashLeap 的推广链接；所有优缺点提示、短板指摘与单价核算规则均独立撰写，与商业推广费率完全隔离。<strong>最后核验日期：</strong>2026-12-04。</p>
             <nav class="post-pager" aria-label="上下篇阅读导航">
   <a class="pager-card" href="../../review/lingmao/index.html">
     <span class="pager-dir">← 上一家评测</span>
@@ -313,18 +386,18 @@
 
           <aside class="sidebar">
             <div class="sidebar-box">
-              <h3>评测目录</h3>
+              <h3>深度评测目录</h3>
               <ul>
-                <li><a href="#intro">一、品牌定位与架构</a></li>
-                <li><a href="#plans">二、套餐价格与每 GB 核算</a></li>
-                <li><a href="#network">三、节点机房与测速参考</a></li>
-                <li><a href="#clients">四、客户端与协议建议</a></li>
-                <li><a href="#unlock">五、AI 与流媒体解锁</a></li>
-                <li><a href="#pros-cons">六、优点与局限分析</a></li>
-                <li><a href="#audience">七、适用人群建议</a></li>
-                <li><a href="#cautions">八、购买前注意事项</a></li>
-                <li><a href="#faq">九、FAQ 问答</a></li>
-                <li><a href="#sources">十一、数据来源</a></li>
+                <li><a href="#intro">一、品牌定位与技术架构</a></li>
+                <li><a href="#plans">二、套餐价格与选购拆解</a></li>
+                <li><a href="#network">三、节点基准与三网适配</a></li>
+                <li><a href="#clients">四、协议、客户端与教程</a></li>
+                <li><a href="#unlock">五、AI 风控与流媒体实战</a></li>
+                <li><a href="#scenarios">六、三大真实使用剧本</a></li>
+                <li><a href="#compare-others">七、同梯队竞品取舍对比</a></li>
+                <li><a href="#pros-cons">八、优势、短板与避坑清单</a></li>
+                <li><a href="#faq">九、常见疑问深度 FAQ</a></li>
+                <li><a href="#sources">十、数据来源与披露</a></li>
               </ul>
             </div>
             <div class="sidebar-box">
@@ -335,13 +408,14 @@
               </ul>
             </div>
             <div class="sidebar-box">
-              <h3>快速行动入口</h3>
+              <h3>快速行动与辅助指南</h3>
               <ul>
                 <li><a href="https://vip02.flashleapaff.com/#/?code=8ZIV6HQ3" target="_blank" rel="nofollow sponsored noopener noreferrer">前往 闪跃 官网</a></li>
                 <li><a href="../../airport/flashleap/index.html">闪跃 参数档案</a></li>
                 <li><a href="../../compare/index.html">横向比较工具</a></li>
                 <li><a href="../../ranking/overall/index.html">综合排行榜</a></li>
                 <li><a href="../../ranking/value/index.html">性价比每 GB 榜</a></li>
+                <li><a href="../../guides/clash-verge-tun-mode/index.html">开启 Clash TUN 模式兼容终端与开发工具</a></li><li><a href="../../glossary/iepl-iplc/index.html">深度辨析：IPLC 纯专线优势在哪里</a></li><li><a href="../../guides/macos/index.html">macOS 客户端高效分流实战教程</a></li>
               </ul>
             </div>
           </aside>

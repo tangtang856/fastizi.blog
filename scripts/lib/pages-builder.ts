@@ -7,6 +7,7 @@ import {
   toMonthlyCNY
 } from "../../src/data/airports";
 import type { EditorialArticle, RecommendTopic } from "../../src/data/editorial";
+import { AIRPORT_EDITORIALS } from "../../src/data/airport-editorials";
 import { EDITORIAL_ARTICLES, RECOMMEND_TOPICS } from "../../src/data/editorial";
 import {
   SITE_DOMAIN,
@@ -1308,6 +1309,7 @@ export function buildAirportAndReviewPages() {
   // Individual Airport Profiles & Reviews
   for (let aIdx = 0; aIdx < AIRPORTS.length; aIdx++) {
     const airport = AIRPORTS[aIdx];
+    const editorial = AIRPORT_EDITORIALS[airport.slug];
     const prevAirport = AIRPORTS[(aIdx - 1 + AIRPORTS.length) % AIRPORTS.length];
     const nextAirport = AIRPORTS[(aIdx + 1) % AIRPORTS.length];
     const others = AIRPORTS.filter((x) => x.id !== airport.id).slice(0, 3);
@@ -1333,19 +1335,20 @@ export function buildAirportAndReviewPages() {
         <div class="container">
           <div class="card-meta" style="margin-bottom:0.5rem;">
             ${formatStatusBadge(airport.testStatus)}
+            <span class="badge badge-neutral">公开结构分 ${getOverallScore(airport)}/100</span>
             <span class="badge badge-neutral">最近核验：${escapeHtml(airport.lastVerified || TODAY)}</span>
             ${airport.promoCode ? `<span class="badge badge-success">专属优惠码：${escapeHtml(airport.promoCode)}</span>` : ""}
           </div>
           <h1>${escapeHtml(airport.name)} 机场参数档案：套餐价格、流量与节点测速信息</h1>
-          <p class="hero-lead">${escapeHtml(airport.description)}</p>
+          <p class="hero-lead">${escapeHtml(editorial ? `${editorial.positioningTagline}。${airport.description}` : airport.description)}</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="${escapeHtml(airport.affiliateUrl)}" target="_blank" rel="nofollow sponsored noopener noreferrer">前往 ${escapeHtml(airport.name)} 官网</a>
-            <a class="btn btn-secondary" href="${prefix}review/${airport.slug}/index.html">阅读深度评测（${escapeHtml(shortName)}如何？）</a>
+            <a class="btn btn-secondary" href="${prefix}review/${airport.slug}/index.html">阅读万字级深度评测（${escapeHtml(shortName)}如何？）</a>
             <a class="btn btn-secondary" href="${prefix}compare/index.html">加入横向对比</a>
           </div>
           <p class="section-subtitle" style="margin-bottom:1.25rem;">推广披露：上述官网直达链接包含推广标识，不会改变本站定价核算或负面注意事项展示。</p>
 
-          <h2>核心基础规格</h2>
+          <h2>一、核心基础规格与技术生态</h2>
           <div class="table-wrap">
             <table>
               <tbody>
@@ -1353,15 +1356,18 @@ export function buildAirportAndReviewPages() {
                 <tr><th>资料来源记录</th><td>${escapeHtml(airport.foundedYear)}</td></tr>
                 <tr><th>参考起步价</th><td>${escapeHtml(formatStartingPrice(airport))}</td></tr>
                 <tr><th>支持协议</th><td>${escapeHtml(airport.protocols.join(" / "))}</td></tr>
-                <tr><th>覆盖地区</th><td>${escapeHtml(airport.regions.join("、"))}</td></tr>
+                <tr><th>推荐开源/兼容客户端</th><td>${escapeHtml(airport.clients.join("、"))}</td></tr>
+                <tr><th>覆盖地区</th><td>${escapeHtml(airport.regions.join("、"))}（共 ${airport.regions.length} 大核心区）</td></tr>
                 <tr><th>在线设备策略</th><td>${escapeHtml(airport.deviceLimit || "尚未核实")}</td></tr>
+                <tr><th>支付与结算通道</th><td>${escapeHtml(airport.paymentMethods.join("、"))}</td></tr>
                 <tr><th>参考优惠码</th><td>${airport.promoCode ? `<code>${escapeHtml(airport.promoCode)}</code>` : "暂无公开优惠码"}</td></tr>
+                <tr><th>AI 与流媒体档案支持</th><td>${escapeHtml([...(airport.aiSupport || []), ...(airport.streamingSupport || [])].join("；"))}</td></tr>
                 <tr><th>测速状态说明</th><td>${escapeHtml(airport.speedBenchmarkStatus)}</td></tr>
               </tbody>
             </table>
           </div>
 
-          <h2 style="margin-top:1.75rem;">套餐明细与每 GB 折算表</h2>
+          <h2 style="margin-top:1.75rem;">二、套餐明细、每 GB 折算与选购解析</h2>
           <div class="table-wrap">
             <table>
               <thead>
@@ -1372,6 +1378,7 @@ export function buildAirportAndReviewPages() {
                   <th>配额流量</th>
                   <th>倍率</th>
                   <th>每 GB 折算</th>
+                  <th>并发设备</th>
                   <th>核验状态</th>
                   <th>备注</th>
                 </tr>
@@ -1387,6 +1394,7 @@ export function buildAirportAndReviewPages() {
                   <td>${p.trafficGB > 0 ? `${p.trafficGB} GB` : "尚未核实"}</td>
                   <td>${p.multiplier}x</td>
                   <td>${cost !== null ? `约 ¥${cost.toFixed(3)}/GB` : "不适用 / 未核实"}</td>
+                  <td>${escapeHtml(p.deviceLimit)}</td>
                   <td>${p.verified ? "已核对公开数据" : "尚未核实"}</td>
                   <td>${escapeHtml(p.note || p.bandwidthNote)}</td>
                 </tr>`;
@@ -1395,14 +1403,68 @@ export function buildAirportAndReviewPages() {
               </tbody>
             </table>
           </div>
+          ${
+            editorial
+              ? `<div class="card card-muted" style="margin-top:1rem;">
+            <h3>${escapeHtml(shortName)} 套餐档位精准解读</h3>
+            <ul>
+              ${editorial.planGuide.map((line) => `<li>${escapeHtml(line)}</li>`).join("")}
+            </ul>
+          </div>`
+              : ""
+          }
 
-          <h2 style="margin-top:1.75rem;">全球节点机房与第三方抽测基准数据</h2>
+          <h2 style="margin-top:1.75rem;">三、全球节点机房与第三方抽测基准数据</h2>
           ${renderNodeBenchmarksTable(airport)}
+          ${
+            editorial
+              ? `<div class="carrier-grid">
+            <div class="carrier-card"><strong>中国电信宽带适配</strong>${escapeHtml(editorial.carrierTuning.telecom)}</div>
+            <div class="carrier-card"><strong>中国联通宽带适配</strong>${escapeHtml(editorial.carrierTuning.unicom)}</div>
+            <div class="carrier-card"><strong>移动 / 高校校园网调优</strong>${escapeHtml(editorial.carrierTuning.mobileAndCampus)}</div>
+          </div>`
+              : ""
+          }
+
+          ${
+            editorial
+              ? `<h2 style="margin-top:1.75rem;">四、分场景推荐配置剧本</h2>
+          <div class="scenario-grid">
+            ${editorial.scenarios
+              .map(
+                (sc) => `<div class="scenario-card">
+              <h3>${escapeHtml(sc.title)}</h3>
+              <div class="scenario-meta">${escapeHtml(sc.planName)}</div>
+              <p style="font-size:0.88rem;margin:0;"><strong>节点配置：</strong>${escapeHtml(sc.nodeStrategy)}</p>
+              <p style="font-size:0.88rem;color:var(--text-secondary);margin:0;">${escapeHtml(sc.advice)}</p>
+            </div>`
+              )
+              .join("\n")}
+          </div>
+
+          <h2 style="margin-top:1.5rem;">五、优势、短板与入坑核查清单</h2>
+          <div class="pros-cons">
+            <div class="pros-box">
+              <strong>核心亮点档案</strong>
+              <ul>${editorial.deepAdvantages.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
+            </div>
+            <div class="cons-box">
+              <strong>局限与使用注意事项</strong>
+              <ul>${editorial.deepDisadvantages.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
+            </div>
+          </div>
+          <div class="callout callout-warn" style="margin-top:1rem;">
+            <strong>下单前 4 项核对提醒：</strong>
+            <ul style="margin:0.4rem 0 0 1.1rem;">${editorial.deepCautions.map((c) => `<li>${escapeHtml(c)}</li>`).join("")}</ul>
+          </div>`
+              : ""
+          }
 
           <div class="card card-muted" style="margin-top:1.5rem;">
-            <h3>数据来源与更新记录</h3>
+            <h3>数据来源、延伸评测与更新记录</h3>
             <ul>
               ${airport.sources.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}
+              <li>深度文章入口：<a href="${prefix}review/${airport.slug}/index.html">${escapeHtml(airport.name)} 完整评测（优缺点分析、同类横比与 FAQ 问答）</a></li>
             </ul>
             <p class="section-subtitle">档案维护人：Fastizi.blog 编辑整理 · 最后核验日期：${escapeHtml(airport.lastVerified || TODAY)}</p>
           </div>
@@ -1481,19 +1543,24 @@ export function buildAirportAndReviewPages() {
               <a class="btn btn-secondary" href="${prefix}compare/index.html">对比其他机场</a>
             </div>
 
-            <h2 id="intro">一、品牌定位与技术架构解析</h2>
-            <p>${escapeHtml(airport.description)}</p>
-            <p>在底层传输与路由设计上，${escapeHtml(airport.name)} 采用 <strong>${escapeHtml(airport.lineType)}</strong> 架构，并支持 <strong>${escapeHtml(airport.protocols.join("、"))}</strong> 协议栈。相比无优化的普通公网直连节点，该架构重点在于降低跨境段拥塞丢包风险，同时借助现代加密或伪装协议提升客户端连通率。</p>
+            <h2 id="intro">一、品牌定位、背景特征与技术架构深度解析</h2>
+            ${
+              editorial
+                ? `<p class="section-subtitle" style="font-size:0.98rem;color:var(--primary);font-weight:700;margin-bottom:0.85rem;">定位总结：${escapeHtml(editorial.positioningTagline)}</p>
+            ${editorial.brandOverview.map((para) => `<p>${escapeHtml(para)}</p>`).join("\n            ")}`
+                : `<p>${escapeHtml(airport.description)}</p>`
+            }
             <ul>
+              <li><strong>线路传输类型：</strong>${escapeHtml(airport.lineType)}（支持协议：${escapeHtml(airport.protocols.join("、"))}）</li>
               <li><strong>资料归档记录：</strong>${escapeHtml(airport.foundedYear)}</li>
-              <li><strong>设备并发上限：</strong>${escapeHtml(airport.deviceLimit || "以官网控制台为准")}</li>
-              ${airport.promoCode ? `<li><strong>参考优惠码：</strong><code>${escapeHtml(airport.promoCode)}</code>（请在官方结算页面输入核验实时折扣）</li>` : ""}
+              <li><strong>设备并发策略：</strong>${escapeHtml(airport.deviceLimit || "以官网控制台为准")}</li>
+              ${airport.promoCode ? `<li><strong>专属参考优惠码：</strong><code>${escapeHtml(airport.promoCode)}</code>（请在官方结算页面输入核验实时折扣）</li>` : ""}
               <li><strong>官网注册入口（含推广链接）：</strong><a href="${escapeHtml(airport.affiliateUrl)}" target="_blank" rel="nofollow sponsored noopener noreferrer">${escapeHtml(airport.affiliateUrl)}</a></li>
             </ul>
 
-            <h2 id="plans">二、全系套餐价格、流量与每 GB 成本表</h2>
+            <h2 id="plans">二、全系套餐价格、流量配额与选购阶梯建议</h2>
             <p>选购时务必区分计费周期（纯月付、年付折算与不限时按量）。以下为 ${escapeHtml(airport.name)} 当前收录的官方档位核算结果：</p>
-            <div class="table-wrap" style="margin-bottom:1.25rem;">
+            <div class="table-wrap" style="margin-bottom:1.15rem;">
               <table>
                 <thead>
                   <tr>
@@ -1524,8 +1591,18 @@ export function buildAirportAndReviewPages() {
                 </tbody>
               </table>
             </div>
+            ${
+              editorial
+                ? `<div class="card card-muted" style="margin-bottom:1.35rem;">
+              <strong>逐档位选购决策拆解：</strong>
+              <ul style="margin-top:0.45rem;margin-bottom:0;">
+                ${editorial.planGuide.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
+              </ul>
+            </div>`
+                : ""
+            }
 
-            <h2 id="network">三、全球节点机房与第三方抽测测速参考</h2>
+            <h2 id="network">三、全球节点机房、基准档案与三网宽带适配指南</h2>
             <p><strong>覆盖地区：</strong>${escapeHtml(airport.regions.join("、"))}（共 ${airport.regions.length} 大主力区域）。</p>
             ${
               hkRow && jpRow
@@ -1533,61 +1610,123 @@ export function buildAirportAndReviewPages() {
                 : ""
             }
             ${renderNodeBenchmarksTable(airport)}
+            ${
+              editorial
+                ? `${editorial.networkNotes.map((para) => `<p>${escapeHtml(para)}</p>`).join("\n            ")}
+            <h3>电信 / 联通 / 移动与校园网调优建议</h3>
+            <div class="carrier-grid">
+              <div class="carrier-card"><strong>中国电信宽带建议</strong>${escapeHtml(editorial.carrierTuning.telecom)}</div>
+              <div class="carrier-card"><strong>中国联通宽带建议</strong>${escapeHtml(editorial.carrierTuning.unicom)}</div>
+              <div class="carrier-card"><strong>中国移动与校园内网建议</strong>${escapeHtml(editorial.carrierTuning.mobileAndCampus)}</div>
+            </div>`
+                : ""
+            }
 
-            <h2 id="clients">四、客户端兼容性与协议选用建议</h2>
-            <p><strong>官方支持协议：</strong>${escapeHtml(airport.protocols.join("、"))}。</p>
-            <p><strong>推荐搭配客户端：</strong>${escapeHtml(airport.clients.join("、"))}。建议在桌面端使用 Clash Verge Rev 或 v2rayN 并保持规则（Rule）模式；若需要让终端、IDE 或游戏流量统一走节点，可参考 <a href="${prefix}guides/clash-verge-tun-mode/index.html">TUN 虚拟网卡开启教程</a>；苹果手机用户请查阅 <a href="${prefix}guides/ios/index.html">Shadowrocket 小火箭使用教程</a>。</p>
+            <h2 id="clients">四、协议栈特点、客户端兼容与配套教程</h2>
+            <p><strong>官方支持协议：</strong>${escapeHtml(airport.protocols.join("、"))}；<strong>推荐适配客户端：</strong>${escapeHtml(airport.clients.join("、"))}。</p>
+            <p>日常桌面端建议开启规则分流（Rule Mode）避免国内常用网站及网盘流量误耗配额；开发者与 IDE/终端需求可搭配 <a href="${prefix}guides/clash-verge-tun-mode/index.html">TUN 虚拟网卡配置</a> 接管 CLI 进程。以下为针对 ${escapeHtml(shortName)} 最匹配的实操教程：</p>
+            ${
+              editorial
+                ? `<ul>
+              ${editorial.recommendedGuides.map((g) => `<li><a href="${prefix}${escapeHtml(g.path)}/index.html">${escapeHtml(g.label)}</a></li>`).join("")}
+            </ul>`
+                : ""
+            }
 
-            <h2 id="unlock">五、AI 服务与流媒体解锁兼容分析</h2>
+            <h2 id="unlock">五、AI 服务风控隔离与 4K 流媒体实战策略</h2>
             <ul>
-              <li><strong>AI 服务支持（公开档案声明）：</strong>${escapeHtml((airport.aiSupport || ["尚未核实"]).join("；"))}。使用 ChatGPT、Claude 或 Gemini 时，强烈建议在客户端建立手动选择规则组，固定绑定日本、新加坡或美国节点，切勿长期使用香港节点或自动测速跳线。</li>
-              <li><strong>流媒体解锁（公开档案声明）：</strong>${escapeHtml((airport.streamingSupport || ["尚未核实"]).join("；"))}。日常观看 4K 视频每小时约消耗 7–12GB 流量，追剧用户建议结合自身片源习惯匹配对应流量档位。</li>
+              <li><strong>AI 服务支持（公开档案声明）：</strong>${escapeHtml((airport.aiSupport || ["尚未核实"]).join("；"))}</li>
+              <li><strong>流媒体解锁（公开档案声明）：</strong>${escapeHtml((airport.streamingSupport || ["尚未核实"]).join("；"))}</li>
             </ul>
+            ${
+              editorial
+                ? editorial.aiAndStreamingGuide.map((para) => `<p>${escapeHtml(para)}</p>`).join("\n            ")
+                : ""
+            }
 
-            <h2 id="pros-cons">六、客观优点与潜在局限分析</h2>
-            <div class="pros-cons" style="margin-bottom:1.25rem;">
+            ${
+              editorial
+                ? `<h2 id="scenarios">六、三大典型真实使用场景配置剧本</h2>
+            <div class="scenario-grid">
+              ${editorial.scenarios
+                .map(
+                  (sc) => `<div class="scenario-card">
+                <h3>${escapeHtml(sc.title)}</h3>
+                <div class="scenario-meta">${escapeHtml(sc.planName)}</div>
+                <p style="font-size:0.88rem;margin:0;"><strong>分流与选点：</strong>${escapeHtml(sc.nodeStrategy)}</p>
+                <p style="font-size:0.88rem;color:var(--text-secondary);margin:0;">${escapeHtml(sc.advice)}</p>
+              </div>`
+                )
+                .join("\n")}
+            </div>`
+                : ""
+            }
+
+            <h2 id="compare-others">七、同梯队竞品一对一取舍对比</h2>
+            ${
+              editorial
+                ? `<p>${escapeHtml(editorial.peerComparison.summary)}</p>
+            <div class="rival-grid">
+              ${editorial.peerComparison.rivals
+                .map((rv) => {
+                  const partner = AIRPORTS.find((x) => x.slug === rv.slug);
+                  if (!partner) return "";
+                  return `<div class="rival-card">
+                <div class="rival-card-head">
+                  <a href="${prefix}review/${partner.slug}/index.html"><strong>${escapeHtml(partner.name)}</strong></a>
+                  <span class="badge badge-info">${escapeHtml(formatStartingPrice(partner))}</span>
+                </div>
+                <p style="margin:0;color:var(--text-secondary);">${escapeHtml(rv.comparison)}</p>
+              </div>`;
+                })
+                .join("\n")}
+            </div>`
+                : `<p>如果你想把 ${escapeHtml(airport.name)} 与其他品牌并排比较，请直接打开 <a href="${prefix}compare/index.html">机场横向对比工具</a>：</p>
+            <ul>${others.map((o) => `<li><a href="${prefix}review/${o.slug}/index.html">${escapeHtml(o.name)} 深度评测</a>（${escapeHtml(formatStartingPrice(o))}）</li>`).join("")}</ul>`
+            }
+            <p>需要同屏对比参数表格？<a class="btn btn-secondary btn-sm" href="${prefix}compare/index.html">打开机场横向对比工具 →</a></p>
+
+            <h2 id="pros-cons">八、客观优势、短板局限、适用人群与避坑提示</h2>
+            <div class="pros-cons" style="margin-bottom:1.15rem;">
               <div class="pros-box">
-                <strong>核心优势</strong>
-                <ul>${airport.advantages.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
+                <strong>核心优势分析</strong>
+                <ul>${(editorial ? editorial.deepAdvantages : airport.advantages).map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
               </div>
               <div class="cons-box">
-                <strong>局限与注意</strong>
-                <ul>${airport.disadvantages.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
+                <strong>短板与潜在局限</strong>
+                <ul>${(editorial ? editorial.deepDisadvantages : airport.disadvantages).map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
               </div>
             </div>
-
-            <h2 id="audience">七、适用人群与套餐选购建议</h2>
-            <ul>${airport.suitableFor.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
-            <p>建议初次入手用户先从纯月付入门档位（${escapeHtml(formatStartingPrice(airport))}）起订，在自己常用的宽带（电信/联通/移动）晚高峰连续使用 1–2 周验证稳定性后，再考虑是否升级进阶大流量版或长周期方案。</p>
-
-            <h2 id="cautions">八、购买与使用前必看注意事项</h2>
-            <ul>${airport.cautions.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>
-
-            <h2 id="faq">九、${escapeHtml(shortName)}常见疑问解答（FAQ）</h2>
-            <div class="faq-list" style="margin-bottom:1.5rem;">
-              <details class="faq-item" open>
-                <summary>${escapeHtml(airport.name)} 整体表现如何？新手值得入手吗？</summary>
-                <p>${escapeHtml(oneLineVerdict)} 只要遵循月付试错原则并匹配支持 ${escapeHtml(airport.protocols[0])} 的开源客户端，整体上手门槛清晰可控。</p>
-              </details>
-              <details class="faq-item">
-                <summary>${escapeHtml(airport.name)} 支持哪些客户端？有优惠码吗？</summary>
-                <p>全面兼容 ${escapeHtml(airport.clients.join("、"))} 等主流跨平台软件。${airport.promoCode ? `结账时可尝试输入参考优惠码 <code>${escapeHtml(airport.promoCode)}</code> 核验立减活动。` : "当前档位采用直供定价，无额外公开优惠券码，以结算页实付价格为准。"}</p>
-              </details>
-              <details class="faq-item">
-                <summary>表格里的测速延迟与吞吐是本站自己测的吗？</summary>
-                <p>不是。Fastizi.blog 坚持不虚构任何实测数据，页面展示的各地区延迟、抖动与 4K 速率表均如实标注提取自外部公开档案（jiediantuijian.shop 2026-11-26 记录），在本站独立复测前统一视为第三方参考指标。</p>
-              </details>
+            <p><strong>精准匹配人群：</strong>${escapeHtml(airport.suitableFor.join("；"))}。</p>
+            <div class="callout callout-warn" style="margin-bottom:1.35rem;">
+              <strong>下单与日常使用必看注意事项：</strong>
+              <ul style="margin:0.45rem 0 0 1.15rem;">
+                ${(editorial ? editorial.deepCautions : airport.cautions).map((x) => `<li>${escapeHtml(x)}</li>`).join("")}
+              </ul>
             </div>
 
-            <h2 id="compare-others">十、同梯队相关机场比较</h2>
-            <p>如果你想把 ${escapeHtml(airport.name)} 与其他品牌并排比较每 GB 成本、并发限制与协议支持，请直接打开 <a href="${prefix}compare/index.html">机场横向对比工具</a>，或查看以下同类评测：</p>
-            <ul>
-              ${others.map((o) => `<li><a href="${prefix}review/${o.slug}/index.html">${escapeHtml(o.name)} 深度评测</a>（${escapeHtml(formatStartingPrice(o))}）</li>`).join("")}
-            </ul>
+            <h2 id="faq">九、${escapeHtml(shortName)}高频购买疑问解答（FAQ）</h2>
+            <div class="faq-list" style="margin-bottom:1.5rem;">
+              ${
+                editorial
+                  ? editorial.customFaqs
+                      .map(
+                        (f, i) => `<details class="faq-item"${i === 0 ? " open" : ""}>
+                <summary>${escapeHtml(f.q)}</summary>
+                <p>${escapeHtml(f.a)}</p>
+              </details>`
+                      )
+                      .join("\n              ")
+                  : `<details class="faq-item" open>
+                <summary>${escapeHtml(airport.name)} 整体表现如何？新手值得入手吗？</summary>
+                <p>${escapeHtml(oneLineVerdict)}</p>
+              </details>`
+              }
+            </div>
 
-            <h2 id="sources">十一、数据来源、推广披露与最后核验日期</h2>
+            <h2 id="sources">十、数据来源、推广披露与最后核验日期</h2>
             <ul>${airport.sources.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ul>
-            <p><strong>推广披露：</strong>本文包含跳转至 ${escapeHtml(airport.name)} 的推广链接；所有优缺点提示与单价核算规则均独立撰写。<strong>最后核验日期：</strong>${escapeHtml(airport.lastVerified || TODAY)}。</p>
+            <p><strong>推广披露：</strong>本文包含跳转至 ${escapeHtml(airport.name)} 的推广链接；所有优缺点提示、短板指摘与单价核算规则均独立撰写，与商业推广费率完全隔离。<strong>最后核验日期：</strong>${escapeHtml(airport.lastVerified || TODAY)}。</p>
             ${renderPostPager(
               { label: "上一家评测", title: `${prevAirport.name}如何？`, href: `${prefix}review/${prevAirport.slug}/index.html` },
               { label: "下一家评测", title: `${nextAirport.name}如何？`, href: `${prefix}review/${nextAirport.slug}/index.html` },
@@ -1598,18 +1737,18 @@ export function buildAirportAndReviewPages() {
 
           <aside class="sidebar">
             <div class="sidebar-box">
-              <h3>评测目录</h3>
+              <h3>深度评测目录</h3>
               <ul>
-                <li><a href="#intro">一、品牌定位与架构</a></li>
-                <li><a href="#plans">二、套餐价格与每 GB 核算</a></li>
-                <li><a href="#network">三、节点机房与测速参考</a></li>
-                <li><a href="#clients">四、客户端与协议建议</a></li>
-                <li><a href="#unlock">五、AI 与流媒体解锁</a></li>
-                <li><a href="#pros-cons">六、优点与局限分析</a></li>
-                <li><a href="#audience">七、适用人群建议</a></li>
-                <li><a href="#cautions">八、购买前注意事项</a></li>
-                <li><a href="#faq">九、FAQ 问答</a></li>
-                <li><a href="#sources">十一、数据来源</a></li>
+                <li><a href="#intro">一、品牌定位与技术架构</a></li>
+                <li><a href="#plans">二、套餐价格与选购拆解</a></li>
+                <li><a href="#network">三、节点基准与三网适配</a></li>
+                <li><a href="#clients">四、协议、客户端与教程</a></li>
+                <li><a href="#unlock">五、AI 风控与流媒体实战</a></li>
+                <li><a href="#scenarios">六、三大真实使用剧本</a></li>
+                <li><a href="#compare-others">七、同梯队竞品取舍对比</a></li>
+                <li><a href="#pros-cons">八、优势、短板与避坑清单</a></li>
+                <li><a href="#faq">九、常见疑问深度 FAQ</a></li>
+                <li><a href="#sources">十、数据来源与披露</a></li>
               </ul>
             </div>
             <div class="sidebar-box">
@@ -1620,13 +1759,14 @@ export function buildAirportAndReviewPages() {
               </ul>
             </div>
             <div class="sidebar-box">
-              <h3>快速行动入口</h3>
+              <h3>快速行动与辅助指南</h3>
               <ul>
                 <li><a href="${escapeHtml(airport.affiliateUrl)}" target="_blank" rel="nofollow sponsored noopener noreferrer">前往 ${escapeHtml(shortName)} 官网</a></li>
                 <li><a href="${prefix}airport/${airport.slug}/index.html">${escapeHtml(shortName)} 参数档案</a></li>
                 <li><a href="${prefix}compare/index.html">横向比较工具</a></li>
                 <li><a href="${prefix}ranking/overall/index.html">综合排行榜</a></li>
                 <li><a href="${prefix}ranking/value/index.html">性价比每 GB 榜</a></li>
+                ${editorial ? editorial.recommendedGuides.map((g) => `<li><a href="${prefix}${escapeHtml(g.path)}/index.html">${escapeHtml(g.label)}</a></li>`).join("") : ""}
               </ul>
             </div>
           </aside>
