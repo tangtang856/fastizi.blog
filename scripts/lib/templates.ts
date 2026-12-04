@@ -455,26 +455,20 @@ export function renderNodeBenchmarksTable(airport: Airport): string {
   <table>
     <thead>
       <tr>
-        <th>测试区域</th>
-        <th>物理位置与机房参考</th>
-        <th>平均延迟 (Ping)</th>
-        <th>抖动 (Jitter)</th>
-        <th>晚高峰丢包</th>
-        <th>峰值下载参考</th>
-        <th>YouTube 4K 速率</th>
-        <th>适用场景</th>
+        <th style="width:27%;">地区与参考机房</th>
+        <th style="width:22%;">延迟 · 抖动 · 丢包</th>
+        <th style="width:13%;">峰值速率</th>
+        <th style="width:15%;">4K 参考吞吐</th>
+        <th style="width:23%;">适用场景</th>
       </tr>
     </thead>
     <tbody>
       ${airport.nodeBenchmarks
         .map(
           (row) => `<tr>
-        <td><strong>${escapeHtml(row.region)}</strong></td>
-        <td>${escapeHtml(row.datacenter)}</td>
-        <td>${escapeHtml(row.ping)}</td>
-        <td>${escapeHtml(row.jitter)}</td>
-        <td>${escapeHtml(row.packetLoss)}</td>
-        <td>${escapeHtml(row.peakDownload)}</td>
+        <td><strong>${escapeHtml(row.region)}</strong><span class="table-sub">${escapeHtml(row.datacenter)}</span></td>
+        <td><strong>${escapeHtml(row.ping)}</strong><span class="table-sub">抖动 ${escapeHtml(row.jitter)} · 丢包 ${escapeHtml(row.packetLoss)}</span></td>
+        <td><strong>${escapeHtml(row.peakDownload)}</strong></td>
         <td>${escapeHtml(row.youtube4k)}</td>
         <td>${escapeHtml(row.bestFor)}</td>
       </tr>`

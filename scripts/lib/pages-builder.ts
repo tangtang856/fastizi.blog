@@ -1565,13 +1565,11 @@ export function buildAirportAndReviewPages() {
               <table>
                 <thead>
                   <tr>
-                    <th>套餐名称</th>
-                    <th>周期</th>
-                    <th>参考价格</th>
-                    <th>月/总流量（倍率）</th>
-                    <th>折合每 GB</th>
-                    <th>并发限制</th>
-                    <th>备注</th>
+                    <th style="width:24%;">套餐与周期</th>
+                    <th style="width:14%;">参考价格</th>
+                    <th style="width:23%;">流量（倍率）/ 折合每 GB</th>
+                    <th style="width:13%;">并发设备</th>
+                    <th style="width:26%;">备注说明</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -1579,11 +1577,9 @@ export function buildAirportAndReviewPages() {
                     .map((p) => {
                       const cost = calculateCostPerGBCNY(p);
                       return `<tr>
-                    <td><strong>${escapeHtml(p.name)}</strong></td>
-                    <td>${escapeHtml(formatCycle(p.cycle))}</td>
-                    <td>${escapeHtml(formatPrice(p))}</td>
-                    <td>${p.trafficGB > 0 ? `${p.trafficGB} GB（${p.multiplier}x）` : "尚未核实"}</td>
-                    <td>${cost !== null ? `约 ¥${cost.toFixed(3)}/GB` : "一次性/按量单列"}</td>
+                    <td><strong>${escapeHtml(p.name)}</strong><span class="table-sub">计费周期：${escapeHtml(formatCycle(p.cycle))}</span></td>
+                    <td><strong>${escapeHtml(formatPrice(p))}</strong></td>
+                    <td>${p.trafficGB > 0 ? `${p.trafficGB} GB（${p.multiplier}x）` : "尚未核实"}<span class="table-sub">${cost !== null ? `约 ¥${cost.toFixed(3)}/GB` : "一次性/按量单列"}</span></td>
                     <td>${escapeHtml(p.deviceLimit)}</td>
                     <td>${escapeHtml(p.note || p.bandwidthNote)}</td>
                   </tr>`;
